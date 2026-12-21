@@ -1,0 +1,17 @@
+# 构建产物
+obj/
+bin/
+dist/
+
+# 运行时与调试产物
+*.log
+error.log
+fog_snapshot.bin
+
+# 存档备份
+*.unlockbak
+
+# 系统文件
+Thumbs.db
+desktop.ini
+.DS_Store
