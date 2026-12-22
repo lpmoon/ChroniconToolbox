@@ -13,6 +13,10 @@ namespace ChroniconToolbox.Data
         public static string GameDirectory = "";
         public static string LocaleName = "CN";
 
+        // 迷雾网格（ds_grid 注册表）的静态槽 RVA。游戏升级后该地址可能搬迁，
+        // 工具在连接失败时自动重新定位并回写此值。1.4.0.0 默认 0x143aaae90。
+        public static ulong FogSlotRva = 0x143aaae90UL;
+
         // 自动喝药配置（地址为运行时地址，仅在定位时的游戏进程内有效）
         public static bool AutoPotionEnabled = false;
         public static double AutoPotionThreshold = 50.0;   // 血量低于该百分比（0~100）时喝药
@@ -72,6 +76,14 @@ namespace ChroniconToolbox.Data
                             AutoPotionMaxHpValue = mv;
                     }
                     else if (k == "autopotion_key") AutoPotionKey = v;
+                    else if (k == "fog_slot")
+                    {
+                        string t = v.StartsWith("0x", StringComparison.OrdinalIgnoreCase) ? v.Substring(2) : v;
+                        ulong sv;
+                        if (ulong.TryParse(t, System.Globalization.NumberStyles.HexNumber,
+                                System.Globalization.CultureInfo.InvariantCulture, out sv) && sv > 0)
+                            FogSlotRva = sv;
+                    }
                 }
             }
             catch
@@ -93,7 +105,8 @@ namespace ChroniconToolbox.Data
                     "autopotion_pid=" + AutoPotionPid + "\r\n" +
                     "autopotion_maxhpvalue=" + AutoPotionMaxHpValue.ToString("R",
                         System.Globalization.CultureInfo.InvariantCulture) + "\r\n" +
-                    "autopotion_key=" + AutoPotionKey + "\r\n", Encoding.UTF8);
+                    "autopotion_key=" + AutoPotionKey + "\r\n" +
+                    "fog_slot=" + FogSlotRva.ToString("x") + "\r\n", Encoding.UTF8);
             }
             catch
             {

@@ -6,11 +6,13 @@ namespace ChroniconToolbox.Core
 {
     internal sealed class MinimapFog
     {
-        private const ulong GridTableSlotVa = 0x143a892a0UL; // 保存 ds_grid 表指针的全局槽位
         private const int GridIndex = 0;                     // 小地图探索标记 grid 下标
 
         private readonly GameProc p;
         private readonly string snapFile;
+        // ds_grid 注册表的静态槽 RVA。1.4.0.0 起为 0x143aaae90（1.3 及更早为 0x143a892a0）；
+        // 由 GridLocator 自动定位后从配置读入，避免每次升级都要改代码。
+        private readonly ulong slotRva;
 
         public ulong GridPtr;
         public ulong CellsPtr;
@@ -19,15 +21,15 @@ namespace ChroniconToolbox.Core
         public bool Revealed;
 
         private byte[] snapshot;
-        private ulong snapCells;
-        private int snapW;
-        private int snapH;
 
-        public MinimapFog(GameProc proc, string snapshotFile)
+        public MinimapFog(GameProc proc, string snapshotFile, ulong gridSlotRva)
         {
             p = proc;
             snapFile = snapshotFile;
+            slotRva = gridSlotRva;
         }
+
+        public ulong SlotRva { get { return slotRva; } }
 
         private static ulong U64(byte[] b, int off) { return BitConverter.ToUInt64(b, off); }
         private static uint U32(byte[] b, int off) { return BitConverter.ToUInt32(b, off); }
@@ -35,7 +37,7 @@ namespace ChroniconToolbox.Core
 
         public bool RefreshInfo()
         {
-            ulong table = p.ReadU64(p.Rva(GridTableSlotVa));
+            ulong table = p.ReadU64(p.Rva(slotRva));
             if (table <= 0x10000UL || table >= 0x7FFFFFFFFFFFUL)
                 throw new Exception(string.Format("ds_grid 表指针异常: {0:x}", table));
             ulong grid = p.ReadU64(table + (ulong)GridIndex * 8UL);
@@ -46,9 +48,12 @@ namespace ChroniconToolbox.Core
             int w = I32(hdr, 8);
             int h = I32(hdr, 12);
             if (w <= 0 || w > 4096 || h <= 0 || h > 4096 || cells <= 0x10000UL || cells >= 0x7FFFFFFFFFFFUL)
-                throw new Exception(string.Format("grid 尺寸异常: {0}x{1} cells={2:x}", w, h, cells));
+                throw new Exception(string.Format("grid 尺寸异常: {0}x{1}（游戏版本可能已升级，需重新定位地址）", w, h));
 
-            bool changed = (cells != CellsPtr || w != Width || h != Height);
+            bool changed = (grid != GridPtr || w != Width || h != Height);
+            // 1.4 的小地图网格是双缓冲：关闭暂停菜单（投递 ESC）后 cells 指针会在两块缓冲之间来回切换，
+            // 且切换时游戏会把内容复制到新缓冲。因此"换区域"只能用 grid 对象与尺寸判断，
+            // 不能把 cells 指针变化当成换图，否则开启后会立刻被判为"切换了区域"而弹回。
             GridPtr = grid;
             CellsPtr = cells;
             Width = w;
@@ -85,9 +90,6 @@ namespace ChroniconToolbox.Core
             if (Revealed) return false;
             int n = Width * Height;
             snapshot = p.Read(CellsPtr, n * 16);
-            snapCells = CellsPtr;
-            snapW = Width;
-            snapH = Height;
             try
             {
                 using (FileStream fs = new FileStream(snapFile, FileMode.Create, FileAccess.Write))
@@ -118,7 +120,8 @@ namespace ChroniconToolbox.Core
         public bool Restore()
         {
             RefreshInfo();
-            if (snapshot == null || snapCells != CellsPtr || snapW != Width || snapH != Height)
+            // 双缓冲切换后 CellsPtr 会指向另一块缓冲，但尺寸一致时把快照写回当前缓冲即可
+            if (snapshot == null || snapshot.Length != Width * Height * 16)
             {
                 if (!File.Exists(snapFile)) return false;
                 byte[] data = File.ReadAllBytes(snapFile);
@@ -133,9 +136,6 @@ namespace ChroniconToolbox.Core
                 byte[] raw = new byte[data.Length - 12];
                 Array.Copy(data, 12, raw, 0, raw.Length);
                 snapshot = raw;
-                snapCells = CellsPtr;
-                snapW = Width;
-                snapH = Height;
             }
             p.Write(CellsPtr, snapshot);
             Revealed = false;

@@ -46,6 +46,7 @@
     <Compile Include="src\Core\NativeApi.cs" />
     <Compile Include="src\Core\GameProcess.cs" />
     <Compile Include="src\Core\MinimapFog.cs" />
+    <Compile Include="src\Core\GridLocator.cs" />
     <Compile Include="src\Core\AutoPotion.cs" />
     <Compile Include="src\Core\HpLocator.cs" />
     <Compile Include="src\Models\Models.cs" />

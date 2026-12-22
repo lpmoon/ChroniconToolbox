@@ -5,6 +5,7 @@ using System.IO;
 using System.Windows.Forms;
 
 using ChroniconToolbox.Core;
+using ChroniconToolbox.Data;
 using ChroniconToolbox.UI;
 
 namespace ChroniconToolbox.UI.Pages
@@ -26,10 +27,13 @@ namespace ChroniconToolbox.UI.Pages
         private bool isInfoReady;
         private bool isMessageShown;
         private string snapshotFile;
+        private ulong slotRva;
+        private string locateNote;
 
         public FogPage()
         {
             snapshotFile = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "fog_snapshot.bin");
+            slotRva = ToolSettings.FogSlotRva;
             BackColor = UiTheme.BgColor;
             SetStyle(ControlStyles.OptimizedDoubleBuffer | ControlStyles.AllPaintingInWmPaint | ControlStyles.ResizeRedraw, true);
             BuildUi();
@@ -133,6 +137,13 @@ namespace ChroniconToolbox.UI.Pages
                     SetMessage("检测到切换了区域，已按新关卡重新读取。", UiTheme.ColSub);
                 isInfoReady = true;
 
+                // 自动重定位提示优先显示一次
+                if (locateNote != null)
+                {
+                    SetMessage(locateNote, UiTheme.ColGreen);
+                    locateNote = null;
+                }
+
                 if (fogToggle.On != fogReader.Revealed)
                     fogToggle.SetState(fogReader.Revealed, false);
             }
@@ -162,11 +173,44 @@ namespace ChroniconToolbox.UI.Pages
             try
             {
                 gameProcess = GameProc.Attach(TargetExe);
-                fogReader = new MinimapFog(gameProcess, snapshotFile);
+            }
+            catch (Exception ex)
+            {
+                statusCard.SetStatus("未连接", "—", "—");
+                SetMessage(ex.Message, UiTheme.ColSub);
+                return false;
+            }
+
+            try
+            {
+                // 先用缓存槽位验证；失败（通常是游戏升级导致地址搬迁）再全量扫描重定位
+                GridLocator.Result res = GridLocator.Verify(gameProcess, slotRva);
+                if (!res.Ok)
+                {
+                    SetMessage("迷雾地址已失效，正在自动重新定位…", UiTheme.ColAmber);
+                    Application.DoEvents();
+                    res = GridLocator.Locate(gameProcess);
+                    if (res.Ok)
+                    {
+                        slotRva = res.SlotRva;
+                        ToolSettings.FogSlotRva = slotRva;
+                        ToolSettings.Save();
+                        locateNote = "已自动重定位迷雾地址：0x" + slotRva.ToString("x")
+                            + "（" + res.Width + "×" + res.Height + "，耗时 " + res.ElapsedMs + "ms）";
+                    }
+                }
+                if (!res.Ok) throw new Exception("迷雾地址定位失败：" + res.Detail);
+
+                fogReader = new MinimapFog(gameProcess, snapshotFile, slotRva);
                 return true;
             }
             catch (Exception ex)
             {
+                if (gameProcess != null)
+                {
+                    try { gameProcess.Dispose(); }
+                    catch { }
+                }
                 gameProcess = null;
                 fogReader = null;
                 statusCard.SetStatus("未连接", "—", "—");
