@@ -44,7 +44,7 @@ namespace ChroniconToolbox.UI.Pages
 
             Label lblTitle = new Label();
             lblTitle.Text = "装备提取";
-            lblTitle.Font = new Font("Microsoft YaHei UI", 18f, FontStyle.Bold);
+            lblTitle.Font = UiTheme.Ui(18f, FontStyle.Bold);
             lblTitle.ForeColor = UiTheme.ColTxt;
             lblTitle.BackColor = UiTheme.BgColor;
             lblTitle.AutoSize = true;
@@ -53,7 +53,7 @@ namespace ChroniconToolbox.UI.Pages
 
             Label lblTag = new Label();
             lblTag.Text = "Chronicon";
-            lblTag.Font = new Font("Microsoft YaHei UI", 10f);
+            lblTag.Font = UiTheme.Ui(10f);
             lblTag.ForeColor = UiTheme.ColSub;
             lblTag.BackColor = UiTheme.BgColor;
             lblTag.AutoSize = false;
@@ -64,7 +64,7 @@ namespace ChroniconToolbox.UI.Pages
 
             statusLabel = new Label();
             statusLabel.Text = "正在读取存档 ...";
-            statusLabel.Font = new Font("Microsoft YaHei UI", 8.5f);
+            statusLabel.Font = UiTheme.Ui(8.5f);
             statusLabel.ForeColor = UiTheme.ColSub;
             statusLabel.BackColor = UiTheme.BgColor;
             statusLabel.AutoSize = false;
@@ -82,9 +82,9 @@ namespace ChroniconToolbox.UI.Pages
 
             searchBox = new TextBox();
             searchBox.BorderStyle = BorderStyle.None;
-            searchBox.BackColor = Color.FromArgb(0x1d, 0x1f, 0x2d);
+            searchBox.BackColor = UiTheme.InputColor;
             searchBox.ForeColor = UiTheme.ColTxt;
-            searchBox.Font = new Font("Microsoft YaHei UI", 10.5f);
+            searchBox.Font = UiTheme.Ui(10.5f);
             searchBox.Location = new Point(40, 10);
             searchBox.Width = 484;
             searchBox.TabStop = false;
@@ -99,9 +99,9 @@ namespace ChroniconToolbox.UI.Pages
 
             placeholderLabel = new Label();
             placeholderLabel.Text = "搜索名称 / 类型 / 品质 / 属性 / 来源 ...";
-            placeholderLabel.Font = new Font("Microsoft YaHei UI", 9.8f);
+            placeholderLabel.Font = UiTheme.Ui(9.8f);
             placeholderLabel.ForeColor = UiTheme.ColDim;
-            placeholderLabel.BackColor = Color.FromArgb(0x1d, 0x1f, 0x2d);
+            placeholderLabel.BackColor = UiTheme.InputColor;
             placeholderLabel.AutoSize = false;
             placeholderLabel.Location = new Point(40, 11);
             placeholderLabel.Size = new Size(470, 20);
@@ -112,7 +112,7 @@ namespace ChroniconToolbox.UI.Pages
 
             clearButton = new FlatButton();
             clearButton.Text = "×";
-            clearButton.Font = new Font("Microsoft YaHei UI", 12f, FontStyle.Bold);
+            clearButton.Font = UiTheme.Ui(12f, FontStyle.Bold);
             clearButton.Small = true;
             clearButton.Location = new Point(530, 5);
             clearButton.Size = new Size(30, 30);
@@ -122,9 +122,9 @@ namespace ChroniconToolbox.UI.Pages
             characterCombo = new ComboBox();
             characterCombo.DropDownStyle = ComboBoxStyle.DropDownList;
             characterCombo.FlatStyle = FlatStyle.Flat;
-            characterCombo.BackColor = Color.FromArgb(0x1d, 0x1f, 0x2d);
+            characterCombo.BackColor = UiTheme.InputColor;
             characterCombo.ForeColor = UiTheme.ColTxt;
-            characterCombo.Font = new Font("Microsoft YaHei UI", 9.5f);
+            characterCombo.Font = UiTheme.Ui(9.5f);
             characterCombo.Location = new Point(606, 98);
             characterCombo.Width = 244;
             characterCombo.SelectedIndexChanged += delegate
@@ -143,7 +143,7 @@ namespace ChroniconToolbox.UI.Pages
 
             countLabel = new Label();
             countLabel.Text = "";
-            countLabel.Font = new Font("Microsoft YaHei UI", 8.8f);
+            countLabel.Font = UiTheme.Ui(8.8f);
             countLabel.ForeColor = UiTheme.ColDim;
             countLabel.BackColor = UiTheme.BgColor;
             countLabel.AutoSize = false;
@@ -204,14 +204,14 @@ namespace ChroniconToolbox.UI.Pages
             RectangleF r = new RectangleF(0.5f, 0.5f, searchPanel.Width - 1.5f, searchPanel.Height - 1.5f);
             bool focused = searchBox.Focused;
             using (GraphicsPath p = UiTheme.RoundRect(r, 8f))
-            using (SolidBrush b = new SolidBrush(Color.FromArgb(0x1d, 0x1f, 0x2d)))
-            using (Pen pen = new Pen(focused ? Color.FromArgb(0x5b, 0x78, 0xff) : Color.FromArgb(0x2e, 0x33, 0x50), focused ? 1.4f : 1f))
+            using (SolidBrush b = new SolidBrush(UiTheme.InputColor))
+            using (Pen pen = new Pen(focused ? UiTheme.BorderFocus : UiTheme.InputBorder, focused ? 1.4f : 1f))
             {
                 g.FillPath(b, p);
                 g.DrawPath(pen, p);
             }
             // 放大镜图标
-            using (Pen pen = new Pen(Color.FromArgb(0x7f, 0x86, 0xa3), 1.6f))
+            using (Pen pen = new Pen(UiTheme.ColIcon, 1.6f))
             {
                 g.DrawEllipse(pen, 14, 11, 12, 12);
                 g.DrawLine(pen, 24, 21, 29, 26);
@@ -349,6 +349,7 @@ namespace ChroniconToolbox.UI.Pages
                 return;
             }
             allItems = r.Items;
+            ItemText.FillDisplay(allItems);
             bool libReady = ItemLibrary.LoadAll().Count > 0;
             statusLabel.ForeColor = libReady ? UiTheme.ColSub : UiTheme.ColAmber;
             string who = r.CharName.StartsWith("全部角色") ? r.CharName : "角色 " + r.CharName;

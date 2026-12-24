@@ -7,7 +7,7 @@ using System.Text;
 
 namespace ChroniconToolbox.Core
 {
-    internal sealed class GameProc : IDisposable
+    internal sealed class GameProc : IDisposable, IGameMemory
     {
         public int Pid;
         public IntPtr Handle;
@@ -15,6 +15,14 @@ namespace ChroniconToolbox.Core
         public ulong Delta;
 
         private const ulong StaticBase = 0x140000000UL;
+
+        public const string ProcessName = "Chronicon.exe";
+
+        // 游戏是否在运行：写存档前必须用它判断，全工具只认这一处
+        public static bool IsRunning()
+        {
+            return FindPid(ProcessName) != 0;
+        }
 
         public static int FindPid(string exeName)
         {

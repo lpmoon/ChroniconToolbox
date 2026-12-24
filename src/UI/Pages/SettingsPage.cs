@@ -54,7 +54,7 @@ namespace ChroniconToolbox.UI.Pages
 
             Label lblTitle = new Label();
             lblTitle.Text = "设置";
-            lblTitle.Font = new Font("Microsoft YaHei UI", 18f, FontStyle.Bold);
+            lblTitle.Font = UiTheme.Ui(18f, FontStyle.Bold);
             lblTitle.ForeColor = UiTheme.ColTxt;
             lblTitle.BackColor = UiTheme.BgColor;
             lblTitle.AutoSize = true;
@@ -63,7 +63,7 @@ namespace ChroniconToolbox.UI.Pages
 
             Label lblTag = new Label();
             lblTag.Text = "Chronicon";
-            lblTag.Font = new Font("Microsoft YaHei UI", 10f);
+            lblTag.Font = UiTheme.Ui(10f);
             lblTag.ForeColor = UiTheme.ColSub;
             lblTag.BackColor = UiTheme.BgColor;
             lblTag.AutoSize = false;
@@ -77,9 +77,9 @@ namespace ChroniconToolbox.UI.Pages
             directoryBox = new TextBox();
             directoryBox.ReadOnly = true;
             directoryBox.BorderStyle = BorderStyle.FixedSingle;
-            directoryBox.BackColor = Color.FromArgb(0x1d, 0x1f, 0x2d);
+            directoryBox.BackColor = UiTheme.InputColor;
             directoryBox.ForeColor = UiTheme.ColTxt;
-            directoryBox.Font = new Font("Microsoft YaHei UI", 9.5f);
+            directoryBox.Font = UiTheme.Ui(9.5f);
             directoryBox.Location = new Point(30, 98);
             directoryBox.Width = 552;
             Controls.Add(directoryBox);
@@ -117,9 +117,9 @@ namespace ChroniconToolbox.UI.Pages
             localeCombo = new ComboBox();
             localeCombo.DropDownStyle = ComboBoxStyle.DropDownList;
             localeCombo.FlatStyle = FlatStyle.Flat;
-            localeCombo.BackColor = Color.FromArgb(0x1d, 0x1f, 0x2d);
+            localeCombo.BackColor = UiTheme.InputColor;
             localeCombo.ForeColor = UiTheme.ColTxt;
-            localeCombo.Font = new Font("Microsoft YaHei UI", 9.5f);
+            localeCombo.Font = UiTheme.Ui(9.5f);
             localeCombo.Location = new Point(120, 144);
             localeCombo.Width = 220;
             localeCombo.SelectedIndexChanged += delegate
@@ -186,8 +186,7 @@ namespace ChroniconToolbox.UI.Pages
                     if (r.Ok) FireDataChanged();
                     return;
                 }
-                ItemLibrary.InvalidateCache();
-                ItemMeta.ResetEnchants();
+                GameData.InvalidateDataCache();
                 GameData.EnsureCachedIcons();
                 FireDataChanged();
                 RefreshState();
@@ -217,7 +216,7 @@ namespace ChroniconToolbox.UI.Pages
             stateLabel.AutoSize = false;
             stateLabel.BackColor = UiTheme.BgColor;
             stateLabel.ForeColor = UiTheme.ColSub;
-            stateLabel.Font = new Font("Microsoft YaHei UI", 9f);
+            stateLabel.Font = UiTheme.Ui(9f);
             stateLabel.Location = new Point(30, 250);
             stateLabel.Size = new Size(800, 96);
             Controls.Add(stateLabel);
@@ -226,7 +225,7 @@ namespace ChroniconToolbox.UI.Pages
             lblHelp.AutoSize = false;
             lblHelp.BackColor = UiTheme.BgColor;
             lblHelp.ForeColor = UiTheme.ColDim;
-            lblHelp.Font = new Font("Microsoft YaHei UI", 8.8f);
+            lblHelp.Font = UiTheme.Ui(8.8f);
             lblHelp.Location = new Point(30, 356);
             lblHelp.Size = new Size(800, 180);
             lblHelp.Text = "说明：\r\n"
@@ -243,7 +242,7 @@ namespace ChroniconToolbox.UI.Pages
         {
             Label l = new Label();
             l.Text = text;
-            l.Font = new Font("Microsoft YaHei UI", 9.5f);
+            l.Font = UiTheme.Ui(9.5f);
             l.ForeColor = UiTheme.ColSub;
             l.BackColor = UiTheme.BgColor;
             l.AutoSize = true;

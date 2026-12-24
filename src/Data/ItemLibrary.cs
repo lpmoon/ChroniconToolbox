@@ -186,7 +186,7 @@ namespace ChroniconToolbox.Data
                                     dt.AppendLine();
                                     dt.AppendLine("【固定属性】");
                                     foreach (string attr in at.Split(new char[] { '；' }, StringSplitOptions.RemoveEmptyEntries))
-                                        dt.AppendLine("· " + attr);
+                                        dt.AppendLine("· " + ItemMeta.DescribeAttribute(attr));
                                 }
                                 if (sn.Length > 0)
                                 {

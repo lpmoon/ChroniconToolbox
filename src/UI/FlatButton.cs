@@ -42,7 +42,7 @@ namespace ChroniconToolbox.UI
             {
                 fill = down ? Color.FromArgb(0x52, 0x6d, 0xd8) : (hover ? Color.FromArgb(0x78, 0x97, 0xff) : UiTheme.Accent);
                 border = fill;
-                fg = Color.FromArgb(0x0c, 0x10, 0x22);
+                fg = UiTheme.ColOnAccent;
             }
             else if (Selected)
             {
@@ -52,8 +52,8 @@ namespace ChroniconToolbox.UI
             }
             else
             {
-                fill = down ? Color.FromArgb(0x2a, 0x2e, 0x46) : (hover ? Color.FromArgb(0x23, 0x26, 0x3a) : Color.FromArgb(0x1c, 0x1e, 0x2b));
-                border = hover ? Color.FromArgb(0x3a, 0x41, 0x66) : UiTheme.BorderColor;
+                fill = down ? Color.FromArgb(0x2a, 0x2e, 0x46) : (hover ? UiTheme.CardHover : UiTheme.CardColor);
+                border = hover ? UiTheme.BorderHover : UiTheme.BorderColor;
                 fg = hover ? UiTheme.ColTxt : UiTheme.ColSub;
             }
             using (GraphicsPath p = UiTheme.RoundRect(r, Small ? 7f : 6f))
@@ -63,7 +63,7 @@ namespace ChroniconToolbox.UI
                 g.FillPath(b, p);
                 g.DrawPath(pen, p);
             }
-            using (Font f = new Font("Microsoft YaHei UI", Small ? 9f : 9.5f, Selected ? FontStyle.Bold : FontStyle.Regular))
+            using (Font f = UiTheme.Ui(Small ? 9f : 9.5f, Selected ? FontStyle.Bold : FontStyle.Regular))
             using (SolidBrush tb = new SolidBrush(fg))
             using (StringFormat sf = new StringFormat())
             {

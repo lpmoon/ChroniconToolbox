@@ -26,11 +26,31 @@ namespace ChroniconToolbox.Data
         public static double AutoPotionMaxHpValue;        // 上次检测到的总血量，供下次快速精确定位
         public static string AutoPotionKey = "";          // 喝药快捷键（单个字母或数字），为空则不可用
 
+        private static string dataDirOverride;
+
+        // 数据目录覆盖：仅供单元测试隔离本机的真实缓存；为空时使用默认目录
+        public static string DataDirOverride
+        {
+            get { return dataDirOverride; }
+            internal set { dataDirOverride = value; }
+        }
+
+        private static string saveDirOverride;
+
+        // 存档目录覆盖：仅供单元测试隔离真实存档；为空时使用游戏默认目录
+        public static string SaveDirOverride
+        {
+            get { return saveDirOverride; }
+            internal set { saveDirOverride = value; }
+        }
+
         public static string DataDir
         {
             get
             {
-                string d = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "ChroniconToolbox");
+                string d = DataDirOverride;
+                if (string.IsNullOrEmpty(d))
+                    d = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "ChroniconToolbox");
                 if (!Directory.Exists(d)) Directory.CreateDirectory(d);
                 return d;
             }

@@ -12,7 +12,6 @@ namespace ChroniconToolbox.UI.Pages
 {
     internal sealed class FogPage : Panel
     {
-        private const string TargetExe = "Chronicon.exe";
         private const int VkF8 = 0x77;
         private const int ContentW = 864;
         private const int ContentH = 680;
@@ -43,7 +42,7 @@ namespace ChroniconToolbox.UI.Pages
         {
             Label lblTitle = new Label();
             lblTitle.Text = "迷雾开关";
-            lblTitle.Font = new Font("Microsoft YaHei UI", 18f, FontStyle.Bold);
+            lblTitle.Font = UiTheme.Ui(18f, FontStyle.Bold);
             lblTitle.ForeColor = UiTheme.ColTxt;
             lblTitle.BackColor = UiTheme.BgColor;
             lblTitle.AutoSize = true;
@@ -52,7 +51,7 @@ namespace ChroniconToolbox.UI.Pages
 
             Label lblBrand = new Label();
             lblBrand.Text = "Chronicon";
-            lblBrand.Font = new Font("Microsoft YaHei UI", 10f);
+            lblBrand.Font = UiTheme.Ui(10f);
             lblBrand.ForeColor = UiTheme.ColSub;
             lblBrand.BackColor = UiTheme.BgColor;
             lblBrand.AutoSize = false;
@@ -74,7 +73,7 @@ namespace ChroniconToolbox.UI.Pages
 
             messageLabel = new Label();
             messageLabel.Text = "正在连接 Chronicon.exe ...";
-            messageLabel.Font = new Font("Microsoft YaHei UI", 9f);
+            messageLabel.Font = UiTheme.Ui(9f);
             messageLabel.ForeColor = UiTheme.ColSub;
             messageLabel.BackColor = UiTheme.BgColor;
             messageLabel.AutoSize = false;
@@ -84,7 +83,7 @@ namespace ChroniconToolbox.UI.Pages
 
             Label lblTip = new Label();
             lblTip.Text = "点击开关切换 · 快捷键 F8（游戏内也生效）· 切换后按 ESC 开/关一次菜单即可刷新地图";
-            lblTip.Font = new Font("Microsoft YaHei UI", 9f);
+            lblTip.Font = UiTheme.Ui(9f);
             lblTip.ForeColor = UiTheme.ColDim;
             lblTip.BackColor = UiTheme.BgColor;
             lblTip.AutoSize = false;
@@ -172,7 +171,7 @@ namespace ChroniconToolbox.UI.Pages
             if (gameProcess != null) return true;
             try
             {
-                gameProcess = GameProc.Attach(TargetExe);
+                gameProcess = GameProc.Attach(GameProc.ProcessName);
             }
             catch (Exception ex)
             {

@@ -2,6 +2,8 @@
 using System;
 using System.Collections.Generic;
 
+using ChroniconToolbox.Data;
+
 namespace ChroniconToolbox.Models
 {
     internal sealed class ItemRecord
@@ -28,15 +30,21 @@ namespace ChroniconToolbox.Models
         public bool Empowered;
         public string TypeName = "";
         public string RarityName = "";
-        // 品质颜色不在此层存储，渲染时由 UI 侧 ItemMeta.GetRarityColor(Quality) 映射
         public string Description = "";
         public string Flavor = "";
         public string SetName = "";
         public string SetBonus = "";
         public string AttrText = "";
+        // 存档物品的原始字段与所属角色；图鉴物品、套装汇总记录没有这两项
+        public Dictionary<string, SaveVariant> Fields;
+        public string Owner = "";
+        // 套装汇总记录：由图鉴里同一套装的成员合成，不是一件真实物品
+        public bool IsSetSummary;
+        // -999 表示没有类型图标
         public int IconType = -999;
         public int IconFrame = -1;
         public List<ItemRecord> SetMembers = null;
+        // 以下为界面文字：存档物品由 UI 侧 ItemText 生成，图鉴物品由 ItemLibrary 生成
         public string StatsLine = "";
         public string MetaLine = "";
         public string ExtraLine = "";

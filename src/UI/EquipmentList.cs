@@ -15,6 +15,7 @@ namespace ChroniconToolbox.UI
         private const int ItemH = 96;
         private const int PadX = 6;
         private const int ScrollW = 10;
+        private const int SetIcon = -100;     // DrawTypeIcon 里套装汇总记录专用的图标
 
         private List<ItemRecord> items = new List<ItemRecord>();
         private int scroll;
@@ -227,7 +228,7 @@ namespace ChroniconToolbox.UI
                 p.StartCap = LineCap.Round; p.EndCap = LineCap.Round; p.LineJoin = LineJoin.Round;
                 switch (type)
                 {
-                    case -100:
+                    case SetIcon:
                         g.DrawRectangle(p, cx - 10, cy - 8, 9, 9);
                         g.DrawRectangle(p, cx + 1, cy - 8, 9, 9);
                         g.DrawRectangle(p, cx - 5, cy + 2, 9, 9);
@@ -376,7 +377,7 @@ namespace ChroniconToolbox.UI
 
             if (items.Count == 0)
             {
-                using (Font f = new Font("Microsoft YaHei UI", 10f))
+                using (Font f = UiTheme.Ui(10f))
                 using (SolidBrush b = new SolidBrush(UiTheme.ColDim))
                 using (StringFormat sf = new StringFormat())
                 {
@@ -390,11 +391,11 @@ namespace ChroniconToolbox.UI
             int first = Math.Max(0, scroll / ItemH);
             int last = Math.Min(items.Count - 1, (scroll + Height) / ItemH + 1);
 
-            using (Font fName = new Font("Microsoft YaHei UI", 11.5f, FontStyle.Bold))
-            using (Font fMeta = new Font("Microsoft YaHei UI", 8.8f))
-            using (Font fStats = new Font("Microsoft YaHei UI", 9.3f))
-            using (Font fExtra = new Font("Microsoft YaHei UI", 8.3f))
-            using (Font fBadge = new Font("Microsoft YaHei UI", 8f))
+            using (Font fName = UiTheme.Ui(11.5f, FontStyle.Bold))
+            using (Font fMeta = UiTheme.Ui(8.8f))
+            using (Font fStats = UiTheme.Ui(9.3f))
+            using (Font fExtra = UiTheme.Ui(8.3f))
+            using (Font fBadge = UiTheme.Ui(8f))
             using (StringFormat sfL = new StringFormat())
             using (StringFormat sfC = new StringFormat())
             using (StringFormat sfR = new StringFormat())
@@ -418,7 +419,7 @@ namespace ChroniconToolbox.UI
 
                     using (GraphicsPath p = UiTheme.RoundRect(new RectangleF(card.X + 0.5f, card.Y + 0.5f, card.Width - 1f, card.Height - 1f), 8f))
                     using (SolidBrush fill = new SolidBrush(hov ? UiTheme.CardHover : UiTheme.CardColor))
-                    using (Pen pen = new Pen(hov ? Color.FromArgb(0x3a, 0x41, 0x66) : UiTheme.BorderColor))
+                    using (Pen pen = new Pen(hov ? UiTheme.BorderHover : UiTheme.BorderColor))
                     {
                         g.FillPath(fill, p);
                         g.DrawPath(pen, p);
@@ -426,7 +427,7 @@ namespace ChroniconToolbox.UI
 
                     // 左侧品质色条
                     using (GraphicsPath sp = UiTheme.RoundRect(new RectangleF(card.X + 2, card.Y + 12, 4, card.Height - 24), 2f))
-                    using (SolidBrush sb = new SolidBrush(ItemMeta.GetRarityColor(it.Quality)))
+                    using (SolidBrush sb = new SolidBrush(UiTheme.RarityColor(it.Quality)))
                     {
                         g.FillPath(sb, sp);
                     }
@@ -447,18 +448,18 @@ namespace ChroniconToolbox.UI
                     }
 
                     bool hasGameIcon = it.IconFrame >= 0;
-                    bool hasIcon = hasGameIcon || it.IconType != -999;
+                    bool hasIcon = hasGameIcon || it.IconType != -999 || it.IsSetSummary;
                     if (hasIcon)
                     {
                         RectangleF ir = new RectangleF(card.X + 14, card.Y + 18, 42, 42);
-                        if (hasGameIcon) DrawGameIcon(g, ir, it.IconFrame, ItemMeta.GetRarityColor(it.Quality));
-                        else DrawTypeIcon(g, ir, it.IconType, ItemMeta.GetRarityColor(it.Quality));
+                        if (hasGameIcon) DrawGameIcon(g, ir, it.IconFrame, UiTheme.RarityColor(it.Quality));
+                        else DrawTypeIcon(g, ir, it.IsSetSummary ? SetIcon : it.IconType, UiTheme.RarityColor(it.Quality));
                     }
                     int textX = card.X + (hasIcon ? 68 : 18);
                     int textW = card.Right - textX - pillW - 24;
 
                     // 名称
-                    using (SolidBrush nb = new SolidBrush(ItemMeta.GetRarityColor(it.Quality)))
+                    using (SolidBrush nb = new SolidBrush(UiTheme.RarityColor(it.Quality)))
                     {
                         g.DrawString(it.Name, fName, nb, new RectangleF(textX, card.Y + 8, textW, 26), sfL);
                     }
@@ -471,7 +472,7 @@ namespace ChroniconToolbox.UI
 
                     // 第三行：主要属性
                     string stats = it.StatsLine.Length > 0 ? it.StatsLine : "—";
-                    using (SolidBrush sb2 = new SolidBrush(Color.FromArgb(0xdd, 0xe1, 0xf4)))
+                    using (SolidBrush sb2 = new SolidBrush(UiTheme.ColInput))
                     {
                         g.DrawString(stats, fStats, sb2, new RectangleF(textX, card.Y + 52, textW + pillW + 12, 18), sfL);
                     }
@@ -492,13 +493,13 @@ namespace ChroniconToolbox.UI
             {
                 Rectangle track = new Rectangle(Width - ScrollW, 4, ScrollW, Height - 8);
                 using (GraphicsPath tp = UiTheme.RoundRect(new RectangleF(track.X + 3, track.Y, 4, track.Height), 2f))
-                using (SolidBrush tb = new SolidBrush(Color.FromArgb(0x1c, 0x1e, 0x2b)))
+                using (SolidBrush tb = new SolidBrush(UiTheme.CardColor))
                 {
                     g.FillPath(tb, tp);
                 }
                 Rectangle th = ThumbRect();
                 using (GraphicsPath hp = UiTheme.RoundRect(new RectangleF(th.X, th.Y, th.Width, th.Height), 3f))
-                using (SolidBrush hb = new SolidBrush(dragging || thumbHover ? Color.FromArgb(0x5b, 0x6a, 0xa8) : Color.FromArgb(0x3a, 0x41, 0x66)))
+                using (SolidBrush hb = new SolidBrush(dragging || thumbHover ? Color.FromArgb(0x5b, 0x6a, 0xa8) : UiTheme.BorderHover))
                 {
                     g.FillPath(hb, hp);
                 }

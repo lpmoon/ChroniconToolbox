@@ -26,7 +26,13 @@ namespace ChroniconToolbox.UI.Pages
         private List<HpLocator.Candidate> candidates = new List<HpLocator.Candidate>();
         private bool locating;
         private int autoTriedPid;
+        private int locatePid;   // 最近一次定位扫描的进程号
         private readonly Timer pollTimer;
+        // 喝药对象跨轮询复用：它记录上次喝药时间，每次轮询新建会让冷却失效
+        private AutoPotion autoPotion;
+        private ulong autoPotionHp;
+        private ulong autoPotionMaxHp;
+        private int autoPotionVk;
 
         public AutoPotionPage()
         {
@@ -35,7 +41,7 @@ namespace ChroniconToolbox.UI.Pages
 
             Label lblTitle = new Label();
             lblTitle.Text = "自动喝药";
-            lblTitle.Font = new Font("Microsoft YaHei UI", 18f, FontStyle.Bold);
+            lblTitle.Font = UiTheme.Ui(18f, FontStyle.Bold);
             lblTitle.ForeColor = UiTheme.ColTxt;
             lblTitle.BackColor = UiTheme.BgColor;
             lblTitle.AutoSize = true;
@@ -44,7 +50,7 @@ namespace ChroniconToolbox.UI.Pages
 
             Label lblTag = new Label();
             lblTag.Text = "Chronicon";
-            lblTag.Font = new Font("Microsoft YaHei UI", 10f);
+            lblTag.Font = UiTheme.Ui(10f);
             lblTag.ForeColor = UiTheme.ColSub;
             lblTag.BackColor = UiTheme.BgColor;
             lblTag.AutoSize = false;
@@ -89,7 +95,7 @@ namespace ChroniconToolbox.UI.Pages
 
             Label lblKeyTip = new Label();
             lblKeyTip.Text = "（单个字母或数字，必填）";
-            lblKeyTip.Font = new Font("Microsoft YaHei UI", 8.5f);
+            lblKeyTip.Font = UiTheme.Ui(8.5f);
             lblKeyTip.ForeColor = UiTheme.ColDim;
             lblKeyTip.BackColor = UiTheme.BgColor;
             lblKeyTip.AutoSize = true;
@@ -121,9 +127,9 @@ namespace ChroniconToolbox.UI.Pages
 
             candidateList = new ListBox();
             candidateList.BorderStyle = BorderStyle.None;
-            candidateList.BackColor = Color.FromArgb(0x1d, 0x1f, 0x2d);
+            candidateList.BackColor = UiTheme.InputColor;
             candidateList.ForeColor = UiTheme.ColTxt;
-            candidateList.Font = new Font("Microsoft YaHei UI", 9f);
+            candidateList.Font = UiTheme.Ui(9f);
             candidateList.Location = new Point(30, 352);
             candidateList.Size = new Size(800, 118);
             candidateList.DoubleClick += delegate { ApplySelectedCandidate(); };
@@ -133,7 +139,7 @@ namespace ChroniconToolbox.UI.Pages
             statusLabel.AutoSize = false;
             statusLabel.BackColor = UiTheme.BgColor;
             statusLabel.ForeColor = UiTheme.ColSub;
-            statusLabel.Font = new Font("Microsoft YaHei UI", 9f);
+            statusLabel.Font = UiTheme.Ui(9f);
             statusLabel.Location = new Point(30, 478);
             statusLabel.Size = new Size(800, 44);
             Controls.Add(statusLabel);
@@ -142,7 +148,7 @@ namespace ChroniconToolbox.UI.Pages
             lblHelp.AutoSize = false;
             lblHelp.BackColor = UiTheme.BgColor;
             lblHelp.ForeColor = UiTheme.ColDim;
-            lblHelp.Font = new Font("Microsoft YaHei UI", 8.8f);
+            lblHelp.Font = UiTheme.Ui(8.8f);
             lblHelp.Location = new Point(30, 528);
             lblHelp.Size = new Size(800, 132);
             lblHelp.Text = "使用步骤：\r\n"
@@ -182,7 +188,7 @@ namespace ChroniconToolbox.UI.Pages
         {
             Label l = new Label();
             l.Text = text;
-            l.Font = new Font("Microsoft YaHei UI", 9.5f);
+            l.Font = UiTheme.Ui(9.5f);
             l.ForeColor = UiTheme.ColSub;
             l.BackColor = UiTheme.BgColor;
             l.AutoSize = true;
@@ -194,9 +200,9 @@ namespace ChroniconToolbox.UI.Pages
         {
             TextBox t = new TextBox();
             t.BorderStyle = BorderStyle.FixedSingle;
-            t.BackColor = Color.FromArgb(0x1d, 0x1f, 0x2d);
+            t.BackColor = UiTheme.InputColor;
             t.ForeColor = UiTheme.ColTxt;
-            t.Font = new Font("Consolas", 10f);
+            t.Font = UiTheme.Mono(10f);
             t.Location = new Point(x, y);
             t.Size = new Size(w, 26);
             return t;
@@ -281,7 +287,7 @@ namespace ChroniconToolbox.UI.Pages
         private void StartLocate(bool forceScanAll)
         {
             if (locating) return;
-            int pid = GameProc.FindPid("Chronicon.exe");
+            int pid = GameProc.FindPid(GameProc.ProcessName);
             if (pid == 0)
             {
                 statusLabel.ForeColor = UiTheme.ColAmber;
@@ -294,6 +300,17 @@ namespace ChroniconToolbox.UI.Pages
             RunLocate(maxVal, forceScanAll);
         }
 
+        // 一次定位的结果：由后台线程算好后交回 UI 线程
+        private sealed class LocateOutcome
+        {
+            public List<HpLocator.Candidate> Candidates = new List<HpLocator.Candidate>();
+            public int Pid;
+            public long ScannedBytes;
+            public string Error = "";
+            public string Failure = "";   // 扫描过程抛出的异常消息
+        }
+
+        // 扫描要读整个进程内存，中间还有两次 1.2 秒的等待，放到后台线程执行，界面保持响应。
         private void RunLocate(double maxVal, bool forceScanAll)
         {
             locating = true;
@@ -303,59 +320,92 @@ namespace ChroniconToolbox.UI.Pages
             statusLabel.Text = maxVal > 0 && !forceScanAll
                 ? string.Format("正在按生命上限 {0:0} 搜索内存...", maxVal)
                 : "正在扫描内存（全量模式，稍慢）...";
-            Cursor old = Cursor.Current;
-            Cursor.Current = Cursors.WaitCursor;
-            Application.DoEvents();
+            System.Threading.ThreadPool.QueueUserWorkItem(delegate
+            {
+                FinishLocate(ScanGame(maxVal, forceScanAll));
+            });
+        }
+
+        // 在后台线程执行：使用独立的进程句柄，不碰页面上的 gameProcess（轮询还在用它）
+        private static LocateOutcome ScanGame(double maxVal, bool forceScanAll)
+        {
+            LocateOutcome o = new LocateOutcome();
             try
             {
-                AttachGame();
-                HpLocator.LocateResult r = (maxVal > 0 && !forceScanAll)
-                    ? HpLocator.LocateByValue(gameProcess, maxVal)
-                    : HpLocator.Locate(gameProcess);
-
-                candidates = r.Confirmed;
+                using (GameProc p = GameProc.Attach(GameProc.ProcessName))
+                {
+                    o.Pid = p.Pid;
+                    HpLocator.LocateResult r = (maxVal > 0 && !forceScanAll)
+                        ? HpLocator.LocateByValue(p, maxVal)
+                        : HpLocator.Locate(p);
+                    o.Candidates = r.Confirmed;
+                    o.ScannedBytes = r.ScannedBytes;
+                    o.Error = r.Error;
+                }
                 // 按血量比例从高到低排，最可能是当前血量的排在最前
-                candidates.Sort(delegate(HpLocator.Candidate a, HpLocator.Candidate b)
+                o.Candidates.Sort(delegate(HpLocator.Candidate a, HpLocator.Candidate b)
                 {
                     double ra = a.MaxValue > 0 ? a.HpValue / a.MaxValue : 0;
                     double rb = b.MaxValue > 0 ? b.HpValue / b.MaxValue : 0;
                     return rb.CompareTo(ra);
                 });
-                candidateList.Items.Clear();
-                for (int i = 0; i < candidates.Count; i++) candidateList.Items.Add(candidates[i].Describe());
-
-                if (candidates.Count == 0)
-                {
-                    statusLabel.ForeColor = UiTheme.ColAmber;
-                    statusLabel.Text = r.Error.Length > 0 ? r.Error : "未找到候选。";
-                }
-                else if (candidates.Count == 1)
-                {
-                    candidateList.SelectedIndex = 0;
-                    ApplySelectedCandidate();
-                    statusLabel.Text = "已自动选中唯一候选：" + candidates[0].Describe();
-                }
-                else
-                {
-                    candidateList.SelectedIndex = 0;
-                    statusLabel.ForeColor = r.Error.Length > 0 ? UiTheme.ColAmber : UiTheme.ColGreen;
-                    statusLabel.Text = r.Error.Length > 0
-                        ? r.Error
-                        : string.Format("找到 {0} 个候选（扫描 {1:0.0} MB），请双击最符合实际血量的一条。",
-                            candidates.Count, r.ScannedBytes / 1048576.0);
-                }
             }
             catch (Exception ex)
             {
-                statusLabel.ForeColor = UiTheme.ColAmber;
-                statusLabel.Text = "定位失败：" + ex.Message;
+                o.Failure = ex.Message;
             }
-            finally
+            return o;
+        }
+
+        // 回到 UI 线程展示结果；窗口已关闭时不再回调
+        private void FinishLocate(LocateOutcome o)
+        {
+            if (IsDisposed || Disposing || !IsHandleCreated) return;
+            try
             {
-                Cursor.Current = old;
-                locateButton.Enabled = true;
-                locateButton.Text = "定位血量地址";
-                locating = false;
+                BeginInvoke((MethodInvoker)delegate { ApplyLocateOutcome(o); });
+            }
+            catch (InvalidOperationException)
+            {
+                // 句柄正在销毁，放弃这次结果
+            }
+        }
+
+        private void ApplyLocateOutcome(LocateOutcome o)
+        {
+            locateButton.Enabled = true;
+            locateButton.Text = "定位血量地址";
+            locating = false;
+            if (o.Failure.Length > 0)
+            {
+                statusLabel.ForeColor = UiTheme.ColAmber;
+                statusLabel.Text = "定位失败：" + o.Failure;
+                return;
+            }
+            candidates = o.Candidates;
+            locatePid = o.Pid;
+            candidateList.Items.Clear();
+            for (int i = 0; i < candidates.Count; i++) candidateList.Items.Add(candidates[i].Describe());
+
+            if (candidates.Count == 0)
+            {
+                statusLabel.ForeColor = UiTheme.ColAmber;
+                statusLabel.Text = o.Error.Length > 0 ? o.Error : "未找到候选。";
+            }
+            else if (candidates.Count == 1)
+            {
+                candidateList.SelectedIndex = 0;
+                ApplySelectedCandidate();
+                statusLabel.Text = "已自动选中唯一候选：" + candidates[0].Describe();
+            }
+            else
+            {
+                candidateList.SelectedIndex = 0;
+                statusLabel.ForeColor = o.Error.Length > 0 ? UiTheme.ColAmber : UiTheme.ColGreen;
+                statusLabel.Text = o.Error.Length > 0
+                    ? o.Error
+                    : string.Format("找到 {0} 个候选（扫描 {1:0.0} MB），请双击最符合实际血量的一条。",
+                        candidates.Count, o.ScannedBytes / 1048576.0);
             }
         }
 
@@ -366,7 +416,8 @@ namespace ChroniconToolbox.UI.Pages
                 try { gameProcess.Dispose(); } catch { }
                 gameProcess = null;
             }
-            gameProcess = GameProc.Attach("Chronicon.exe");
+            gameProcess = GameProc.Attach(GameProc.ProcessName);
+            autoPotion = null;   // 进程对象已更换，旧实例还持有已释放的句柄
         }
 
         private void ApplySelectedCandidate()
@@ -376,7 +427,7 @@ namespace ChroniconToolbox.UI.Pages
             HpLocator.Candidate c = candidates[idx];
             ToolSettings.AutoPotionHpAddr = "0x" + c.HpAddr.ToString("X");
             ToolSettings.AutoPotionMaxHpAddr = "0x" + c.MaxAddr.ToString("X");
-            ToolSettings.AutoPotionPid = gameProcess != null ? gameProcess.Pid : 0;
+            ToolSettings.AutoPotionPid = locatePid;
             ToolSettings.AutoPotionMaxHpValue = c.MaxValue;   // 记住生命上限，下次自动定位
             ToolSettings.Save();
             maxHpBox.Text = c.MaxValue.ToString("0.#");
@@ -389,6 +440,7 @@ namespace ChroniconToolbox.UI.Pages
         private void Poll()
         {
             if (!ToolSettings.AutoPotionEnabled) return;
+            if (locating) return;   // 定位期间不轮询，避免覆盖"正在搜索"的提示
 
             int vk = AutoPotion.ParseKey(ToolSettings.AutoPotionKey);
             if (vk <= 0)
@@ -407,7 +459,7 @@ namespace ChroniconToolbox.UI.Pages
                 return;
             }
 
-            int pid = GameProc.FindPid("Chronicon.exe");
+            int pid = GameProc.FindPid(GameProc.ProcessName);
             if (pid == 0)
             {
                 statusLabel.ForeColor = UiTheme.ColSub;
@@ -441,7 +493,14 @@ namespace ChroniconToolbox.UI.Pages
             }
             if (gameProcess == null) return;
 
-            AutoPotion ap = new AutoPotion(gameProcess, hp, maxHp, vk);
+            if (autoPotion == null || autoPotionHp != hp || autoPotionMaxHp != maxHp || autoPotionVk != vk)
+            {
+                autoPotion = new AutoPotion(gameProcess, hp, maxHp, vk);
+                autoPotionHp = hp;
+                autoPotionMaxHp = maxHp;
+                autoPotionVk = vk;
+            }
+            AutoPotion ap = autoPotion;
             double pct = ap.GetHpPercent();
             if (pct < 0)
             {

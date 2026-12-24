@@ -5,20 +5,37 @@ using System;
 
 namespace ChroniconToolbox.Core
 {
+    // 自动喝药需要的最小进程访问能力；默认由 GameProc 实现，单元测试用假实现代替
+    internal interface IGameMemory
+    {
+        byte[] Read(ulong addr, int size);
+        bool SendKey(int vk);
+    }
+
     internal sealed class AutoPotion
     {
-        private readonly GameProc p;
+        private const int CooldownMs = 2000;   // 两次喝药之间的最短间隔
+
+        private readonly IGameMemory p;
         private readonly ulong hpAddr;
         private readonly ulong maxHpAddr;
         private readonly int vkKey;
-        private DateTime lastPotion;
+        private readonly Func<DateTime> now;
+        private DateTime lastPotion = DateTime.MinValue;
 
-        public AutoPotion(GameProc proc, ulong hpRuntimeAddr, ulong maxHpRuntimeAddr, int keyCode)
+        public AutoPotion(IGameMemory proc, ulong hpRuntimeAddr, ulong maxHpRuntimeAddr, int keyCode)
+            : this(proc, hpRuntimeAddr, maxHpRuntimeAddr, keyCode, null)
+        {
+        }
+
+        // clock 为空时使用系统时间；测试里注入可控的时钟
+        public AutoPotion(IGameMemory proc, ulong hpRuntimeAddr, ulong maxHpRuntimeAddr, int keyCode, Func<DateTime> clock)
         {
             p = proc;
             hpAddr = hpRuntimeAddr;
             maxHpAddr = maxHpRuntimeAddr;
             vkKey = keyCode;
+            now = clock ?? (delegate { return DateTime.Now; });
         }
 
         // 把用户填写的字符转成虚拟键码；只接受单个字母或数字，无效返回 0。
@@ -64,10 +81,10 @@ namespace ChroniconToolbox.Core
             if (vkKey <= 0) return false;
             double pct = GetHpPercent();
             if (pct < 0 || pct >= thresholdPercent) return false;
-            if ((DateTime.Now - lastPotion).TotalMilliseconds < 2000) return false;
+            if ((now() - lastPotion).TotalMilliseconds < CooldownMs) return false;
             if (p.SendKey(vkKey))
             {
-                lastPotion = DateTime.Now;
+                lastPotion = now();
                 return true;
             }
             return false;

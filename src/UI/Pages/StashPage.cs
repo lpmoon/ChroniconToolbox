@@ -21,7 +21,7 @@ namespace ChroniconToolbox.UI.Pages
 
             Label lblTitle = new Label();
             lblTitle.Text = "仓库解锁";
-            lblTitle.Font = new Font("Microsoft YaHei UI", 18f, FontStyle.Bold);
+            lblTitle.Font = UiTheme.Ui(18f, FontStyle.Bold);
             lblTitle.ForeColor = UiTheme.ColTxt;
             lblTitle.BackColor = UiTheme.BgColor;
             lblTitle.AutoSize = true;
@@ -30,7 +30,7 @@ namespace ChroniconToolbox.UI.Pages
 
             Label lblTag = new Label();
             lblTag.Text = "Chronicon";
-            lblTag.Font = new Font("Microsoft YaHei UI", 10f);
+            lblTag.Font = UiTheme.Ui(10f);
             lblTag.ForeColor = UiTheme.ColSub;
             lblTag.BackColor = UiTheme.BgColor;
             lblTag.AutoSize = false;
@@ -81,7 +81,7 @@ namespace ChroniconToolbox.UI.Pages
             stateLabel.AutoSize = false;
             stateLabel.BackColor = UiTheme.BgColor;
             stateLabel.ForeColor = UiTheme.ColSub;
-            stateLabel.Font = new Font("Microsoft YaHei UI", 9f);
+            stateLabel.Font = UiTheme.Ui(9f);
             stateLabel.Location = new Point(30, 356);
             stateLabel.Size = new Size(800, 120);
             Controls.Add(stateLabel);
@@ -90,7 +90,7 @@ namespace ChroniconToolbox.UI.Pages
             lblHelp.AutoSize = false;
             lblHelp.BackColor = UiTheme.BgColor;
             lblHelp.ForeColor = UiTheme.ColDim;
-            lblHelp.Font = new Font("Microsoft YaHei UI", 8.8f);
+            lblHelp.Font = UiTheme.Ui(8.8f);
             lblHelp.Location = new Point(30, 492);
             lblHelp.Size = new Size(800, 150);
             lblHelp.Text = "说明：\r\n"
@@ -107,7 +107,7 @@ namespace ChroniconToolbox.UI.Pages
         {
             Label l = new Label();
             l.Text = text;
-            l.Font = new Font("Microsoft YaHei UI", 11f, FontStyle.Bold);
+            l.Font = UiTheme.Ui(11f, FontStyle.Bold);
             l.ForeColor = UiTheme.ColTxt;
             l.BackColor = UiTheme.BgColor;
             l.AutoSize = true;
@@ -119,7 +119,7 @@ namespace ChroniconToolbox.UI.Pages
         {
             Label l = new Label();
             l.Text = text;
-            l.Font = new Font("Microsoft YaHei UI", 9f);
+            l.Font = UiTheme.Ui(9f);
             l.ForeColor = UiTheme.ColSub;
             l.BackColor = UiTheme.BgColor;
             l.AutoSize = false;

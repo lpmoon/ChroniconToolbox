@@ -13,8 +13,6 @@ namespace ChroniconToolbox.UI
         private static readonly Color TrackOn = Color.FromArgb(0x33, 0xc9, 0x77);
         private static readonly Color KnobOff = Color.FromArgb(0xd6, 0xda, 0xe8);
         private static readonly Color KnobOn = Color.FromArgb(0xff, 0xff, 0xff);
-        private static readonly Color TextOff = Color.FromArgb(0x9a, 0xa0, 0xb8);
-        private static readonly Color TextOn = Color.FromArgb(0x3d, 0xdc, 0x84);
 
         private bool on;
         private double animT;
@@ -169,8 +167,8 @@ namespace ChroniconToolbox.UI
 
             // 状态文字
             string txt = on ? "已启用" : "已关闭";
-            using (Font f = new Font("Microsoft YaHei UI", 10.5f, FontStyle.Bold))
-            using (SolidBrush b = new SolidBrush(Blend(TextOff, TextOn, animT)))
+            using (Font f = UiTheme.Ui(10.5f, FontStyle.Bold))
+            using (SolidBrush b = new SolidBrush(Blend(UiTheme.ColSub, UiTheme.ColGreen, animT)))
             using (StringFormat sf = new StringFormat())
             {
                 sf.Alignment = StringAlignment.Near;

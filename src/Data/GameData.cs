@@ -59,6 +59,12 @@ namespace ChroniconToolbox.Data
             catch
             {
             }
+            InvalidateDataCache();
+        }
+
+        // 物品数据或附魔表的来源变化后，清空内存里的缓存，下次读取时重新加载
+        public static void InvalidateDataCache()
+        {
             ItemLibrary.InvalidateCache();
             ItemMeta.ResetEnchants();
         }
@@ -348,8 +354,7 @@ namespace ChroniconToolbox.Data
                 }
             }
 
-            ItemLibrary.InvalidateCache();
-            ItemMeta.ResetEnchants();
+            InvalidateDataCache();
             bool iconsOk = EnsureCachedIcons();
 
             res.Ok = true;

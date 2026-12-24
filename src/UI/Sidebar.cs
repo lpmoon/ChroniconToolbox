@@ -1,18 +1,35 @@
 // Chronicon 工具箱 —— 左侧导航栏
 using System;
+using System.Collections.Generic;
 using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Windows.Forms;
 
 namespace ChroniconToolbox.UI
 {
+    internal enum NavIcon
+    {
+        Fog,         // 圆形罗盘
+        Equipment,   // 六边形护盾
+        List         // 列表
+    }
+
+    // 侧边栏的一个导航项：标题、副标题与图标种类
+    internal class NavItem
+    {
+        public string Title = "";
+        public string Subtitle = "";
+        public NavIcon Icon;
+    }
+
     internal sealed class Sidebar : Control
     {
-        private readonly string[] titles = new string[] { "迷雾开关", "装备提取", "物品图鉴", "仓库解锁", "自动喝药", "设置" };
-        private readonly string[] subs = new string[] { "小地图全图显示", "装备列表与搜索", "游戏全部物品库", "个人 / 共享仓库", "低血量自动喝药", "游戏目录与数据" };
+        private readonly IList<NavItem> items;
         private int selected;
         private int hover = -1;
         public event EventHandler NavigationChanged;
+        // 版本号取自程序集，避免与 AssemblyInfo 不一致
+        private static readonly string VersionText = "v" + typeof(Sidebar).Assembly.GetName().Version.ToString(3);
 
         public int SelectedIndex
         {
@@ -20,8 +37,9 @@ namespace ChroniconToolbox.UI
             set { selected = value; Invalidate(); }
         }
 
-        public Sidebar()
+        public Sidebar(IList<NavItem> navItems)
         {
+            items = navItems;
             SetStyle(ControlStyles.AllPaintingInWmPaint | ControlStyles.UserPaint |
                      ControlStyles.OptimizedDoubleBuffer | ControlStyles.ResizeRedraw, true);
             BackColor = UiTheme.SideColor;
@@ -35,7 +53,7 @@ namespace ChroniconToolbox.UI
         protected override void OnMouseMove(MouseEventArgs e)
         {
             int h = -1;
-            for (int i = 0; i < titles.Length; i++)
+            for (int i = 0; i < items.Count; i++)
             {
                 if (ItemRect(i).Contains(e.Location)) h = i;
             }
@@ -60,7 +78,7 @@ namespace ChroniconToolbox.UI
         {
             base.OnMouseClick(e);
             if (e.Button != MouseButtons.Left) return;
-            for (int i = 0; i < titles.Length; i++)
+            for (int i = 0; i < items.Count; i++)
             {
                 if (ItemRect(i).Contains(e.Location) && i != selected)
                 {
@@ -92,30 +110,30 @@ namespace ChroniconToolbox.UI
             {
                 g.FillPath(lb, logo);
             }
-            using (Font lf = new Font("Microsoft YaHei UI", 13f, FontStyle.Bold))
-            using (SolidBrush lb2 = new SolidBrush(Color.FromArgb(0x0c, 0x10, 0x22)))
+            using (Font lf = UiTheme.Ui(13f, FontStyle.Bold))
+            using (SolidBrush lb2 = new SolidBrush(UiTheme.ColOnAccent))
             using (StringFormat sf = new StringFormat())
             {
                 sf.Alignment = StringAlignment.Center;
                 sf.LineAlignment = StringAlignment.Center;
                 g.DrawString("C", lf, lb2, new RectangleF(16, 24, 30, 30), sf);
             }
-            using (Font tf = new Font("Microsoft YaHei UI", 11.5f, FontStyle.Bold))
+            using (Font tf = UiTheme.Ui(11.5f, FontStyle.Bold))
             using (SolidBrush tb = new SolidBrush(UiTheme.ColTxt))
             {
                 g.DrawString("Chronicon", tf, tb, 54, 20);
             }
-            using (Font sf2 = new Font("Microsoft YaHei UI", 8.5f))
+            using (Font sf2 = UiTheme.Ui(8.5f))
             using (SolidBrush sb = new SolidBrush(UiTheme.ColDim))
             {
                 g.DrawString("工具箱", sf2, sb, 55, 41);
             }
 
             // 导航项
-            using (Font nf = new Font("Microsoft YaHei UI", 10.5f, FontStyle.Bold))
-            using (Font nf2 = new Font("Microsoft YaHei UI", 8f))
+            using (Font nf = UiTheme.Ui(10.5f, FontStyle.Bold))
+            using (Font nf2 = UiTheme.Ui(8f))
             {
-                for (int i = 0; i < titles.Length; i++)
+                for (int i = 0; i < items.Count; i++)
                 {
                     Rectangle r = ItemRect(i);
                     bool sel = (i == selected);
@@ -141,7 +159,7 @@ namespace ChroniconToolbox.UI
 
                     // 图标
                     float ix = r.X + 16, iy = r.Y + r.Height / 2f;
-                    if (i == 0)
+                    if (items[i].Icon == NavIcon.Fog)
                     {
                         using (Pen pen = new Pen(sel ? UiTheme.Accent : fg, 1.7f))
                         {
@@ -150,7 +168,7 @@ namespace ChroniconToolbox.UI
                             g.DrawLine(pen, ix + 5, iy + 4, ix + 11, iy + 4);
                         }
                     }
-                    else if (i == 1)
+                    else if (items[i].Icon == NavIcon.Equipment)
                     {
                         PointF[] poly = new PointF[]
                         {
@@ -181,16 +199,16 @@ namespace ChroniconToolbox.UI
                     using (SolidBrush tb = new SolidBrush(fg))
                     using (SolidBrush sb2 = new SolidBrush(sub))
                     {
-                        g.DrawString(titles[i], nf, tb, r.X + 42, r.Y + 8);
-                        g.DrawString(subs[i], nf2, sb2, r.X + 43, r.Y + 30);
+                        g.DrawString(items[i].Title, nf, tb, r.X + 42, r.Y + 8);
+                        g.DrawString(items[i].Subtitle, nf2, sb2, r.X + 43, r.Y + 30);
                     }
                 }
             }
 
-            using (Font ff = new Font("Microsoft YaHei UI", 8f))
+            using (Font ff = UiTheme.Ui(8f))
             using (SolidBrush fb = new SolidBrush(Color.FromArgb(0x4c, 0x51, 0x68)))
             {
-                g.DrawString("v1.2  ·  本地只读工具", ff, fb, 16, Height - 34);
+                g.DrawString(VersionText + "  ·  本地工具", ff, fb, 16, Height - 34);
             }
         }
     }

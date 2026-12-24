@@ -52,11 +52,15 @@
     <Compile Include="src\Models\Models.cs" />
     <Compile Include="src\Data\ToolSettings.cs" />
     <Compile Include="src\Data\GameData.cs" />
+    <Compile Include="src\Data\SaveModel.cs" />
     <Compile Include="src\Data\SaveReader.cs" />
+    <Compile Include="src\Data\ItemWriter.cs" />
     <Compile Include="src\Data\ItemLibrary.cs" />
     <Compile Include="src\Data\ItemMeta.cs" />
     <Compile Include="src\Data\StashUnlock.cs" />
+    <Compile Include="src\Data\CharacterLevels.cs" />
     <Compile Include="src\UI\UiTheme.cs" />
+    <Compile Include="src\UI\ItemText.cs" />
     <Compile Include="src\UI\ToggleSwitch.cs" />
     <Compile Include="src\UI\StatusCard.cs" />
     <Compile Include="src\UI\FlatButton.cs" />
@@ -64,10 +68,12 @@
     <Compile Include="src\UI\EquipmentList.cs" />
     <Compile Include="src\UI\ItemDetailForm.cs" />
     <Compile Include="src\UI\Dialogs\InitFlow.cs" />
+    <Compile Include="src\UI\Dialogs\StatEditorForm.cs" />
     <Compile Include="src\UI\Pages\FogPage.cs" />
     <Compile Include="src\UI\Pages\EquipmentPage.cs" />
     <Compile Include="src\UI\Pages\LibraryPage.cs" />
     <Compile Include="src\UI\Pages\StashPage.cs" />
+    <Compile Include="src\UI\Pages\LevelPage.cs" />
     <Compile Include="src\UI\Pages\AutoPotionPage.cs" />
     <Compile Include="src\UI\Pages\SettingsPage.cs" />
   </ItemGroup>

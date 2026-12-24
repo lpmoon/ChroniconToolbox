@@ -1,7 +1,6 @@
 ﻿// Chronicon 工具箱 —— 物品类型/品质/附魔元数据
 using System;
 using System.Collections.Generic;
-using System.Drawing;
 using System.IO;
 using System.Reflection;
 using System.Text;
@@ -69,20 +68,6 @@ namespace ChroniconToolbox.Data
             }
         }
 
-        public static Color GetRarityColor(int q)
-        {
-            switch (q)
-            {
-                case 0: return Color.FromArgb(0xb0, 0xb6, 0xcc);
-                case 1: return Color.FromArgb(0x4f, 0xd0, 0x7a);
-                case 2: return Color.FromArgb(0x4a, 0xa3, 0xff);
-                case 3: return Color.FromArgb(0xb4, 0x7c, 0xff);
-                case 4: return Color.FromArgb(0xff, 0x9f, 0x43);
-                case 5: return Color.FromArgb(0xff, 0x5d, 0x6c);
-                default: return Color.FromArgb(0xb0, 0xb6, 0xcc);
-            }
-        }
-
         public static string FormatNumber(double v)
         {
             if (double.IsNaN(v) || double.IsInfinity(v)) return "0";
@@ -93,12 +78,14 @@ namespace ChroniconToolbox.Data
 
         private static Dictionary<int, string> enchantNames;
         private static Dictionary<int, string> enchantTxt;
+        private static Dictionary<string, int> enchantIdByName;
 
         private static void EnsureEnchants()
         {
             if (enchantNames != null) return;
             enchantNames = new Dictionary<int, string>();
             enchantTxt = new Dictionary<int, string>();
+            enchantIdByName = new Dictionary<string, int>(StringComparer.Ordinal);
             StreamReader sr = null;
             try
             {
@@ -130,6 +117,7 @@ namespace ChroniconToolbox.Data
                     if (!int.TryParse(p[0], out id)) continue;
                     enchantNames[id] = p[1];
                     enchantTxt[id] = p.Length > 2 ? p[2] : "";
+                    if (!enchantIdByName.ContainsKey(p[1])) enchantIdByName[p[1]] = id;
                 }
             }
             catch
@@ -155,10 +143,81 @@ namespace ChroniconToolbox.Data
             return enchantTxt.TryGetValue(id, out v) ? v : "";
         }
 
+        // 按名称反查附魔 id：itemdb 的固定词条只存词条名，需要拿它去附魔表里找描述文案
+        public static int FindEnchantIdByName(string name)
+        {
+            EnsureEnchants();
+            if (string.IsNullOrEmpty(name)) return 0;
+            int id;
+            return enchantIdByName.TryGetValue(name, out id) ? id : 0;
+        }
+
+        // 把固定词条（如"格挡剑 +100"）翻译成游戏内文案。
+        //   描述不含 AMOUNT → 直接给出完整句子（如"此剑允许在没有盾牌的情况下进行格挡."）
+        //   描述含 AMOUNT   → 原文后附参数值，不猜百分比：各词条的换算系数并不统一
+        //                      （实测"格挡几率上限 +100"游戏内是 +20%，而"宁静祥和 +100"是 100%）
+        // 找不到同名附魔时原样返回。
+        // 独特物品的固定词条参数无法从数据文件读取（游戏为 YYC 编译，换算逻辑在原生代码里），
+        // 这里维护已实测确认的数值。未收录的词条返回 -1，调用方据此跳过，避免写出错误百分比。
+        private static readonly Dictionary<int, double> EnchantFixedValues = BuildEnchantFixedValues();
+
+        private static Dictionary<int, double> BuildEnchantFixedValues()
+        {
+            Dictionary<int, double> m = new Dictionary<int, double>();
+            m[137] = 5;    // 次级属性 +5%（attrs 里的 +100 对应参数 5）
+            m[138] = 20;   // 格挡几率上限 +20%
+            return m;
+        }
+
+        public static double GetEnchantFixedValue(int id)
+        {
+            double v;
+            return EnchantFixedValues.TryGetValue(id, out v) ? v : -1;
+        }
+
+        // 把"格挡剑 +100"拆成词条名与数值；没有数值部分时返回 false，名称原样带出
+        public static bool ParseAttribute(string attr, out string name, out double value)
+        {
+            name = attr == null ? "" : attr.Trim();
+            value = 0;
+            if (name.Length == 0) return false;
+            int sp = name.LastIndexOf(' ');
+            if (sp <= 0) return false;
+            string num = name.Substring(sp + 1).Trim();
+            if (num.EndsWith("%", StringComparison.Ordinal)) num = num.Substring(0, num.Length - 1);
+            if (num.StartsWith("+", StringComparison.Ordinal)) num = num.Substring(1);
+            double v;
+            if (!double.TryParse(num, System.Globalization.NumberStyles.Float,
+                    System.Globalization.CultureInfo.InvariantCulture, out v)) return false;
+            value = v;
+            name = name.Substring(0, sp).Trim();
+            return true;
+        }
+
+        public static string DescribeAttribute(string attr)
+        {
+            if (string.IsNullOrEmpty(attr)) return attr;
+            string name;
+            double value;
+            bool hasValue = ParseAttribute(attr, out name, out value);
+
+            int id = FindEnchantIdByName(name);
+            if (id <= 0) return attr;
+            string desc = GetEnchantText(id);
+            if (desc.Length == 0) return attr;
+            if (desc.IndexOf("AMOUNT", StringComparison.Ordinal) < 0)
+                return name + "：" + desc;
+            double fixedVal = GetEnchantFixedValue(id);
+            if (fixedVal >= 0)
+                return name + "：" + desc.Replace("AMOUNT", FormatNumber(fixedVal));
+            return name + "：" + desc + "（参数 " + (hasValue ? FormatNumber(value) : "—") + "）";
+        }
+
         public static void ResetEnchants()
         {
             enchantNames = null;
             enchantTxt = null;
+            enchantIdByName = null;
         }
     }
 }

@@ -20,7 +20,6 @@ namespace ChroniconToolbox.Data
         public const int SharedMaxSlots = 640;    // 共享仓库总容量（64 行 × 10 列）
         public const int Columns = 10;
 
-        private const uint ContainerMarker = 0x25B;  // 槽位容器的标记值
         private const string BackupSuffix = ".unlockbak";
 
         public sealed class UnlockResult
@@ -33,19 +32,9 @@ namespace ChroniconToolbox.Data
             public int After;
         }
 
-        // 空槽位：key = 0.0（type 0 + double 0），value = ""（type 1 + 长度 0）
-        private static byte[] EmptyEntry()
-        {
-            return new byte[]
-            {
-                0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-                1, 0, 0, 0, 0, 0, 0, 0
-            };
-        }
-
         public static bool IsGameRunning()
         {
-            return GameProc.FindPid("Chronicon.exe") != 0;
+            return GameProc.IsRunning();
         }
 
         // ---------------------------------------------------------------- 个人仓库
@@ -156,19 +145,12 @@ namespace ChroniconToolbox.Data
         {
             try
             {
-                string text = File.ReadAllText(charFile, Encoding.UTF8);
-                int start, len;
-                if (!FindValue(text, "c", out start, out len)) return -1;
-                byte[] raw = HexToBytes(text.Substring(start, len));
-                for (int i = 0; i + 12 <= raw.Length; i++)
-                {
-                    double d = BitConverter.ToDouble(raw, i);
-                    if (d != Math.Floor(d)) continue;
-                    if (d < Columns || d > PersonalMaxSlots) continue;
-                    if (((int)d % Columns) != 0) continue;
-                    if (raw[i + 8] != 1 || raw[i + 9] != 0 || raw[i + 10] != 0 || raw[i + 11] != 0) continue;
-                    return (int)d;
-                }
+                string hex;
+                if (!CharSaveFile.Load(charFile).TryGetString("c", out hex) || hex == null) return -1;
+                byte[] raw = SaveHex.ToBytes(hex);
+                int hit = FindCounter(raw, PersonalMaxSlots);
+                if (hit < 0) return -1;
+                return (int)BitConverter.ToDouble(raw, hit);
             }
             catch
             {
@@ -183,13 +165,9 @@ namespace ChroniconToolbox.Data
             {
                 string stashFile = Path.Combine(SaveReader.GetSaveDirectory(), "player.stash");
                 if (!File.Exists(stashFile)) return -1;
-                string text = File.ReadAllText(stashFile, Encoding.UTF8);
-                int start, len;
-                if (!FindValue(text, "sz", out start, out len)) return -1;
-                double v;
-                if (!double.TryParse(text.Substring(start, len).Trim(), System.Globalization.NumberStyles.Float,
-                        System.Globalization.CultureInfo.InvariantCulture, out v)) return -1;
-                return (int)v;
+                string token;
+                if (!CharSaveFile.Load(stashFile).TryGetRawNumber("sz", out token)) return -1;
+                return ParseInt(token);
             }
             catch
             {
@@ -203,18 +181,18 @@ namespace ChroniconToolbox.Data
         {
             before = 0;
             error = "";
-            string text;
+            CharSaveFile save;
             try
             {
-                text = File.ReadAllText(path, Encoding.UTF8);
+                save = CharSaveFile.Load(path);
             }
             catch (Exception ex)
             {
                 error = "读取存档失败：" + ex.Message;
                 return false;
             }
-            int start, len;
-            if (!FindValue(text, "c", out start, out len))
+            string hex;
+            if (!save.TryGetString("c", out hex) || hex == null)
             {
                 error = "存档中找不到角色杂项字段 c。";
                 return false;
@@ -222,72 +200,52 @@ namespace ChroniconToolbox.Data
             byte[] raw;
             try
             {
-                raw = HexToBytes(text.Substring(start, len));
+                raw = SaveHex.ToBytes(hex);
             }
             catch (Exception ex)
             {
                 error = "字段 c 解析失败：" + ex.Message;
                 return false;
             }
-            int hit = -1;
-            double hitVal = 0;
-            for (int i = 0; i + 12 <= raw.Length; i++)
-            {
-                double d = BitConverter.ToDouble(raw, i);
-                if (d != Math.Floor(d)) continue;
-                if (d < Columns || d > target) continue;
-                if (((int)d % Columns) != 0) continue;
-                if (raw[i + 8] != 1 || raw[i + 9] != 0 || raw[i + 10] != 0 || raw[i + 11] != 0) continue;
-                hit = i;
-                hitVal = d;
-                break;
-            }
+            int hit = FindCounter(raw, target);
             if (hit < 0)
             {
                 error = "未在角色存档中找到个人仓库解锁计数。";
                 return false;
             }
-            before = (int)hitVal;
+            before = (int)BitConverter.ToDouble(raw, hit);
             if (before >= target) return false; // 已经满格
             if (!Backup(path, out error)) return false;
             Array.Copy(BitConverter.GetBytes((double)target), 0, raw, hit, 8);
-            string newText = text.Substring(0, start) + BytesToHex(raw) + text.Substring(start + len);
-            try
-            {
-                File.WriteAllText(path, newText, new UTF8Encoding(false));
-            }
-            catch (Exception ex)
-            {
-                error = "写入存档失败：" + ex.Message;
-                return false;
-            }
-            return true;
+            string newText = save.ReplaceString("c", SaveHex.FromBytes(raw).ToUpperInvariant());
+            return WriteSave(save, newText, out error);
         }
 
         // ---------------------------------------------------------------- 存档字段编辑
+        // 槽位容器不足 targetSlots 时，在末尾补「空物品 + 空数量」的槽位
         private static bool EditContainer(string path, string key, int targetSlots,
                                           out int before, out int after, out string error)
         {
             before = 0;
             after = 0;
             error = "";
-            string text;
+            CharSaveFile save;
             try
             {
-                text = File.ReadAllText(path, Encoding.UTF8);
+                save = CharSaveFile.Load(path);
             }
             catch (Exception ex)
             {
                 error = "读取存档失败：" + ex.Message;
                 return false;
             }
-            int start, len;
-            if (!FindValue(text, key, out start, out len))
+            string hex;
+            if (!save.TryGetString(key, out hex) || hex == null)
             {
                 error = "存档中找不到字段 \"" + key + "\"。";
                 return false;
             }
-            if (len == 0)
+            if (hex.Length == 0)
             {
                 error = "字段 \"" + key + "\" 为空。";
                 return false;
@@ -295,76 +253,84 @@ namespace ChroniconToolbox.Data
             byte[] raw;
             try
             {
-                raw = HexToBytes(text.Substring(start, len));
+                raw = SaveHex.ToBytes(hex);
             }
             catch (Exception ex)
             {
                 error = "字段 \"" + key + "\" 解析失败：" + ex.Message;
                 return false;
             }
-            byte[] rebuilt;
-            string buildError;
-            if (!RebuildContainer(raw, targetSlots, out rebuilt, out before, out buildError))
+            if (raw.Length < 8)
             {
-                error = buildError;
+                error = "槽位容器数据过短。";
                 return false;
             }
-            after = Math.Max(before, targetSlots);
-            string newText = text.Substring(0, start) + BytesToHex(rebuilt) + text.Substring(start + len);
-            if (!Backup(path, out error)) return false;
+            if (BitConverter.ToUInt32(raw, 0) != ItemContainer.Marker)
+            {
+                error = string.Format("槽位容器标记异常：0x{0:x}", BitConverter.ToUInt32(raw, 0));
+                return false;
+            }
+            ItemContainer container;
             try
             {
-                File.WriteAllText(path, newText, new UTF8Encoding(false));
+                container = ItemContainer.Decode(hex);
             }
             catch (Exception ex)
             {
-                error = "写入存档失败：" + ex.Message;
+                error = "槽位容器结构损坏：" + ex.Message;
                 return false;
             }
-            return true;
+            before = container.Slots.Count;
+            if (before >= targetSlots)
+            {
+                after = before;
+                return false; // 已经是满格
+            }
+            for (int i = before; i < targetSlots; i++)
+            {
+                // 空槽位与游戏原生一致：物品是数值 0，数量是空字符串
+                ItemContainer.Slot slot = new ItemContainer.Slot();
+                slot.Item = SaveVariant.NewNum(0);
+                slot.Quantity = SaveVariant.NewStr("");
+                container.Slots.Add(slot);
+            }
+            after = targetSlots;
+            if (!Backup(path, out error)) return false;
+            string newText = save.ReplaceString(key, container.Encode().ToUpperInvariant());
+            return WriteSave(save, newText, out error);
         }
 
         private static bool EditNumber(string path, string key, int value, out int before, out string error)
         {
             before = 0;
             error = "";
-            string text;
+            CharSaveFile save;
             try
             {
-                text = File.ReadAllText(path, Encoding.UTF8);
+                save = CharSaveFile.Load(path);
             }
             catch (Exception ex)
             {
                 error = "读取存档失败：" + ex.Message;
                 return false;
             }
-            int start, len;
-            if (!FindValue(text, key, out start, out len))
+            string token;
+            if (!save.TryGetRawNumber(key, out token))
             {
                 error = "存档中找不到字段 \"" + key + "\"。";
                 return false;
             }
-            double cur;
-            if (!double.TryParse(text.Substring(start, len).Trim(), System.Globalization.NumberStyles.Float,
-                    System.Globalization.CultureInfo.InvariantCulture, out cur))
+            int cur = ParseInt(token);
+            if (cur < 0)
             {
                 error = "字段 \"" + key + "\" 不是数字。";
                 return false;
             }
-            before = (int)cur;
+            before = cur;
             if (before >= value) return true;
             if (!Backup(path, out error)) return false;
-            string newText = text.Substring(0, start) + value + ".0" + text.Substring(start + len);
-            try
-            {
-                File.WriteAllText(path, newText, new UTF8Encoding(false));
-            }
-            catch (Exception ex)
-            {
-                error = "写入存档失败：" + ex.Message;
-                return false;
-            }
-            return true;
+            string newText = save.ReplaceRawNumber(key, value + ".0");
+            return WriteSave(save, newText, out error);
         }
 
         private static bool Backup(string path, out string error)
@@ -384,137 +350,44 @@ namespace ChroniconToolbox.Data
             }
         }
 
-        // 定位顶层 "key":<value> 的值区间（不含引号）
-        private static bool FindValue(string text, string key, out int start, out int length)
+        private static bool WriteSave(CharSaveFile save, string newText, out string error)
         {
-            start = -1;
-            length = 0;
-            string pattern = "\"" + key + "\":";
-            int i = text.IndexOf(pattern, StringComparison.Ordinal);
-            if (i < 0) return false;
-            int p = i + pattern.Length;
-            if (p >= text.Length) return false;
-            if (text[p] == '"')
+            error = "";
+            try
             {
-                int end = text.IndexOf('"', p + 1);
-                if (end < 0) return false;
-                start = p + 1;
-                length = end - p - 1;
+                File.WriteAllText(save.Path, newText, new UTF8Encoding(save.HasBom));
                 return true;
             }
-            int e = p;
-            while (e < text.Length && text[e] != ',' && text[e] != '}') e++;
-            start = p;
-            length = e - p;
-            return length > 0;
-        }
-
-        private static bool RebuildContainer(byte[] raw, int targetSlots, out byte[] result,
-                                             out int before, out string error)
-        {
-            result = null;
-            before = 0;
-            error = "";
-            if (raw.Length < 8)
+            catch (Exception ex)
             {
-                error = "槽位容器数据过短。";
+                error = "写入存档失败：" + ex.Message;
                 return false;
             }
-            uint marker = BitConverter.ToUInt32(raw, 0);
-            if (marker != ContainerMarker)
-            {
-                error = string.Format("槽位容器标记异常：0x{0:x}", marker);
-                return false;
-            }
-            int count = (int)BitConverter.ToUInt32(raw, 4);
-            int p = 8;
-            for (int i = 0; i < count; i++)
-            {
-                if (!SkipVariant(raw, ref p) || !SkipVariant(raw, ref p))
-                {
-                    error = "槽位容器结构损坏（第 " + i + " 项）。";
-                    return false;
-                }
-            }
-            // 槽位之后还有一段固定尾部数据（容器自身属性），必须原样保留
-            int trailerLen = raw.Length - p;
-            if (trailerLen < 0)
-            {
-                error = "槽位容器长度与项目数不一致。";
-                return false;
-            }
-            before = count;
-            if (count >= targetSlots)
-            {
-                result = raw;
-                return false; // 已经是满格
-            }
-            byte[] empty = EmptyEntry();
-            int pad = targetSlots - count;
-            int entryBytes = p - 8;
-            byte[] buf = new byte[8 + entryBytes + pad * empty.Length + trailerLen];
-            Array.Copy(raw, 0, buf, 0, 4);
-            Array.Copy(BitConverter.GetBytes((uint)targetSlots), 0, buf, 4, 4);
-            Array.Copy(raw, 8, buf, 8, entryBytes);
-            int off = 8 + entryBytes;
-            for (int i = 0; i < pad; i++)
-            {
-                Array.Copy(empty, 0, buf, off, empty.Length);
-                off += empty.Length;
-            }
-            Array.Copy(raw, p, buf, off, trailerLen);
-            result = buf;
-            return true;
         }
 
-        private static bool SkipVariant(byte[] b, ref int p)
+        // 解析存档里的裸数字；不是数字时返回 -1
+        private static int ParseInt(string token)
         {
-            if (p + 4 > b.Length) return false;
-            uint t = BitConverter.ToUInt32(b, p);
-            p += 4;
-            if (t == 0 || t == 13)
-            {
-                p += 8;
-                return p <= b.Length;
-            }
-            if (t == 1)
-            {
-                if (p + 4 > b.Length) return false;
-                int n = (int)BitConverter.ToUInt32(b, p);
-                p += 4 + n;
-                return p <= b.Length && n >= 0;
-            }
-            if (t == 2) return true;
-            return false;
+            double v;
+            if (!double.TryParse((token ?? "").Trim(), System.Globalization.NumberStyles.Float,
+                    System.Globalization.CultureInfo.InvariantCulture, out v)) return -1;
+            return (int)v;
         }
 
-        private static byte[] HexToBytes(string hex)
+        // 在容器字节里定位解锁计数：一个 10 的倍数的 double，后面紧跟 01 00 00 00。
+        // 这是按字节偏移扫描的启发式，返回命中偏移，找不到返回 -1。
+        private static int FindCounter(byte[] raw, int max)
         {
-            if ((hex.Length & 1) != 0) throw new Exception("十六进制长度异常");
-            byte[] r = new byte[hex.Length / 2];
-            for (int i = 0; i < r.Length; i++)
+            for (int i = 0; i + 12 <= raw.Length; i++)
             {
-                int hi = HexVal(hex[i * 2]);
-                int lo = HexVal(hex[i * 2 + 1]);
-                if (hi < 0 || lo < 0) throw new Exception("十六进制字符异常");
-                r[i] = (byte)((hi << 4) | lo);
+                double d = BitConverter.ToDouble(raw, i);
+                if (d != Math.Floor(d)) continue;
+                if (d < Columns || d > max) continue;
+                if (((int)d % Columns) != 0) continue;
+                if (raw[i + 8] != 1 || raw[i + 9] != 0 || raw[i + 10] != 0 || raw[i + 11] != 0) continue;
+                return i;
             }
-            return r;
-        }
-
-        private static int HexVal(char c)
-        {
-            if (c >= '0' && c <= '9') return c - '0';
-            if (c >= 'a' && c <= 'f') return c - 'a' + 10;
-            if (c >= 'A' && c <= 'F') return c - 'A' + 10;
             return -1;
-        }
-
-        private static string BytesToHex(byte[] b)
-        {
-            StringBuilder sb = new StringBuilder(b.Length * 2);
-            for (int i = 0; i < b.Length; i++) sb.Append(b[i].ToString("X2"));
-            return sb.ToString();
         }
     }
 }

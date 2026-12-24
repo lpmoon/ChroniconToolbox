@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Release</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">x64</Platform>
+    <ProjectGuid>{B4E1C2D3-5A6F-4B7C-8D9E-0F1A2B3C4D5E}</ProjectGuid>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>ChroniconToolbox.Tests</RootNamespace>
+    <AssemblyName>ChroniconToolbox.Tests</AssemblyName>
+    <TargetFrameworkVersion>v4.0</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <OutputPath>bin\</OutputPath>
+    <PlatformTarget>x64</PlatformTarget>
+    <Optimize>true</Optimize>
+    <DebugType>none</DebugType>
+    <DefineConstants>TRACE</DefineConstants>
+    <IntermediateOutputPath>obj\</IntermediateOutputPath>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Drawing" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Include="TestRunner.cs" />
+    <Compile Include="TestData.cs" />
+    <Compile Include="SaveModelTests.cs" />
+    <Compile Include="ItemWriterTests.cs" />
+    <Compile Include="SaveReaderTests.cs" />
+    <Compile Include="ItemMetaTests.cs" />
+    <Compile Include="StashUnlockTests.cs" />
+    <Compile Include="CharacterLevelsTests.cs" />
+    <Compile Include="AutoPotionTests.cs" />
+  </ItemGroup>
+
+  <!-- 直接编译受测源码（类型都是 internal，链接源码比引用 exe 更直接） -->
+  <ItemGroup>
+    <Compile Include="..\src\Core\AutoPotion.cs">
+      <Link>src\Core\AutoPotion.cs</Link>
+    </Compile>
+    <Compile Include="..\src\Core\GameProcess.cs">
+      <Link>src\Core\GameProcess.cs</Link>
+    </Compile>
+    <Compile Include="..\src\Core\NativeApi.cs">
+      <Link>src\Core\NativeApi.cs</Link>
+    </Compile>
+    <Compile Include="..\src\Data\StashUnlock.cs">
+      <Link>src\Data\StashUnlock.cs</Link>
+    </Compile>
+    <Compile Include="..\src\Data\CharacterLevels.cs">
+      <Link>src\Data\CharacterLevels.cs</Link>
+    </Compile>
+    <Compile Include="..\src\UI\ItemText.cs">
+      <Link>src\UI\ItemText.cs</Link>
+    </Compile>
+    <Compile Include="..\src\Models\Models.cs">
+      <Link>src\Models\Models.cs</Link>
+    </Compile>
+    <Compile Include="..\src\Data\SaveModel.cs">
+      <Link>src\Data\SaveModel.cs</Link>
+    </Compile>
+    <Compile Include="..\src\Data\SaveReader.cs">
+      <Link>src\Data\SaveReader.cs</Link>
+    </Compile>
+    <Compile Include="..\src\Data\ItemWriter.cs">
+      <Link>src\Data\ItemWriter.cs</Link>
+    </Compile>
+    <Compile Include="..\src\Data\ItemMeta.cs">
+      <Link>src\Data\ItemMeta.cs</Link>
+    </Compile>
+    <Compile Include="..\src\Data\ItemLibrary.cs">
+      <Link>src\Data\ItemLibrary.cs</Link>
+    </Compile>
+    <Compile Include="..\src\Data\GameData.cs">
+      <Link>src\Data\GameData.cs</Link>
+    </Compile>
+    <Compile Include="..\src\Data\ToolSettings.cs">
+      <Link>src\Data\ToolSettings.cs</Link>
+    </Compile>
+  </ItemGroup>
+
+  <!-- 与主工程一致的内置数据资源，测试里走嵌入资源回退分支 -->
+  <ItemGroup>
+    <EmbeddedResource Include="..\src\Resources\itemdb.tsv">
+      <Link>itemdb.tsv</Link>
+      <LogicalName>itemdb.tsv</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="..\src\Resources\enchants.tsv">
+      <Link>enchants.tsv</Link>
+      <LogicalName>enchants.tsv</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="..\src\Resources\itemicons.png">
+      <Link>itemicons.png</Link>
+      <LogicalName>itemicons.png</LogicalName>
+    </EmbeddedResource>
+  </ItemGroup>
+
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>
