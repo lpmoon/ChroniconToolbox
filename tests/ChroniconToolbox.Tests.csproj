@@ -48,6 +48,9 @@
     <Compile Include="..\src\Core\NativeApi.cs">
       <Link>src\Core\NativeApi.cs</Link>
     </Compile>
+    <Compile Include="..\src\Core\HpLocator.cs">
+      <Link>src\Core\HpLocator.cs</Link>
+    </Compile>
     <Compile Include="..\src\Data\StashUnlock.cs">
       <Link>src\Data\StashUnlock.cs</Link>
     </Compile>

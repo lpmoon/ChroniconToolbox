@@ -16,6 +16,8 @@ namespace ChroniconToolbox.Core
         private const int ChunkSize = 1 << 20;     // 每次读取 1MB
         private const double MinHp = 100.0;        // 总血量下限
         private const double MaxHp = 10000000.0;   // 总血量上限
+        private const double MinCurrentHp = 1.0;   // 当前血量下限（过滤指针/浮点垃圾值）
+        private const double FullHealthEpsilon = 0.001; // 满血判定容差
 
         public sealed class Candidate
         {
@@ -71,6 +73,14 @@ namespace ChroniconToolbox.Core
                 res.Error = string.Format("内存中没有找到总血量 {0:0}，请核对界面显示的生命上限数值。", maxValue);
                 return res;
             }
+            // 1.4 起内存里会存在“生命上限 + 其它数值（如法力）”的干扰块，但满血时真实血量对的两个值必然相等，
+            // 优先直接选中这类候选，避免把恰好变化的其它数值误判为当前血量。
+            List<Candidate> full = FilterFullHealth(res.All);
+            if (full.Count > 0)
+            {
+                res.Confirmed = full;
+                return res;
+            }
             System.Threading.Thread.Sleep(1200);
             res.Confirmed = Refine(p, res.All);
             if (res.Confirmed.Count == 0)
@@ -119,7 +129,7 @@ namespace ChroniconToolbox.Core
                             if (BitConverter.ToDouble(data, i) != maxValue) continue;
                             double v2 = BitConverter.ToDouble(data, i + SlotGap);
                             if (double.IsNaN(v2) || double.IsInfinity(v2)) continue;
-                            if (v2 <= 0 || v2 > maxValue) continue;
+                            if (v2 < MinCurrentHp || v2 > maxValue) continue;
                             Candidate c = new Candidate();
                             c.MaxAddr = rb + off + (ulong)i;
                             c.HpAddr = c.MaxAddr + SlotGap;
@@ -229,7 +239,7 @@ namespace ChroniconToolbox.Core
                     if (v1 != Math.Floor(v1)) continue;
                     double v2 = BitConverter.ToDouble(data, i + SlotGap);
                     if (double.IsNaN(v2) || double.IsInfinity(v2)) continue;
-                    if (v2 <= 0 || v2 > v1) continue;
+                    if (v2 < MinCurrentHp || v2 > v1) continue;
                     Candidate c = new Candidate();
                     c.MaxAddr = baseAddr + off + (ulong)i;
                     c.HpAddr = c.MaxAddr + SlotGap;
@@ -239,6 +249,18 @@ namespace ChroniconToolbox.Core
                 }
                 off += (ulong)n;
             }
+        }
+
+        // 满血候选：当前血量与生命上限相等（用于排除同值时相邻的其它数值块）
+        internal static List<Candidate> FilterFullHealth(List<Candidate> all)
+        {
+            List<Candidate> list = new List<Candidate>();
+            for (int i = 0; i < all.Count; i++)
+            {
+                Candidate c = all[i];
+                if (Math.Abs(c.HpValue - c.MaxValue) <= FullHealthEpsilon) list.Add(c);
+            }
+            return list;
         }
 
         // 二次采样：保留"总血量不变、当前血量变化"的候选

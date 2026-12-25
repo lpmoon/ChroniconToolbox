@@ -1,5 +1,6 @@
 // Chronicon 工具箱 —— 自动喝药单测（用假进程与可控时钟，不依赖游戏）
 using System;
+using System.Collections.Generic;
 
 using ChroniconToolbox.Core;
 
@@ -37,6 +38,7 @@ namespace ChroniconToolbox.Tests
             TestRunner.Add("自动喝药：血量不低于阈值时不触发", NoFireAboveThreshold);
             TestRunner.Add("自动喝药：未配置按键或读不到血量时不触发", NoFireWhenInvalid);
             TestRunner.Add("自动喝药：按键解析", ParseKey);
+            TestRunner.Add("自动喝药：满血时优先选真实血量对而非同值干扰项", FullHealthPreferred);
         }
 
         private static void CooldownAfterFire()
@@ -95,6 +97,28 @@ namespace ChroniconToolbox.Tests
             Check.Equal(0, (long)AutoPotion.ParseKey("XY"), "多个字符无效");
             Check.Equal(0, (long)AutoPotion.ParseKey("!"), "标点无效");
             Check.Equal(0, (long)AutoPotion.ParseKey(""), "空串无效");
+        }
+
+        private static void FullHealthPreferred()
+        {
+            HpLocator.Candidate decoy = new HpLocator.Candidate();
+            decoy.MaxAddr = 0x2000;
+            decoy.HpAddr = 0x2010;
+            decoy.MaxValue = 62072;
+            decoy.HpValue = 11501;
+
+            HpLocator.Candidate real = new HpLocator.Candidate();
+            real.MaxAddr = 0x1000;
+            real.HpAddr = 0x1010;
+            real.MaxValue = 62072;
+            real.HpValue = 62072;
+
+            List<HpLocator.Candidate> all = new List<HpLocator.Candidate>();
+            all.Add(decoy);
+            all.Add(real);
+            List<HpLocator.Candidate> full = HpLocator.FilterFullHealth(all);
+            Check.Equal(1, (long)full.Count, "满血时只应命中真实血量对");
+            Check.Equal(0x1000, (long)full[0].MaxAddr, "应选中真实血量地址");
         }
     }
 }
