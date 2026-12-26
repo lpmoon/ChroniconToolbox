@@ -30,11 +30,13 @@ namespace ChroniconToolbox.UI
         protected override void OnPaint(PaintEventArgs e)
         {
             Graphics g = e.Graphics;
+            g.ScaleTransform(UiTheme.DpiScale, UiTheme.DpiScale);
             g.SmoothingMode = SmoothingMode.AntiAlias;
             g.Clear(BackColor);
             g.TextRenderingHint = System.Drawing.Text.TextRenderingHint.ClearTypeGridFit;
 
-            RectangleF r = new RectangleF(0.5f, 0.5f, Width - 1.5f, Height - 1.5f);
+            float lw = Width / UiTheme.DpiScale, lh = Height / UiTheme.DpiScale;
+            RectangleF r = new RectangleF(0.5f, 0.5f, lw - 1.5f, lh - 1.5f);
             Color fill;
             Color border;
             Color fg;
@@ -63,7 +65,7 @@ namespace ChroniconToolbox.UI
                 g.FillPath(b, p);
                 g.DrawPath(pen, p);
             }
-            using (Font f = UiTheme.Ui(Small ? 9f : 9.5f, Selected ? FontStyle.Bold : FontStyle.Regular))
+            using (Font f = UiTheme.UiPx(Small ? 9f : 9.5f, Selected ? FontStyle.Bold : FontStyle.Regular))
             using (SolidBrush tb = new SolidBrush(fg))
             using (StringFormat sf = new StringFormat())
             {

@@ -53,7 +53,8 @@ namespace ChroniconToolbox
             // 图标缓存与物品数据一同属于初始化数据；旧版本只缓存过物品数据时补齐图标一次。
             if (GameData.HasInitializedData && !GameData.HasCachedIcons) GameData.EnsureCachedIcons();
             Text = Loc.T("Chronicon 工具箱", "Chronicon Toolbox");
-            ClientSize = new Size(SideW + ContentW, ContentH);
+            AutoScaleMode = AutoScaleMode.None;
+            ClientSize = new Size(UiTheme.ScaleInt(SideW + ContentW), UiTheme.ScaleInt(ContentH));
             BackColor = UiTheme.BgColor;
             FormBorderStyle = FormBorderStyle.FixedSingle;
             MaximizeBox = false;
@@ -111,6 +112,7 @@ namespace ChroniconToolbox
                 Control view = pages[i].Create();
                 view.Location = new Point(SideW, 0);
                 view.Size = new Size(ContentW, ContentH);
+                if (UiTheme.DpiScale != 1f) view.Scale(new SizeF(UiTheme.DpiScale, UiTheme.DpiScale));
                 view.Visible = false;
                 pageViews.Add(view);
                 Controls.Add(view);
@@ -119,6 +121,7 @@ namespace ChroniconToolbox
             sidebar = new Sidebar(pages.ConvertAll(delegate(PageEntry p) { return (NavItem)p; }));
             sidebar.Location = new Point(0, 0);
             sidebar.Size = new Size(SideW, ContentH);
+            if (UiTheme.DpiScale != 1f) sidebar.Scale(new SizeF(UiTheme.DpiScale, UiTheme.DpiScale));
             sidebar.NavigationChanged += delegate { ShowSection(sidebar.SelectedIndex); };
             Controls.Add(sidebar);
             if (index < 0 || index >= pages.Count) index = 0;

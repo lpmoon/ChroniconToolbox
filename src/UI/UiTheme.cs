@@ -138,6 +138,54 @@ namespace ChroniconToolbox.UI
             return new Font(MonoFontFamily, size, style);
         }
 
+        // ---- 高 DPI 支持 ----
+        private static readonly float dpiScale = DetectDpiScale();
+
+        private static float DetectDpiScale()
+        {
+            try
+            {
+                using (Graphics g = Graphics.FromHwnd(IntPtr.Zero)) return g.DpiX / 96f;
+            }
+            catch
+            {
+                return 1f;
+            }
+        }
+
+        public static float DpiScale { get { return dpiScale; } }
+
+        public static int ToLogical(int v)
+        {
+            return (int)Math.Round(v / dpiScale);
+        }
+
+        public static int ScaleInt(int v)
+        {
+            return (int)Math.Round(v * dpiScale);
+        }
+
+        public static Point ToLogical(Point p)
+        {
+            return new Point(ToLogical(p.X), ToLogical(p.Y));
+        }
+
+        // 自绘控件在 ScaleTransform(DpiScale) 下使用的像素单位字体（与 point 字体在 96 DPI 下等价）
+        public static Font UiPx(float pointSize)
+        {
+            return new Font(UiFontFamily, pointSize * 96f / 72f, FontStyle.Regular, GraphicsUnit.Pixel);
+        }
+
+        public static Font UiPx(float pointSize, FontStyle style)
+        {
+            return new Font(UiFontFamily, pointSize * 96f / 72f, style, GraphicsUnit.Pixel);
+        }
+
+        public static Font MonoPx(float pointSize, FontStyle style)
+        {
+            return new Font(MonoFontFamily, pointSize * 96f / 72f, style, GraphicsUnit.Pixel);
+        }
+
         public static GraphicsPath RoundRect(RectangleF r, float radius)
         {
             GraphicsPath path = new GraphicsPath();

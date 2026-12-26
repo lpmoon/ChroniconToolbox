@@ -29,6 +29,7 @@ namespace ChroniconToolbox.UI
             // 套装成员列表高度随成员数变化，窗口高度必须跟着算，否则底部文本框会得到负高度而崩溃
             int setListH = isSet ? it.SetMembers.Count * 46 + 10 : 0;
             int clientH = isSet ? Math.Min(820, 46 + setListH + 8 + 150 + 16) : (500 + (hasAdd ? 46 : 0));
+            AutoScaleMode = AutoScaleMode.None;
             ClientSize = new Size(460, clientH);
             BackColor = UiTheme.BgColor;
             StartPosition = FormStartPosition.CenterParent;
@@ -60,10 +61,11 @@ namespace ChroniconToolbox.UI
                 pnl.Paint += delegate(object s, PaintEventArgs pe)
                 {
                     Graphics g = pe.Graphics;
+                    g.ScaleTransform(UiTheme.DpiScale, UiTheme.DpiScale);
                     g.SmoothingMode = SmoothingMode.AntiAlias;
                     g.TextRenderingHint = System.Drawing.Text.TextRenderingHint.ClearTypeGridFit;
-                    using (Font fName = UiTheme.Ui(9.8f, FontStyle.Bold))
-                    using (Font fMeta = UiTheme.Ui(8.2f))
+                    using (Font fName = UiTheme.UiPx(9.8f, FontStyle.Bold))
+                    using (Font fMeta = UiTheme.UiPx(8.2f))
                     using (StringFormat sfL = new StringFormat())
                     using (StringFormat sfM = new StringFormat())
                     {
@@ -148,6 +150,7 @@ namespace ChroniconToolbox.UI
                 };
                 Controls.Add(btnAdd);
             }
+            if (UiTheme.DpiScale != 1f) Scale(new SizeF(UiTheme.DpiScale, UiTheme.DpiScale));
         }
     }
 }

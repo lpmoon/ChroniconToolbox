@@ -104,19 +104,22 @@ namespace ChroniconToolbox.UI
         protected override void OnPaint(PaintEventArgs e)
         {
             Graphics g = e.Graphics;
+            g.ScaleTransform(UiTheme.DpiScale, UiTheme.DpiScale);
             g.SmoothingMode = SmoothingMode.AntiAlias;
+            g.TextRenderingHint = System.Drawing.Text.TextRenderingHint.ClearTypeGridFit;
             g.Clear(Parent != null ? Parent.BackColor : UiTheme.BgColor);
+            float lw = Width / UiTheme.DpiScale, lh = Height / UiTheme.DpiScale;
 
             // 轨道尺寸按控件高度自适应，右侧留出文字宽度
             float textW = 88f;
-            float trackH = Math.Min(56f, Height - 12f);
-            if (trackH < 20f) trackH = Height - 4f;
+            float trackH = Math.Min(56f, lh - 12f);
+            if (trackH < 20f) trackH = lh - 4f;
             float trackW = trackH * 1.85f;
             float gap = 20f;
             float totalW = trackW + gap + textW;
-            float trackX = (Width - totalW) / 2f;
+            float trackX = (lw - totalW) / 2f;
             if (trackX < 0) trackX = 0;
-            float trackY = (Height - trackH) / 2f;
+            float trackY = (lh - trackH) / 2f;
             RectangleF track = new RectangleF(trackX, trackY, trackW, trackH);
             float radius = trackH / 2f;
 
@@ -163,7 +166,7 @@ namespace ChroniconToolbox.UI
 
             // 状态文字
             string txt = on ? Loc.T("已启用", "On") : Loc.T("已关闭", "Off");
-            using (Font f = UiTheme.Ui(10.5f, FontStyle.Bold))
+            using (Font f = UiTheme.UiPx(10.5f, FontStyle.Bold))
             using (SolidBrush b = new SolidBrush(Blend(UiTheme.ColSub, UiTheme.ColGreen, animT)))
             using (StringFormat sf = new StringFormat())
             {

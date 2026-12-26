@@ -246,9 +246,11 @@ namespace ChroniconToolbox.UI.Pages
         private void SearchPanelPaint(object sender, PaintEventArgs e)
         {
             Graphics g = e.Graphics;
+            g.ScaleTransform(UiTheme.DpiScale, UiTheme.DpiScale);
             g.SmoothingMode = SmoothingMode.AntiAlias;
             g.Clear(UiTheme.BgColor);
-            RectangleF r = new RectangleF(0.5f, 0.5f, searchPanel.Width - 1.5f, searchPanel.Height - 1.5f);
+            float lw = searchPanel.Width / UiTheme.DpiScale, lh = searchPanel.Height / UiTheme.DpiScale;
+            RectangleF r = new RectangleF(0.5f, 0.5f, lw - 1.5f, lh - 1.5f);
             bool focused = searchBox.Focused;
             using (GraphicsPath p = UiTheme.RoundRect(r, 8f))
             using (SolidBrush b = new SolidBrush(UiTheme.InputColor))

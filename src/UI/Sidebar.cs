@@ -53,9 +53,12 @@ namespace ChroniconToolbox.UI
             BackColor = UiTheme.SideColor;
         }
 
+        private int LW { get { return UiTheme.ToLogical(Width); } }
+        private int LH { get { return UiTheme.ToLogical(Height); } }
+
         private Rectangle ItemRect(int i)
         {
-            return new Rectangle(12, 104 + i * 58, Width - 24, 52);
+            return new Rectangle(12, 104 + i * 58, LW - 24, 52);
         }
 
         // 每个功能使用不同的线性图标，避免多个导航项看起来一样
@@ -152,9 +155,10 @@ namespace ChroniconToolbox.UI
         protected override void OnMouseMove(MouseEventArgs e)
         {
             int h = -1;
+            Point lp = UiTheme.ToLogical(e.Location);
             for (int i = 0; i < items.Count; i++)
             {
-                if (ItemRect(i).Contains(e.Location)) h = i;
+                if (ItemRect(i).Contains(lp)) h = i;
             }
             if (h != hover)
             {
@@ -177,9 +181,10 @@ namespace ChroniconToolbox.UI
         {
             base.OnMouseClick(e);
             if (e.Button != MouseButtons.Left) return;
+            Point lp = UiTheme.ToLogical(e.Location);
             for (int i = 0; i < items.Count; i++)
             {
-                if (ItemRect(i).Contains(e.Location) && i != selected)
+                if (ItemRect(i).Contains(lp) && i != selected)
                 {
                     selected = i;
                     Invalidate();
@@ -193,14 +198,16 @@ namespace ChroniconToolbox.UI
         protected override void OnPaint(PaintEventArgs e)
         {
             Graphics g = e.Graphics;
+            g.ScaleTransform(UiTheme.DpiScale, UiTheme.DpiScale);
             g.SmoothingMode = SmoothingMode.AntiAlias;
             g.TextRenderingHint = System.Drawing.Text.TextRenderingHint.ClearTypeGridFit;
             g.Clear(UiTheme.SideColor);
+            int lw = LW, lh = LH;
 
             // 右侧分隔线
             using (Pen pen = new Pen(UiTheme.SideDivider))
             {
-                g.DrawLine(pen, Width - 1, 0, Width - 1, Height);
+                g.DrawLine(pen, lw - 1, 0, lw - 1, lh);
             }
 
             // 品牌区
@@ -209,7 +216,7 @@ namespace ChroniconToolbox.UI
             {
                 g.FillPath(lb, logo);
             }
-            using (Font lf = UiTheme.Ui(13f, FontStyle.Bold))
+            using (Font lf = UiTheme.UiPx(13f, FontStyle.Bold))
             using (SolidBrush lb2 = new SolidBrush(UiTheme.ColOnAccent))
             using (StringFormat sf = new StringFormat())
             {
@@ -217,20 +224,20 @@ namespace ChroniconToolbox.UI
                 sf.LineAlignment = StringAlignment.Center;
                 g.DrawString("C", lf, lb2, new RectangleF(16, 24, 30, 30), sf);
             }
-            using (Font tf = UiTheme.Ui(11.5f, FontStyle.Bold))
+            using (Font tf = UiTheme.UiPx(11.5f, FontStyle.Bold))
             using (SolidBrush tb = new SolidBrush(UiTheme.ColTxt))
             {
                 g.DrawString("Chronicon", tf, tb, 54, 20);
             }
-            using (Font sf2 = UiTheme.Ui(8.5f))
+            using (Font sf2 = UiTheme.UiPx(8.5f))
             using (SolidBrush sb = new SolidBrush(UiTheme.ColDim))
             {
                 g.DrawString(Loc.T("工具箱", "Toolbox"), sf2, sb, 55, 41);
             }
 
             // 导航项
-            using (Font nf = UiTheme.Ui(10.5f, FontStyle.Bold))
-            using (Font nf2 = UiTheme.Ui(8f))
+            using (Font nf = UiTheme.UiPx(10.5f, FontStyle.Bold))
+            using (Font nf2 = UiTheme.UiPx(8f))
             {
                 for (int i = 0; i < items.Count; i++)
                 {
@@ -269,10 +276,10 @@ namespace ChroniconToolbox.UI
                 }
             }
 
-            using (Font ff = UiTheme.Ui(8f))
+            using (Font ff = UiTheme.UiPx(8f))
             using (SolidBrush fb = new SolidBrush(UiTheme.SideFooter))
             {
-                g.DrawString(VersionText + Loc.T("  ·  本地工具", "  ·  Local tool"), ff, fb, 16, Height - 34);
+                g.DrawString(VersionText + Loc.T("  ·  本地工具", "  ·  Local tool"), ff, fb, 16, lh - 34);
             }
         }
     }

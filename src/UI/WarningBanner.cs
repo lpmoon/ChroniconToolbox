@@ -24,9 +24,12 @@ namespace ChroniconToolbox.UI
         protected override void OnPaint(PaintEventArgs e)
         {
             Graphics g = e.Graphics;
+            g.ScaleTransform(UiTheme.DpiScale, UiTheme.DpiScale);
             g.SmoothingMode = SmoothingMode.AntiAlias;
+            g.TextRenderingHint = System.Drawing.Text.TextRenderingHint.ClearTypeGridFit;
             g.Clear(BackColor);
-            RectangleF r = new RectangleF(0.5f, 0.5f, Width - 1.5f, Height - 1.5f);
+            float lw = Width / UiTheme.DpiScale, lh = Height / UiTheme.DpiScale;
+            RectangleF r = new RectangleF(0.5f, 0.5f, lw - 1.5f, lh - 1.5f);
             using (GraphicsPath path = UiTheme.RoundRect(r, 8f))
             using (SolidBrush bg = new SolidBrush(UiTheme.WarnBg))
             using (Pen border = new Pen(UiTheme.WarnBorder, 1.6f))
@@ -36,7 +39,7 @@ namespace ChroniconToolbox.UI
             }
 
             // 左侧警告三角图标
-            float cy = Height / 2f;
+            float cy = lh / 2f;
             PointF[] tri = new PointF[]
             {
                 new PointF(26f, cy - 13f),
@@ -45,7 +48,7 @@ namespace ChroniconToolbox.UI
             };
             using (SolidBrush ib = new SolidBrush(UiTheme.WarnBorder))
                 g.FillPolygon(ib, tri);
-            using (Font f = UiTheme.Ui(11f, FontStyle.Bold))
+            using (Font f = UiTheme.UiPx(11f, FontStyle.Bold))
             using (SolidBrush tb = new SolidBrush(UiTheme.WarnIconText))
             using (StringFormat sf = new StringFormat())
             {
@@ -54,18 +57,18 @@ namespace ChroniconToolbox.UI
                 g.DrawString("!", f, tb, new RectangleF(15f, cy - 8f, 22f, 20f), sf);
             }
 
-            using (Font ft = UiTheme.Ui(10.5f, FontStyle.Bold))
+            using (Font ft = UiTheme.UiPx(10.5f, FontStyle.Bold))
             using (SolidBrush bt = new SolidBrush(UiTheme.WarnTitle))
             {
                 g.DrawString(title, ft, bt, new PointF(52f, 7f));
             }
-            using (Font fm = UiTheme.Ui(9.5f))
+            using (Font fm = UiTheme.UiPx(9.5f))
             using (SolidBrush bm = new SolidBrush(UiTheme.WarnText))
             using (StringFormat sf = new StringFormat())
             {
                 sf.Trimming = StringTrimming.EllipsisCharacter;
                 sf.FormatFlags = StringFormatFlags.NoWrap;
-                g.DrawString(message, fm, bm, new RectangleF(52f, 27f, Width - 66f, 22f), sf);
+                g.DrawString(message, fm, bm, new RectangleF(52f, 27f, lw - 66f, 22f), sf);
             }
         }
     }

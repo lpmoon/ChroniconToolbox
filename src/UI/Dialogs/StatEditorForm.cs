@@ -56,11 +56,13 @@ namespace ChroniconToolbox.UI.Dialogs
             StartPosition = FormStartPosition.CenterParent;
             MaximizeBox = false;
             MinimizeBox = false;
+            AutoScaleMode = AutoScaleMode.None;
             ClientSize = new Size(452, 470);
             BackColor = UiTheme.BgColor;
             ForeColor = UiTheme.ColTxt;
             Font = UiTheme.Ui(9f);
             BuildUi(it, current);
+            if (UiTheme.DpiScale != 1f) Scale(new SizeF(UiTheme.DpiScale, UiTheme.DpiScale));
         }
 
         private void BuildUi(ItemRecord it, ItemRoll cur)

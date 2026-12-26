@@ -45,6 +45,7 @@ namespace ChroniconToolbox.UI
 
         private int HitTest(Point p)
         {
+            p = UiTheme.ToLogical(p);
             if (p.X < 0 || p.Y < 0) return -1;
             int col = p.X / Cell;
             int row = p.Y / Cell;
@@ -91,6 +92,7 @@ namespace ChroniconToolbox.UI
         protected override void OnPaint(PaintEventArgs e)
         {
             Graphics g = e.Graphics;
+            g.ScaleTransform(UiTheme.DpiScale, UiTheme.DpiScale);
             g.SmoothingMode = SmoothingMode.AntiAlias;
             g.TextRenderingHint = System.Drawing.Text.TextRenderingHint.ClearTypeGridFit;
             g.Clear(UiTheme.BgColor);

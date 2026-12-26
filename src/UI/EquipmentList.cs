@@ -76,6 +76,9 @@ namespace ChroniconToolbox.UI
             Invalidate();
         }
 
+        private int LW { get { return UiTheme.ToLogical(Width); } }
+        private int LH { get { return UiTheme.ToLogical(Height); } }
+
         private int ContentHeight
         {
             get { return items.Count * ItemH + 12; }
@@ -83,21 +86,21 @@ namespace ChroniconToolbox.UI
 
         private int MaxScroll
         {
-            get { return Math.Max(0, ContentHeight - Height); }
+            get { return Math.Max(0, ContentHeight - LH); }
         }
 
         private Rectangle ThumbRect()
         {
-            int trackTop = 6, trackH = Height - 12;
+            int trackTop = 6, trackH = LH - 12;
             if (trackH <= 0) return Rectangle.Empty;
             int content = ContentHeight;
             if (content <= 0) return Rectangle.Empty;
-            int thumbH = Math.Max(36, (int)((long)trackH * Height / content));
+            int thumbH = Math.Max(36, (int)((long)trackH * LH / content));
             int maxScroll = MaxScroll;
             int thumbY = trackTop;
             if (maxScroll > 0)
                 thumbY = trackTop + (int)((long)(trackH - thumbH) * scroll / maxScroll);
-            return new Rectangle(Width - ScrollW - 2, thumbY, 6, thumbH);
+            return new Rectangle(LW - ScrollW - 2, thumbY, 6, thumbH);
         }
 
         private void ClampScroll()
@@ -124,22 +127,23 @@ namespace ChroniconToolbox.UI
         protected override void OnMouseMove(MouseEventArgs e)
         {
             base.OnMouseMove(e);
+            Point lp = UiTheme.ToLogical(e.Location);
             if (dragging)
             {
-                int trackH = Height - 12;
+                int trackH = LH - 12;
                 Rectangle th = ThumbRect();
                 int range = trackH - th.Height;
                 if (range > 0 && MaxScroll > 0)
                 {
-                    int dy = e.Y - dragStartY;
+                    int dy = lp.Y - dragStartY;
                     scroll = dragStartScroll + (int)((long)dy * MaxScroll / range);
                     ClampScroll();
                     Invalidate();
                 }
                 return;
             }
-            bool overThumb = ThumbRect().Contains(e.Location) && MaxScroll > 0;
-            int h = (e.X < Width - ScrollW - 2) ? IndexAt(e.Y) : -1;
+            bool overThumb = ThumbRect().Contains(lp) && MaxScroll > 0;
+            int h = (lp.X < LW - ScrollW - 2) ? IndexAt(lp.Y) : -1;
             if (overThumb != thumbHover || h != hover)
             {
                 thumbHover = overThumb;
@@ -164,24 +168,25 @@ namespace ChroniconToolbox.UI
         {
             base.OnMouseDown(e);
             if (e.Button != MouseButtons.Left) return;
+            Point lp = UiTheme.ToLogical(e.Location);
             Rectangle th = ThumbRect();
-            if (MaxScroll > 0 && th.Contains(e.Location))
+            if (MaxScroll > 0 && th.Contains(lp))
             {
                 dragging = true;
-                dragStartY = e.Y;
+                dragStartY = lp.Y;
                 dragStartScroll = scroll;
                 Capture = true;
                 return;
             }
-            if (MaxScroll > 0 && e.X >= Width - ScrollW - 2)
+            if (MaxScroll > 0 && lp.X >= LW - ScrollW - 2)
             {
                 // 点击轨道翻页
-                scroll += (e.Y < th.Y ? -1 : 1) * (Height - ItemH);
+                scroll += (lp.Y < th.Y ? -1 : 1) * (LH - ItemH);
                 ClampScroll();
                 Invalidate();
                 return;
             }
-            int idx = IndexAt(e.Y);
+            int idx = IndexAt(lp.Y);
             if (idx >= 0 && idx < items.Count)
             {
                 if (MultiSelect)
@@ -427,31 +432,33 @@ namespace ChroniconToolbox.UI
         protected override void OnPaint(PaintEventArgs e)
         {
             Graphics g = e.Graphics;
+            g.ScaleTransform(UiTheme.DpiScale, UiTheme.DpiScale);
             g.SmoothingMode = SmoothingMode.AntiAlias;
             g.TextRenderingHint = System.Drawing.Text.TextRenderingHint.ClearTypeGridFit;
             g.Clear(UiTheme.BgColor);
+            int lw = LW, lh = LH;
 
             if (items.Count == 0)
             {
-                using (Font f = UiTheme.Ui(10f))
+                using (Font f = UiTheme.UiPx(10f))
                 using (SolidBrush b = new SolidBrush(UiTheme.ColDim))
                 using (StringFormat sf = new StringFormat())
                 {
                     sf.Alignment = StringAlignment.Center;
                     sf.LineAlignment = StringAlignment.Center;
-                    g.DrawString(Loc.T("没有匹配的装备", "No matching items"), f, b, new RectangleF(0, 0, Width, Height), sf);
+                    g.DrawString(Loc.T("没有匹配的装备", "No matching items"), f, b, new RectangleF(0, 0, lw, lh), sf);
                 }
                 return;
             }
 
             int first = Math.Max(0, scroll / ItemH);
-            int last = Math.Min(items.Count - 1, (scroll + Height) / ItemH + 1);
+            int last = Math.Min(items.Count - 1, (scroll + lh) / ItemH + 1);
 
-            using (Font fName = UiTheme.Ui(11.5f, FontStyle.Bold))
-            using (Font fMeta = UiTheme.Ui(8.8f))
-            using (Font fStats = UiTheme.Ui(9.3f))
-            using (Font fExtra = UiTheme.Ui(8.3f))
-            using (Font fBadge = UiTheme.Ui(8f))
+            using (Font fName = UiTheme.UiPx(11.5f, FontStyle.Bold))
+            using (Font fMeta = UiTheme.UiPx(8.8f))
+            using (Font fStats = UiTheme.UiPx(9.3f))
+            using (Font fExtra = UiTheme.UiPx(8.3f))
+            using (Font fBadge = UiTheme.UiPx(8f))
             using (StringFormat sfL = new StringFormat())
             using (StringFormat sfC = new StringFormat())
             using (StringFormat sfR = new StringFormat())
@@ -469,8 +476,8 @@ namespace ChroniconToolbox.UI
                 {
                     ItemRecord it = items[i];
                     int y = 6 + i * ItemH - scroll;
-                    Rectangle card = new Rectangle(PadX, y + 4, Width - ScrollW - PadX * 2 - 2, ItemH - 8);
-                    if (card.Bottom < 0 || card.Y > Height) continue;
+                    Rectangle card = new Rectangle(PadX, y + 4, lw - ScrollW - PadX * 2 - 2, ItemH - 8);
+                    if (card.Bottom < 0 || card.Y > lh) continue;
                     bool hov = (i == hover);
                     bool sel = MultiSelect ? multiSelected.Contains(it) : (i == selected);
 
@@ -548,7 +555,7 @@ namespace ChroniconToolbox.UI
             // 滚动条
             if (MaxScroll > 0)
             {
-                Rectangle track = new Rectangle(Width - ScrollW, 4, ScrollW, Height - 8);
+                Rectangle track = new Rectangle(lw - ScrollW, 4, ScrollW, lh - 8);
                 using (GraphicsPath tp = UiTheme.RoundRect(new RectangleF(track.X + 3, track.Y, 4, track.Height), 2f))
                 using (SolidBrush tb = new SolidBrush(UiTheme.CardColor))
                 {
