@@ -14,7 +14,8 @@ namespace ChroniconToolbox.UI.Pages
 {
     internal sealed class LibraryPage : Panel
     {
-        private readonly string[] groups = new string[] { "全部", "装备", "套装", "武器", "防具", "饰品", "副手", "消耗品", "材料宝石", "其他" };
+        private readonly string[] groups = ItemFilter.Groups;
+        public event Action<ItemRecord> ItemAddRequested;
 
         private TextBox searchBox;
         private Label placeholderLabel;
@@ -35,7 +36,7 @@ namespace ChroniconToolbox.UI.Pages
             SetStyle(ControlStyles.OptimizedDoubleBuffer | ControlStyles.AllPaintingInWmPaint | ControlStyles.ResizeRedraw, true);
 
             Label lblTitle = new Label();
-            lblTitle.Text = "物品图鉴";
+            lblTitle.Text = Loc.T("物品图鉴", "Item Library");
             lblTitle.Font = UiTheme.Ui(18f, FontStyle.Bold);
             lblTitle.ForeColor = UiTheme.ColTxt;
             lblTitle.BackColor = UiTheme.BgColor;
@@ -55,7 +56,7 @@ namespace ChroniconToolbox.UI.Pages
             Controls.Add(lblTag);
 
             statusLabel = new Label();
-            statusLabel.Text = "正在加载游戏物品库 ...";
+            statusLabel.Text = Loc.T("正在加载游戏物品库 ...", "Loading game item library ...");
             statusLabel.Font = UiTheme.Ui(8.5f);
             statusLabel.ForeColor = UiTheme.ColSub;
             statusLabel.BackColor = UiTheme.BgColor;
@@ -89,7 +90,7 @@ namespace ChroniconToolbox.UI.Pages
             searchPanel.Controls.Add(searchBox);
 
             placeholderLabel = new Label();
-            placeholderLabel.Text = "搜索名称 / 类型 / 品质 / 等级 / 描述 ...";
+            placeholderLabel.Text = Loc.T("搜索名称 / 类型 / 品质 / 等级 / 描述 ...", "Search name / type / quality / level / description ...");
             placeholderLabel.Font = UiTheme.Ui(9.8f);
             placeholderLabel.ForeColor = UiTheme.ColDim;
             placeholderLabel.BackColor = UiTheme.InputColor;
@@ -121,23 +122,40 @@ namespace ChroniconToolbox.UI.Pages
             countLabel.Size = new Size(138, 22);
             Controls.Add(countLabel);
 
+            FlatButton btnDetail = new FlatButton();
+            btnDetail.Text = Loc.T("查看详情", "Details");
+            btnDetail.Small = true;
+            btnDetail.Location = new Point(600, 95);
+            btnDetail.Size = new Size(112, 30);
+            btnDetail.Click += delegate { ShowDetail(); };
+            Controls.Add(btnDetail);
+
+            FlatButton btnAdd = new FlatButton();
+            btnAdd.Text = Loc.T("放入仓库…", "Put in stash...");
+            btnAdd.Small = true;
+            btnAdd.Location = new Point(720, 95);
+            btnAdd.Size = new Size(118, 30);
+            btnAdd.Click += delegate { RequestAddSelected(); };
+            Controls.Add(btnAdd);
+
             int cx = 28;
             for (int i = 0; i < groups.Length; i++)
             {
                 FlatButton b = new FlatButton();
-                b.Text = groups[i];
+                b.Text = ItemFilter.GroupLabel(groups[i]);
                 b.Small = true;
                 b.Selected = (i == 0);
-                int w = 44 + groups[i].Length * 12;
+                int w = Loc.English ? 20 + b.Text.Length * 7 : 44 + b.Text.Length * 12;
                 b.Location = new Point(cx, 162);
                 b.Size = new Size(w, 30);
                 string grp = groups[i];
+                int idx = i;
                 b.Click += delegate
                 {
                     currentGroup = grp;
                     for (int k = 0; k < filterChips.Count; k++)
                     {
-                        filterChips[k].Selected = (filterChips[k].Text == currentGroup);
+                        filterChips[k].Selected = (k == idx);
                         filterChips[k].Invalidate();
                     }
                     ApplyFilter();
@@ -150,14 +168,56 @@ namespace ChroniconToolbox.UI.Pages
             itemList = new EquipmentList();
             itemList.Location = new Point(22, 204);
             itemList.Size = new Size(822, 458);
-            itemList.ItemActivated += delegate(ItemRecord it)
-            {
-                using (ItemDetailForm dlg = new ItemDetailForm(it))
-                {
-                    dlg.ShowDialog(this);
-                }
-            };
+            itemList.ItemActivated += delegate(ItemRecord it) { ShowDetail(it); };
             Controls.Add(itemList);
+        }
+
+        private void ShowDetail()
+        {
+            ItemRecord it = itemList.SelectedItem;
+            if (it == null)
+            {
+                MessageBox.Show(this, Loc.T("请先选中一件物品。", "Select an item first."),
+                    Loc.T("提示", "Notice"), MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+            ShowDetail(it);
+        }
+
+        private void ShowDetail(ItemRecord it)
+        {
+            if (it == null) return;
+            using (ItemDetailForm dlg = new ItemDetailForm(it, true))
+            {
+                dlg.ShowDialog(this);
+                if (dlg.AddRequested) RequestAdd(it);
+            }
+        }
+
+        private void RequestAddSelected()
+        {
+            ItemRecord it = itemList.SelectedItem;
+            if (it == null)
+            {
+                MessageBox.Show(this, Loc.T("请先选中一件物品。", "Select an item first."),
+                    Loc.T("提示", "Notice"), MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+            RequestAdd(it);
+        }
+
+        private void RequestAdd(ItemRecord it)
+        {
+            if (it == null) return;
+            if (it.IsSetSummary)
+            {
+                MessageBox.Show(this, Loc.T("套装汇总不能直接放入，请选择具体的套装部件。",
+                    "Set summaries cannot be added directly; select an individual set piece."),
+                    Loc.T("提示", "Notice"), MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+            Action<ItemRecord> h = ItemAddRequested;
+            if (h != null) h(it);
         }
 
         public void ReloadData()
@@ -168,7 +228,8 @@ namespace ChroniconToolbox.UI.Pages
             if (allItems.Count == 0)
             {
                 statusLabel.ForeColor = UiTheme.ColAmber;
-                statusLabel.Text = "物品库尚未初始化。请到左侧“设置”页面点击“初始化数据”。";
+                statusLabel.Text = Loc.T("物品库尚未初始化。请到左侧“设置”页面点击“初始化数据”。",
+                    "Item library is not initialized. Go to Settings and click Initialize data.");
                 setRecords = new List<ItemRecord>();
                 itemList.SetItems(new List<ItemRecord>());
                 countLabel.Text = "";
@@ -176,7 +237,8 @@ namespace ChroniconToolbox.UI.Pages
             }
             loaded = true;
             statusLabel.ForeColor = UiTheme.ColSub;
-            statusLabel.Text = string.Format("物品库（{0}）  ·  共 {1} 件物品  ·  双击查看详情", ItemLibrary.DataSource, allItems.Count);
+            statusLabel.Text = string.Format(Loc.T("物品库（{0}）  ·  共 {1} 件物品  ·  双击放入仓库，或点“放入仓库…”",
+                "Library ({0})  ·  {1} items  ·  double-click to add, or click \"Put in stash...\""), ItemLibrary.DataSourceLabel, allItems.Count);
             BuildSetRecords();
             ApplyFilter();
         }
@@ -243,16 +305,17 @@ namespace ChroniconToolbox.UI.Pages
                 sr.SetBonus = mem[0].SetBonus;
                 sr.Quality = maxQ;
                 sr.RarityName = ItemMeta.GetRarityName(maxQ);
-                sr.TypeName = "套装";
-                sr.Source = "套装";
+                sr.TypeName = Loc.T("套装", "Set");
+                sr.Source = Loc.T("套装", "Set");
                 sr.IsSetSummary = true;
                 sr.Level = maxLv;
-                sr.MetaLine = "套装  ·  共 " + mem.Count + " 件" + (maxLv > 0 ? "  ·  等级 " + maxLv : "") + "  ·  " + sr.RarityName;
+                sr.MetaLine = Loc.T("套装", "Set") + "  ·  " + string.Format(Loc.T("共 {0} 件", "{0} pieces"), mem.Count)
+                    + (maxLv > 0 ? "  ·  " + Loc.T("等级 ", "Level ") + maxLv : "") + "  ·  " + sr.RarityName;
 
                 List<string> memberNames = new List<string>();
                 for (int k = 0; k < mem.Count; k++) memberNames.Add(mem[k].Name);
                 string memberJoined = string.Join("  /  ", memberNames.ToArray());
-                sr.StatsLine = "成员：" + memberJoined;
+                sr.StatsLine = Loc.T("成员：", "Members: ") + memberJoined;
                 string[] bonusLines = sr.SetBonus.Split(new string[] { " || " }, StringSplitOptions.RemoveEmptyEntries);
                 sr.ExtraLine = bonusLines.Length > 0 ? bonusLines[0] : "";
 
@@ -261,25 +324,25 @@ namespace ChroniconToolbox.UI.Pages
                 sr.SearchText = sb.ToString().ToLowerInvariant();
 
                 StringBuilder dt = new StringBuilder();
-                dt.AppendLine("【套装】" + name);
+                dt.AppendLine(Loc.T("【套装】", "[Set] ") + name);
                 dt.AppendLine();
-                dt.AppendLine("【成员（" + mem.Count + " 件）】");
+                dt.AppendLine(Loc.T("【成员（" + mem.Count + " 件）】", "[Members (" + mem.Count + ")]"));
                 for (int k = 0; k < mem.Count; k++)
                 {
                     ItemRecord m = mem[k];
-                    dt.AppendLine(string.Format("· {0}（{1} · {2}{3} · #{4}）", m.Name, m.TypeName, m.RarityName,
-                        m.Level > 0 ? " · 等级 " + m.Level : "", m.Id));
+                    dt.AppendLine(string.Format(Loc.T("· {0}（{1} · {2}{3} · #{4}）", "· {0} ({1} · {2}{3} · #{4})"), m.Name, m.TypeName, m.RarityName,
+                        m.Level > 0 ? Loc.T(" · 等级 ", " · Lv ") + m.Level : "", m.Id));
                     if (m.AttrText.Length > 0) dt.AppendLine("    " + m.AttrText);
                 }
                 dt.AppendLine();
-                dt.AppendLine("【套装加成】");
+                dt.AppendLine(Loc.T("【套装加成】", "[Set Bonuses]"));
                 if (bonusLines.Length > 0)
                 {
                     for (int k = 0; k < bonusLines.Length; k++) dt.AppendLine("· " + bonusLines[k]);
                 }
                 else
                 {
-                    dt.AppendLine("（无）");
+                    dt.AppendLine(Loc.T("（无）", "(none)"));
                 }
                 sr.DetailText = dt.ToString().TrimEnd();
                 sr.SetMembers = mem;
@@ -362,7 +425,7 @@ namespace ChroniconToolbox.UI.Pages
                     if (ok) filtered.Add(it);
                 }
                 itemList.SetItems(filtered);
-                countLabel.Text = string.Format("匹配 {0} / 共 {1} 套套装", filtered.Count, setRecords.Count);
+                countLabel.Text = string.Format(Loc.T("匹配 {0} / 共 {1} 套套装", "{0} / {1} sets"), filtered.Count, setRecords.Count);
                 return;
             }
             for (int i = 0; i < allItems.Count; i++)
@@ -381,7 +444,7 @@ namespace ChroniconToolbox.UI.Pages
                 if (ok) filtered.Add(it);
             }
             itemList.SetItems(filtered);
-            countLabel.Text = string.Format("匹配 {0} / 共 {1} 件", filtered.Count, allItems.Count);
+            countLabel.Text = string.Format(Loc.T("匹配 {0} / 共 {1} 件", "{0} / {1} items"), filtered.Count, allItems.Count);
         }
     }
 }

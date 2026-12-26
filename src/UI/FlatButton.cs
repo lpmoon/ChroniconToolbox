@@ -40,19 +40,19 @@ namespace ChroniconToolbox.UI
             Color fg;
             if (Accent)
             {
-                fill = down ? Color.FromArgb(0x52, 0x6d, 0xd8) : (hover ? Color.FromArgb(0x78, 0x97, 0xff) : UiTheme.Accent);
+                fill = down ? UiTheme.ButtonAccentDown : (hover ? UiTheme.ButtonAccentHover : UiTheme.Accent);
                 border = fill;
                 fg = UiTheme.ColOnAccent;
             }
             else if (Selected)
             {
-                fill = Color.FromArgb(0x2a, 0x33, 0x5c);
-                border = Color.FromArgb(0x4d, 0x64, 0xc8);
-                fg = Color.FromArgb(0xdf, 0xe6, 0xff);
+                fill = UiTheme.ButtonSelectedFill;
+                border = UiTheme.ButtonSelectedBorder;
+                fg = UiTheme.ButtonSelectedText;
             }
             else
             {
-                fill = down ? Color.FromArgb(0x2a, 0x2e, 0x46) : (hover ? UiTheme.CardHover : UiTheme.CardColor);
+                fill = down ? UiTheme.ButtonDown : (hover ? UiTheme.CardHover : UiTheme.CardColor);
                 border = hover ? UiTheme.BorderHover : UiTheme.BorderColor;
                 fg = hover ? UiTheme.ColTxt : UiTheme.ColSub;
             }

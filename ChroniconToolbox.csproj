@@ -6,12 +6,12 @@
     <ProjectGuid>{7A2C41F2-8B3E-4E1A-9C6D-2F5B0D7E3A15}</ProjectGuid>
     <OutputType>WinExe</OutputType>
     <RootNamespace>ChroniconToolbox</RootNamespace>
-    <AssemblyName>FogTool</AssemblyName>
+    <AssemblyName>ChroniconTool</AssemblyName>
     <TargetFrameworkVersion>v4.0</TargetFrameworkVersion>
     <FileAlignment>512</FileAlignment>
   </PropertyGroup>
 
-  <!-- 发布配置：直接输出到 dist\FogTool.exe -->
+  <!-- 发布配置：直接输出到 dist\ChroniconTool.exe -->
   <PropertyGroup Condition=" '$(Configuration)' == 'Release' ">
     <OutputPath>dist\</OutputPath>
     <PlatformTarget>x64</PlatformTarget>
@@ -58,21 +58,28 @@
     <Compile Include="src\Data\ItemLibrary.cs" />
     <Compile Include="src\Data\ItemMeta.cs" />
     <Compile Include="src\Data\StashUnlock.cs" />
+    <Compile Include="src\Data\InfiniteStash.cs" />
     <Compile Include="src\Data\CharacterLevels.cs" />
     <Compile Include="src\UI\UiTheme.cs" />
+    <Compile Include="src\UI\Loc.cs" />
     <Compile Include="src\UI\ItemText.cs" />
+    <Compile Include="src\UI\ItemFilter.cs" />
     <Compile Include="src\UI\ToggleSwitch.cs" />
+    <Compile Include="src\UI\WarningBanner.cs" />
     <Compile Include="src\UI\StatusCard.cs" />
     <Compile Include="src\UI\FlatButton.cs" />
     <Compile Include="src\UI\Sidebar.cs" />
     <Compile Include="src\UI\EquipmentList.cs" />
+    <Compile Include="src\UI\StashGridView.cs" />
     <Compile Include="src\UI\ItemDetailForm.cs" />
     <Compile Include="src\UI\Dialogs\InitFlow.cs" />
     <Compile Include="src\UI\Dialogs\StatEditorForm.cs" />
     <Compile Include="src\UI\Pages\FogPage.cs" />
     <Compile Include="src\UI\Pages\EquipmentPage.cs" />
     <Compile Include="src\UI\Pages\LibraryPage.cs" />
+    <Compile Include="src\UI\Pages\AddItemPage.cs" />
     <Compile Include="src\UI\Pages\StashPage.cs" />
+    <Compile Include="src\UI\Pages\InfiniteStashPage.cs" />
     <Compile Include="src\UI\Pages\LevelPage.cs" />
     <Compile Include="src\UI\Pages\AutoPotionPage.cs" />
     <Compile Include="src\UI\Pages\SettingsPage.cs" />
@@ -88,6 +95,12 @@
     </EmbeddedResource>
     <EmbeddedResource Include="src\Resources\enchants.tsv">
       <LogicalName>enchants.tsv</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="src\Resources\itemdb_en.tsv">
+      <LogicalName>itemdb_en.tsv</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="src\Resources\enchants_en.tsv">
+      <LogicalName>enchants_en.tsv</LogicalName>
     </EmbeddedResource>
   </ItemGroup>
 

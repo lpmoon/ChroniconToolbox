@@ -10,6 +10,7 @@ using System.Text;
 
 using ChroniconToolbox.Core;
 using ChroniconToolbox.Models;
+using ChroniconToolbox.UI;
 
 namespace ChroniconToolbox.Data
 {
@@ -243,42 +244,44 @@ namespace ChroniconToolbox.Data
             InjectResult res = new InjectResult();
             if (src == null || string.IsNullOrEmpty(charFile))
             {
-                res.Message = "参数无效。";
+                res.Message = Loc.T("参数无效。", "Invalid arguments.");
                 return res;
             }
             if (IsGameRunning())
             {
-                res.Message = "游戏正在运行。请先完全退出游戏，否则改动会在退出时被覆盖。";
+                res.Message = Loc.T("游戏正在运行。请先完全退出游戏，否则改动会在退出时被覆盖。",
+                    "The game is running. Exit the game completely first, otherwise the changes will be overwritten when it exits.");
                 return res;
             }
 
             CharSaveFile save;
             try { save = CharSaveFile.Load(charFile); }
-            catch (Exception ex) { res.Message = "读取存档失败：" + ex.Message; return res; }
+            catch (Exception ex) { res.Message = Loc.T("读取存档失败：", "Failed to read save: ") + ex.Message; return res; }
 
             string oldHex;
             if (!save.TryGetString("s", out oldHex))
             {
-                res.Message = "该存档没有个人仓库字段 s。";
+                res.Message = Loc.T("该存档没有个人仓库字段 s。", "This save has no personal stash field s.");
                 return res;
             }
             if (oldHex == null)
             {
-                res.Message = "个人仓库字段解析失败。";
+                res.Message = Loc.T("个人仓库字段解析失败。", "Failed to parse the personal stash field.");
                 return res;
             }
 
             ItemContainer container;
             try { container = ItemContainer.Decode(oldHex, true); }
-            catch (Exception ex) { res.Message = "个人仓库结构解析失败：" + ex.Message; return res; }
+            catch (Exception ex) { res.Message = Loc.T("个人仓库结构解析失败：", "Failed to parse the personal stash structure: ") + ex.Message; return res; }
 
             // 往返校验：重新编码必须和原始十六进制一致，否则说明结构假设有误，立即中止
             string roundTrip;
             try { roundTrip = container.Encode(); }
-            catch (Exception ex) { res.Message = "容器重新编码失败：" + ex.Message; return res; }
+            catch (Exception ex) { res.Message = Loc.T("容器重新编码失败：", "Failed to re-encode container: ") + ex.Message; return res; }
             if (!string.Equals(roundTrip, oldHex, StringComparison.OrdinalIgnoreCase))
             {
-                res.Message = "结构校验未通过（重新编码与原数据不一致），已中止以避免损坏存档。";
+                res.Message = Loc.T("结构校验未通过（重新编码与原数据不一致），已中止以避免损坏存档。",
+                    "Structure check failed (re-encoded data differs from the original). Aborted to avoid corrupting the save.");
                 return res;
             }
 
@@ -311,8 +314,8 @@ namespace ChroniconToolbox.Data
             }
             if (template == null) template = fallback;
             if (template == null) template = FindTemplateInOtherSaves(charFile);
-            if (template == null) { res.Message = "存档中找不到可复制的物品模板，无法确定字段集合。"; return res; }
-            if (slot < 0) { res.Message = "个人仓库没有空槽位。"; return res; }
+            if (template == null) { res.Message = Loc.T("存档中找不到可复制的物品模板，无法确定字段集合。", "No item template found in the save; cannot determine the field set."); return res; }
+            if (slot < 0) { res.Message = Loc.T("个人仓库没有空槽位。", "The personal stash has no empty slots."); return res; }
 
             // 图鉴未标注品质时沿用模板品质，避免写入非法值
             int quality = src.Quality;
@@ -326,10 +329,10 @@ namespace ChroniconToolbox.Data
             string itemHex;
             try
             {
-                itemHex = BuildItemHex(template, src.Id, src.Name, src.Type, quality, level, 1, src.AttrText, roll);
+                itemHex = BuildItemHex(template, src.Id, ItemLibrary.GetWriteName(src), src.Type, quality, level, 1, src.AttrText, roll);
                 ItemBlob.Decode(itemHex);   // 生成后立即回读一次，确认可被自身解析
             }
-            catch (Exception ex) { res.Message = "物品数据生成失败：" + ex.Message; return res; }
+            catch (Exception ex) { res.Message = Loc.T("物品数据生成失败：", "Failed to build item data: ") + ex.Message; return res; }
 
             container.Slots[slot].ItemHex = itemHex;
             container.Slots[slot].Qt = 1;
@@ -341,12 +344,12 @@ namespace ChroniconToolbox.Data
                 File.Copy(charFile, backup, true);
                 File.WriteAllText(charFile, save.ReplaceString("s", newHex), new UTF8Encoding(save.HasBom));
             }
-            catch (Exception ex) { res.Message = "写入存档失败：" + ex.Message; return res; }
+            catch (Exception ex) { res.Message = Loc.T("写入存档失败：", "Failed to write save: ") + ex.Message; return res; }
 
             res.Ok = true;
             res.Slot = slot;
             res.BackupPath = backup;
-            res.Message = "已写入个人仓库第 " + (slot + 1) + " 格。";
+            res.Message = Loc.T("已写入个人仓库第 ", "Written to personal stash slot ") + (slot + 1) + Loc.T(" 格。", ".");
             return res;
         }
 

@@ -1,6 +1,6 @@
 ﻿# Chronicon 工具箱 —— 构建脚本（.NET Framework 4.0）
 # 用法：
-#   powershell -ExecutionPolicy Bypass -File build.ps1            编译 Release 到 dist\FogTool.exe
+#   powershell -ExecutionPolicy Bypass -File build.ps1            编译 Release 到 dist\ChroniconTool.exe
 #   powershell -ExecutionPolicy Bypass -File build.ps1 -Clean     先清理 obj 再编译
 param(
     [switch]$Clean
@@ -36,7 +36,7 @@ if ($msbuild) {
     $sources = Get-ChildItem -Recurse -File "$root\src\*.cs" | ForEach-Object { $_.FullName }
     $cscArgs = @(
         '/nologo', '/target:winexe', '/platform:x64', '/optimize+',
-        "/out:$root\dist\FogTool.exe",
+        "/out:$root\dist\ChroniconTool.exe",
         "/win32icon:$root\src\Resources\app.ico",
         "/win32manifest:$root\src\Resources\app.manifest",
         "/resource:$root\src\Resources\itemdb.tsv,itemdb.tsv",
@@ -47,7 +47,7 @@ if ($msbuild) {
     if ($LASTEXITCODE -ne 0) { throw "编译失败，退出码 $LASTEXITCODE" }
 }
 
-$exe = "$root\dist\FogTool.exe"
+$exe = "$root\dist\ChroniconTool.exe"
 if (-not (Test-Path $exe)) { throw "未生成 $exe" }
 $info = Get-Item $exe
 Write-Host ("完成：" + $info.FullName + "  " + $info.Length + " 字节")

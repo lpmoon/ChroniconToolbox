@@ -140,6 +140,7 @@ namespace ChroniconToolbox.Tests
             SaveReaderTests.Register();
             ItemMetaTests.Register();
             StashUnlockTests.Register();
+            InfiniteStashTests.Register();
             CharacterLevelsTests.Register();
             AutoPotionTests.Register();
 

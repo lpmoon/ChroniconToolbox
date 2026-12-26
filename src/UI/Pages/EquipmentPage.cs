@@ -1,4 +1,4 @@
-﻿// Chronicon 工具箱 —— 装备提取页面
+﻿// Chronicon 工具箱 —— 角色存档页面（角色装备/背包/个人仓库 + 个人仓库解锁）
 using System;
 using System.Collections.Generic;
 using System.Drawing;
@@ -14,20 +14,22 @@ namespace ChroniconToolbox.UI.Pages
 {
     internal sealed class EquipmentPage : Panel
     {
-        private readonly string[] sources = new string[] { "全部", "已装备", "背包", "预设背包", "无底包", "个人仓库", "共享仓库" };
+        private readonly string[] sources = new string[] { "全部", "已装备", "背包", "预设背包", "无底包", "个人仓库" };
 
         private TextBox searchBox;
         private Label placeholderLabel;
         private Panel searchPanel;
         private FlatButton clearButton;
         private Label statusLabel;
+        private Label personalLabel;
+        private FlatButton unlockPersonalButton;
         private Label countLabel;
         private EquipmentList itemList;
         private List<FlatButton> filterChips = new List<FlatButton>();
         private string currentSource = "全部";
         private List<ItemRecord> allItems = new List<ItemRecord>();
         private Timer autoReloadTimer;
-        private DateTime lastSaveTime = DateTime.MinValue;        private DateTime lastStashWriteTime = DateTime.MinValue;
+        private DateTime lastSaveTime = DateTime.MinValue;
         private bool hasLoadedOnce;
         private ComboBox characterCombo;
         private List<SaveReader.CharFileInfo> characterFiles = new List<SaveReader.CharFileInfo>();
@@ -43,7 +45,7 @@ namespace ChroniconToolbox.UI.Pages
             SetStyle(ControlStyles.OptimizedDoubleBuffer | ControlStyles.AllPaintingInWmPaint | ControlStyles.ResizeRedraw, true);
 
             Label lblTitle = new Label();
-            lblTitle.Text = "装备提取";
+            lblTitle.Text = Loc.T("角色存档", "Character Save");
             lblTitle.Font = UiTheme.Ui(18f, FontStyle.Bold);
             lblTitle.ForeColor = UiTheme.ColTxt;
             lblTitle.BackColor = UiTheme.BgColor;
@@ -63,14 +65,22 @@ namespace ChroniconToolbox.UI.Pages
             Controls.Add(lblTag);
 
             statusLabel = new Label();
-            statusLabel.Text = "正在读取存档 ...";
+            statusLabel.Text = Loc.T("正在读取存档 ...", "Reading saves ...");
             statusLabel.Font = UiTheme.Ui(8.5f);
             statusLabel.ForeColor = UiTheme.ColSub;
             statusLabel.BackColor = UiTheme.BgColor;
             statusLabel.AutoSize = false;
             statusLabel.Location = new Point(30, 60);
-            statusLabel.Size = new Size(806, 20);
+            statusLabel.Size = new Size(590, 20);
             Controls.Add(statusLabel);
+
+            unlockPersonalButton = new FlatButton();
+            unlockPersonalButton.Text = Loc.T("解锁个人仓库", "Unlock Personal Stash");
+            unlockPersonalButton.Accent = true;
+            unlockPersonalButton.Location = new Point(630, 54);
+            unlockPersonalButton.Size = new Size(210, 30);
+            unlockPersonalButton.Click += delegate { UnlockSelectedPersonal(); };
+            Controls.Add(unlockPersonalButton);
 
             // 搜索框
             searchPanel = new Panel();
@@ -98,7 +108,7 @@ namespace ChroniconToolbox.UI.Pages
             searchPanel.Controls.Add(searchBox);
 
             placeholderLabel = new Label();
-            placeholderLabel.Text = "搜索名称 / 类型 / 品质 / 属性 / 来源 ...";
+            placeholderLabel.Text = Loc.T("搜索名称 / 类型 / 品质 / 属性 / 来源 ...", "Search name / type / rarity / stats / source ...");
             placeholderLabel.Font = UiTheme.Ui(9.8f);
             placeholderLabel.ForeColor = UiTheme.ColDim;
             placeholderLabel.BackColor = UiTheme.InputColor;
@@ -137,9 +147,21 @@ namespace ChroniconToolbox.UI.Pages
                     int k = i - 1;
                     if (k < characterFiles.Count) selectedCharacterPath = characterFiles[k].Path;
                 }
+                UpdatePersonalLabel();
                 Reload(false);
             };
             Controls.Add(characterCombo);
+
+            personalLabel = new Label();
+            personalLabel.Text = "";
+            personalLabel.Font = UiTheme.Ui(8.4f);
+            personalLabel.ForeColor = UiTheme.ColSub;
+            personalLabel.BackColor = UiTheme.BgColor;
+            personalLabel.AutoSize = false;
+            personalLabel.TextAlign = ContentAlignment.MiddleRight;
+            personalLabel.Location = new Point(606, 126);
+            personalLabel.Size = new Size(244, 18);
+            Controls.Add(personalLabel);
 
             countLabel = new Label();
             countLabel.Text = "";
@@ -148,8 +170,8 @@ namespace ChroniconToolbox.UI.Pages
             countLabel.BackColor = UiTheme.BgColor;
             countLabel.AutoSize = false;
             countLabel.TextAlign = ContentAlignment.MiddleRight;
-            countLabel.Location = new Point(700, 140);
-            countLabel.Size = new Size(138, 22);
+            countLabel.Location = new Point(700, 144);
+            countLabel.Size = new Size(138, 18);
             Controls.Add(countLabel);
 
             // 来源筛选
@@ -157,10 +179,10 @@ namespace ChroniconToolbox.UI.Pages
             for (int i = 0; i < sources.Length; i++)
             {
                 FlatButton b = new FlatButton();
-                b.Text = sources[i];
+                b.Text = ItemFilter.SourceLabel(sources[i]);
                 b.Small = true;
                 b.Selected = (i == 0);
-                int w = 52 + sources[i].Length * 13;
+                int w = Loc.English ? 20 + b.Text.Length * 7 : 40 + b.Text.Length * 12;
                 b.Location = new Point(cx, 162);
                 b.Size = new Size(w, 30);
                 string src = sources[i];
@@ -169,7 +191,7 @@ namespace ChroniconToolbox.UI.Pages
                     currentSource = src;
                     for (int k = 0; k < filterChips.Count; k++)
                     {
-                        filterChips[k].Selected = (filterChips[k].Text == currentSource);
+                        filterChips[k].Selected = (sources[k] == currentSource);
                         filterChips[k].Invalidate();
                     }
                     ApplyFilter();
@@ -243,8 +265,9 @@ namespace ChroniconToolbox.UI.Pages
             characterSelectionInitialized = false;
             hasLoadedOnce = true;
             lastSaveTime = DateTime.MinValue;
-            lastStashWriteTime = DateTime.MinValue;
             lastCharacterCount = -1;
+            personalLabel.Text = "";
+            unlockPersonalButton.Enabled = false;
             rebuildingCharacterList = true;
             characterCombo.Items.Clear();
             rebuildingCharacterList = false;
@@ -257,7 +280,8 @@ namespace ChroniconToolbox.UI.Pages
         public void ClearData()
         {
             hasClearedData = true;
-            ShowNoData("数据已清除。请在“设置”页面点击“初始化数据”后重新读取。");
+            ShowNoData(Loc.T("数据已清除。请在“设置”页面点击“初始化数据”后重新读取。",
+                "Data cleared. Go to Settings and click Initialize data, then reload."));
         }
 
         private void RefreshCharList()
@@ -286,11 +310,11 @@ namespace ChroniconToolbox.UI.Pages
             if (same) return;
             rebuildingCharacterList = true;
             characterCombo.Items.Clear();
-            characterCombo.Items.Add("全部角色（" + files.Count + " 个）");
+            characterCombo.Items.Add(Loc.T("全部角色（" + files.Count + " 个）", "All characters (" + files.Count + ")"));
             int sel = 0;
             for (int i = 0; i < files.Count; i++)
             {
-                characterCombo.Items.Add(files[i].Name + (i == 0 ? "（最近）" : ""));
+                characterCombo.Items.Add(files[i].Name + (i == 0 ? Loc.T("（最近）", " (latest)") : ""));
                 if (selectedCharacterPath == files[i].Path) sel = i + 1;
             }
             if (characterCombo.Items.Count > 0) characterCombo.SelectedIndex = sel;
@@ -303,9 +327,7 @@ namespace ChroniconToolbox.UI.Pages
             {
                 List<SaveReader.CharFileInfo> files = SaveReader.ListCharacterFiles();
                 DateTime wt = files.Count > 0 ? files[0].WriteTime : DateTime.MinValue;
-                string stashFile = Path.Combine(SaveReader.GetSaveDirectory(), "player.stash");
-                DateTime st = File.Exists(stashFile) ? File.GetLastWriteTime(stashFile) : DateTime.MinValue;
-                if (!hasLoadedOnce || wt != lastSaveTime || st != lastStashWriteTime || files.Count != lastCharacterCount)
+                if (!hasLoadedOnce || wt != lastSaveTime || files.Count != lastCharacterCount)
                 {
                     RefreshCharList();
                     Reload(false);
@@ -316,11 +338,40 @@ namespace ChroniconToolbox.UI.Pages
             }
         }
 
+        private void UpdatePersonalLabel()
+        {
+            if (string.IsNullOrEmpty(selectedCharacterPath) || !File.Exists(selectedCharacterPath))
+            {
+                personalLabel.Text = Loc.T("个人仓库：请选择单个角色", "Personal stash: select one character");
+                unlockPersonalButton.Enabled = false;
+                return;
+            }
+            int v = StashUnlock.GetPersonalUnlocked(selectedCharacterPath);
+            personalLabel.Text = Loc.T("个人仓库：", "Personal stash: ") + (v < 0 ? Loc.T("未知", "Unknown") : (v + " / " + StashUnlock.PersonalMaxSlots + Loc.T(" 格", " slots")));
+            unlockPersonalButton.Enabled = true;
+        }
+
+        private void UnlockSelectedPersonal()
+        {
+            if (string.IsNullOrEmpty(selectedCharacterPath) || !File.Exists(selectedCharacterPath))
+            {
+                statusLabel.ForeColor = UiTheme.ColAmber;
+                statusLabel.Text = Loc.T("请先在下拉框选择要解锁的单个角色。", "Select a single character in the dropdown to unlock.");
+                return;
+            }
+            StashUnlock.UnlockResult res = StashUnlock.UnlockPersonal(selectedCharacterPath);
+            Reload(false);
+            UpdatePersonalLabel();
+            statusLabel.ForeColor = res.Ok ? UiTheme.ColGreen : (res.NoChange ? UiTheme.ColSub : UiTheme.ColAmber);
+            statusLabel.Text = res.Message;
+        }
+
         public void Reload(bool manual)
         {
             if (hasClearedData || !GameData.HasInitializedData)
             {
-                ShowNoData("尚未初始化数据。请到“设置”页面点击“初始化数据”。");
+                ShowNoData(Loc.T("尚未初始化数据。请到“设置”页面点击“初始化数据”。",
+                    "Data is not initialized. Go to Settings and click Initialize data."));
                 return;
             }
             RefreshCharList();
@@ -331,16 +382,15 @@ namespace ChroniconToolbox.UI.Pages
                 List<SaveReader.CharFileInfo> files = SaveReader.ListCharacterFiles();
                 lastSaveTime = files.Count > 0 ? files[0].WriteTime : DateTime.MinValue;
                 lastCharacterCount = files.Count;
-                string stashFile = Path.Combine(SaveReader.GetSaveDirectory(), "player.stash");
-                lastStashWriteTime = File.Exists(stashFile) ? File.GetLastWriteTime(stashFile) : DateTime.MinValue;
             }
             catch
             {
             }
+            UpdatePersonalLabel();
             if (r.Error.Length > 0)
             {
                 statusLabel.ForeColor = UiTheme.ColAmber;
-                statusLabel.Text = "读取存档失败：" + r.Error;
+                statusLabel.Text = Loc.T("读取存档失败：", "Failed to read saves: ") + r.Error;
                 if (allItems.Count == 0)
                 {
                     itemList.SetItems(new List<ItemRecord>());
@@ -352,10 +402,12 @@ namespace ChroniconToolbox.UI.Pages
             ItemText.FillDisplay(allItems);
             bool libReady = ItemLibrary.LoadAll().Count > 0;
             statusLabel.ForeColor = libReady ? UiTheme.ColSub : UiTheme.ColAmber;
-            string who = r.CharName.StartsWith("全部角色") ? r.CharName : "角色 " + r.CharName;
-            statusLabel.Text = string.Format("{0}  ·  存档更新于 {1:MM-dd HH:mm:ss}  ·  已读取 {2} 件物品{3}{4}",
-                who, r.SaveTime, allItems.Count, r.Skipped > 0 ? "（跳过 " + r.Skipped + " 件异常）" : "",
-                libReady ? "  ·  双击查看详情" : "  ·  物品库未初始化，套装/词条信息不可用（请到设置初始化）");
+            string who = (r.CharName.StartsWith("全部角色") || r.CharName.StartsWith("All characters"))
+                ? Loc.T("全部角色", "All characters") : Loc.T("角色 ", "Character ") + r.CharName;
+            statusLabel.Text = string.Format(Loc.T("{0}  ·  存档更新于 {1:MM-dd HH:mm:ss}  ·  已读取 {2} 件物品{3}{4}",
+                "{0}  ·  save updated {1:MM-dd HH:mm:ss}  ·  {2} items loaded{3}{4}"),
+                who, r.SaveTime, allItems.Count, r.Skipped > 0 ? Loc.T("（跳过 " + r.Skipped + " 件异常）", " (" + r.Skipped + " skipped)") : "",
+                libReady ? Loc.T("  ·  双击查看详情", "  ·  double-click for details") : Loc.T("  ·  物品库未初始化，套装/词条信息不可用（请到设置初始化）", "  ·  item data not initialized; set/enchant info unavailable (initialize in Settings)"));
             ApplyFilter();
         }
 
@@ -380,7 +432,7 @@ namespace ChroniconToolbox.UI.Pages
                 if (ok) filtered.Add(it);
             }
             itemList.SetItems(filtered);
-            countLabel.Text = string.Format("匹配 {0} / 共 {1} 件", filtered.Count, allItems.Count);
+            countLabel.Text = string.Format(Loc.T("匹配 {0} / 共 {1} 件", "Matched {0} / {1}"), filtered.Count, allItems.Count);
         }
     }
 }

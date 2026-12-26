@@ -34,6 +34,7 @@
     <Compile Include="ItemMetaTests.cs" />
     <Compile Include="StashUnlockTests.cs" />
     <Compile Include="CharacterLevelsTests.cs" />
+    <Compile Include="InfiniteStashTests.cs" />
     <Compile Include="AutoPotionTests.cs" />
   </ItemGroup>
 
@@ -54,8 +55,17 @@
     <Compile Include="..\src\Data\StashUnlock.cs">
       <Link>src\Data\StashUnlock.cs</Link>
     </Compile>
+    <Compile Include="..\src\Data\InfiniteStash.cs">
+      <Link>src\Data\InfiniteStash.cs</Link>
+    </Compile>
     <Compile Include="..\src\Data\CharacterLevels.cs">
       <Link>src\Data\CharacterLevels.cs</Link>
+    </Compile>
+    <Compile Include="..\src\UI\Loc.cs">
+      <Link>src\UI\Loc.cs</Link>
+    </Compile>
+    <Compile Include="..\src\UI\ItemFilter.cs">
+      <Link>src\UI\ItemFilter.cs</Link>
     </Compile>
     <Compile Include="..\src\UI\ItemText.cs">
       <Link>src\UI\ItemText.cs</Link>
@@ -99,6 +109,14 @@
     <EmbeddedResource Include="..\src\Resources\itemicons.png">
       <Link>itemicons.png</Link>
       <LogicalName>itemicons.png</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="..\src\Resources\itemdb_en.tsv">
+      <Link>itemdb_en.tsv</Link>
+      <LogicalName>itemdb_en.tsv</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="..\src\Resources\enchants_en.tsv">
+      <Link>enchants_en.tsv</Link>
+      <LogicalName>enchants_en.tsv</LogicalName>
     </EmbeddedResource>
   </ItemGroup>
 

@@ -26,6 +26,18 @@ namespace ChroniconToolbox.UI.Dialogs
             "拾取范围", "拾取强度", "寻宝值", "经验值"
         };
 
+        private static readonly string[] AttrNamesEn = new string[]
+        {
+            "(none)",
+            "Health", "Mana", "Damage", "Move speed", "Attack speed", "Health regen", "Mana regen",
+            "Thorns", "Dodge", "Life leech", "Mana leech", "Crit chance", "Crit damage", "Knockback", "Effect duration",
+            "Physical damage", "Fire damage", "Frost damage", "Poison damage", "Lightning damage", "Holy damage", "Shadow damage",
+            "Omni", "Physical resist", "Fire resist", "Frost resist", "Poison resist", "Lightning resist",
+            "Holy resist", "Shadow resist", "All resist",
+            "Cooldown reduction", "Mana cost reduction", "Potion effect", "Light radius",
+            "Pickup range", "Pickup power", "Magic find", "Experience"
+        };
+
         private TextBox hpBox;
         private TextBox mpBox;
         private TextBox dmgBox;
@@ -39,7 +51,7 @@ namespace ChroniconToolbox.UI.Dialogs
 
         public StatEditorForm(ItemRecord it, ItemRoll current)
         {
-            Text = "自定义属性 · " + (it == null ? "" : it.Name);
+            Text = Loc.T("自定义属性 · ", "Custom stats · ") + (it == null ? "" : it.Name);
             FormBorderStyle = FormBorderStyle.FixedDialog;
             StartPosition = FormStartPosition.CenterParent;
             MaximizeBox = false;
@@ -53,14 +65,15 @@ namespace ChroniconToolbox.UI.Dialogs
 
         private void BuildUi(ItemRecord it, ItemRoll cur)
         {
-            Label t1 = SectionLabel("基础属性（剑固定带攻击速度与暴击概率；留空则随机）", 18);
+            Label t1 = SectionLabel(Loc.T("基础属性（剑固定带攻击速度与暴击概率；留空则随机）",
+                "Base stats (swords include attack speed & crit chance; blank = random)"), 18);
             Controls.Add(t1);
 
-            hpBox = AddRow("生命", 44);
-            mpBox = AddRow("魔法", 74);
-            dmgBox = AddRow("伤害", 104);
-            aspdBox = AddRow("攻击速度 %", 134);
-            critcBox = AddRow("暴击概率 %", 164);
+            hpBox = AddRow(Loc.T("生命", "Health"), 44);
+            mpBox = AddRow(Loc.T("魔法", "Mana"), 74);
+            dmgBox = AddRow(Loc.T("伤害", "Damage"), 104);
+            aspdBox = AddRow(Loc.T("攻击速度 %", "Attack speed %"), 134);
+            critcBox = AddRow(Loc.T("暴击概率 %", "Crit chance %"), 164);
 
             // 剑类默认带攻速与暴击概率
             bool isSword = it != null && it.Type == 21;
@@ -70,7 +83,7 @@ namespace ChroniconToolbox.UI.Dialogs
                 critcBox.Text = "5";
             }
 
-            Label t2 = SectionLabel("附加属性（最多 5 条）", 204);
+            Label t2 = SectionLabel(Loc.T("附加属性（最多 5 条）", "Extra stats (up to 5)"), 204);
             Controls.Add(t2);
 
             for (int i = 0; i < 5; i++)
@@ -82,7 +95,8 @@ namespace ChroniconToolbox.UI.Dialogs
                 extraNames[i].Size = new Size(180, 24);
                 extraNames[i].BackColor = UiTheme.CardColor;
                 extraNames[i].ForeColor = UiTheme.ColInput;
-                for (int k = 0; k < AttrNames.Length; k++) extraNames[i].Items.Add(AttrNames[k]);
+                for (int k = 0; k < AttrNames.Length; k++)
+                    extraNames[i].Items.Add(Loc.English && k < AttrNamesEn.Length ? AttrNamesEn[k] : AttrNames[k]);
                 extraNames[i].SelectedIndex = 0;
                 extraNames[i].DropDownHeight = 260;
                 Controls.Add(extraNames[i]);
@@ -100,11 +114,12 @@ namespace ChroniconToolbox.UI.Dialogs
             hintLabel.Location = new Point(20, 400);
             hintLabel.Size = new Size(412, 20);
             hintLabel.ForeColor = UiTheme.ColDim;
-            hintLabel.Text = "数值单位与游戏内显示一致（百分比属性直接填数字）";
+            hintLabel.Text = Loc.T("数值单位与游戏内显示一致（百分比属性直接填数字）",
+                "Units match the in-game display (enter plain numbers for percentage stats)");
             Controls.Add(hintLabel);
 
             FlatButton cancel = new FlatButton();
-            cancel.Text = "取消";
+            cancel.Text = Loc.T("取消", "Cancel");
             cancel.Small = true;
             cancel.Location = new Point(212, 424);
             cancel.Size = new Size(100, 32);
@@ -112,7 +127,7 @@ namespace ChroniconToolbox.UI.Dialogs
             Controls.Add(cancel);
 
             FlatButton ok = new FlatButton();
-            ok.Text = "确定";
+            ok.Text = Loc.T("确定", "OK");
             ok.Small = true;
             ok.Location = new Point(324, 424);
             ok.Size = new Size(108, 32);
@@ -162,7 +177,7 @@ namespace ChroniconToolbox.UI.Dialogs
             critcBox.Text = Fmt(r.Critc);
             for (int i = 0; i < r.Extras.Count && i < 5; i++)
             {
-                string nm = ItemMeta.GetEnchantName(r.Extras[i].Key);
+                string nm = ItemMeta.GetEnchantNameZh(r.Extras[i].Key);
                 int idx = Array.IndexOf(AttrNames, nm);
                 if (idx > 0) extraNames[i].SelectedIndex = idx;
                 extraVals[i].Text = Fmt(r.Extras[i].Value);
@@ -183,8 +198,9 @@ namespace ChroniconToolbox.UI.Dialogs
                 if (extraNames[i].SelectedIndex <= 0) continue;
                 double v = ParseD(extraVals[i].Text);
                 if (v <= 0) continue;
-                string nm = (string)extraNames[i].SelectedItem;
-                int id = ItemMeta.FindEnchantIdByName(nm);
+                int si = extraNames[i].SelectedIndex;
+                if (si <= 0 || si >= AttrNames.Length) continue;
+                int id = ItemMeta.FindEnchantIdByName(AttrNames[si]);
                 if (id <= 0) continue;
                 r.Extras.Add(new KeyValuePair<int, double>(id, v));
             }

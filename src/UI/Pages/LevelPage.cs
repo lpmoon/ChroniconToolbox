@@ -25,7 +25,7 @@ namespace ChroniconToolbox.UI.Pages
             SetStyle(ControlStyles.OptimizedDoubleBuffer | ControlStyles.AllPaintingInWmPaint | ControlStyles.ResizeRedraw, true);
 
             Label lblTitle = new Label();
-            lblTitle.Text = "角色等级";
+            lblTitle.Text = Loc.T("角色等级", "Character Level");
             lblTitle.Font = UiTheme.Ui(18f, FontStyle.Bold);
             lblTitle.ForeColor = UiTheme.ColTxt;
             lblTitle.BackColor = UiTheme.BgColor;
@@ -44,13 +44,20 @@ namespace ChroniconToolbox.UI.Pages
             lblTag.Size = new Size(118, 24);
             Controls.Add(lblTag);
 
+            WarningBanner warn = new WarningBanner(
+                Loc.T("警告 · 请谨慎使用", "WARNING · Use with caution"),
+                Loc.T("使用后可能会让你觉得索然无味。", "Using this may make the game feel dull and boring."));
+            warn.Location = new Point(28, 62);
+            warn.Size = new Size(812, 52);
+            Controls.Add(warn);
+
             Label lblPick = new Label();
-            lblPick.Text = "选择角色（只修改选中的角色）";
+            lblPick.Text = Loc.T("选择角色（只修改选中的角色）", "Select character (only the selected one is modified)");
             lblPick.Font = UiTheme.Ui(9.5f);
             lblPick.ForeColor = UiTheme.ColSub;
             lblPick.BackColor = UiTheme.BgColor;
             lblPick.AutoSize = true;
-            lblPick.Location = new Point(30, 76);
+            lblPick.Location = new Point(30, 132);
             Controls.Add(lblPick);
 
             characterCombo = new ComboBox();
@@ -59,57 +66,64 @@ namespace ChroniconToolbox.UI.Pages
             characterCombo.BackColor = UiTheme.InputColor;
             characterCombo.ForeColor = UiTheme.ColTxt;
             characterCombo.Font = UiTheme.Ui(9.5f);
-            characterCombo.Location = new Point(30, 100);
+            characterCombo.Location = new Point(30, 154);
             characterCombo.Width = 380;
             characterCombo.SelectedIndexChanged += delegate { OnCharacterChanged(); };
             Controls.Add(characterCombo);
 
-            Controls.Add(MakeLabel("英雄等级", 30, 146));
+            Controls.Add(MakeLabel(Loc.T("英雄等级", "Hero level"), 30, 196));
 
-            Label lblHeroDesc = MakeDesc("角色等级上限 " + CharacterLevels.HeroLevelMax
+            Label lblHeroDesc = MakeDesc(Loc.T(
+                "角色等级上限 " + CharacterLevels.HeroLevelMax
                 + " 级。解锁后把选中角色提升到 " + CharacterLevels.HeroLevelMax
-                + " 级，并按提升的级数补发技能点（每级 " + CharacterLevels.HeroSkillPointsPerLevel + " 点）。", 30, 174);
+                + " 级，并按提升的级数补发技能点（每级 " + CharacterLevels.HeroSkillPointsPerLevel + " 点）。",
+                "Max hero level is " + CharacterLevels.HeroLevelMax
+                + ". Unlocking raises the selected character to " + CharacterLevels.HeroLevelMax
+                + " and grants skill points for each level gained (" + CharacterLevels.HeroSkillPointsPerLevel + " per level)."), 30, 222);
             Controls.Add(lblHeroDesc);
 
             FlatButton btnHero = new FlatButton();
-            btnHero.Text = "解锁英雄等级";
+            btnHero.Text = Loc.T("解锁英雄等级", "Unlock hero level");
             btnHero.Accent = true;
-            btnHero.Location = new Point(30, 216);
+            btnHero.Location = new Point(30, 252);
             btnHero.Size = new Size(150, 38);
             btnHero.Click += delegate { UnlockHero(); };
             Controls.Add(btnHero);
 
-            Controls.Add(MakeLabel("专精等级", 30, 274));
+            Controls.Add(MakeLabel(Loc.T("专精等级", "Mastery level"), 30, 310));
 
-            Label lblMasteryDesc = MakeDesc("专精等级没有上限，每提升 1 级获得 " + CharacterLevels.MasteryPointsPerLevel
-                + " 点专精点。解锁后把选中角色提升到目标等级，并按提升的级数补发专精点。", 30, 302);
+            Label lblMasteryDesc = MakeDesc(Loc.T(
+                "专精等级没有上限，每提升 1 级获得 " + CharacterLevels.MasteryPointsPerLevel
+                + " 点专精点。解锁后把选中角色提升到目标等级，并按提升的级数补发专精点。",
+                "Mastery level has no cap; each level grants " + CharacterLevels.MasteryPointsPerLevel
+                + " mastery points. Unlocking raises the selected character to the target level and grants points for each level gained."), 30, 336);
             Controls.Add(lblMasteryDesc);
 
             Label lblTarget = new Label();
-            lblTarget.Text = "目标专精等级（" + CharacterLevels.MasteryLevelMin + "~" + CharacterLevels.MasteryLevelMax + "）";
+            lblTarget.Text = Loc.T("目标专精等级（", "Target mastery level (") + CharacterLevels.MasteryLevelMin + "~" + CharacterLevels.MasteryLevelMax + Loc.T("）", ")");
             lblTarget.Font = UiTheme.Ui(9.5f);
             lblTarget.ForeColor = UiTheme.ColSub;
             lblTarget.BackColor = UiTheme.BgColor;
             lblTarget.AutoSize = true;
-            lblTarget.Location = new Point(30, 334);
+            lblTarget.Location = new Point(30, 368);
             Controls.Add(lblTarget);
 
-            masteryTargetBox = MakeInput(30, 360, 110);
+            masteryTargetBox = MakeInput(30, 392, 110);
             masteryTargetBox.TextAlign = HorizontalAlignment.Center;
             masteryTargetBox.Text = CharacterLevels.MasteryLevelDefault.ToString();
             Controls.Add(masteryTargetBox);
 
             FlatButton btnMastery = new FlatButton();
-            btnMastery.Text = "解锁专精等级";
+            btnMastery.Text = Loc.T("解锁专精等级", "Unlock mastery level");
             btnMastery.Accent = true;
-            btnMastery.Location = new Point(152, 354);
+            btnMastery.Location = new Point(152, 386);
             btnMastery.Size = new Size(150, 38);
             btnMastery.Click += delegate { UnlockMastery(); };
             Controls.Add(btnMastery);
 
             FlatButton btnRefresh = new FlatButton();
-            btnRefresh.Text = "刷新状态";
-            btnRefresh.Location = new Point(316, 354);
+            btnRefresh.Text = Loc.T("刷新状态", "Refresh");
+            btnRefresh.Location = new Point(316, 386);
             btnRefresh.Size = new Size(110, 38);
             btnRefresh.Click += delegate { RefreshState(); };
             Controls.Add(btnRefresh);
@@ -119,8 +133,8 @@ namespace ChroniconToolbox.UI.Pages
             stateLabel.BackColor = UiTheme.BgColor;
             stateLabel.ForeColor = UiTheme.ColSub;
             stateLabel.Font = UiTheme.Ui(9f);
-            stateLabel.Location = new Point(30, 414);
-            stateLabel.Size = new Size(800, 126);
+            stateLabel.Location = new Point(30, 438);
+            stateLabel.Size = new Size(800, 110);
             Controls.Add(stateLabel);
 
             Label lblHelp = new Label();
@@ -128,13 +142,19 @@ namespace ChroniconToolbox.UI.Pages
             lblHelp.BackColor = UiTheme.BgColor;
             lblHelp.ForeColor = UiTheme.ColDim;
             lblHelp.Font = UiTheme.Ui(8.8f);
-            lblHelp.Location = new Point(30, 550);
+            lblHelp.Location = new Point(30, 552);
             lblHelp.Size = new Size(800, 116);
-            lblHelp.Text = "说明：\r\n"
+            lblHelp.Text = Loc.T(
+                "说明：\r\n"
                 + "· 只修改下拉框中选中的那一个角色，其他角色不受影响。\r\n"
                 + "· 解锁前请先退出 Chronicon，否则游戏退出时会用内存里的状态覆盖存档。\r\n"
                 + "· 修改前会自动备份为 *.levelbak（只保留第一次的原始备份）。\r\n"
-                + "· 只提升等级并补发点数，不会重置已分配的技能与专精。";
+                + "· 只提升等级并补发点数，不会重置已分配的技能与专精。",
+                "Notes:\r\n"
+                + "· Only the character selected in the dropdown is modified; others are untouched.\r\n"
+                + "· Exit Chronicon before unlocking, or the game may overwrite the save with in-memory state on exit.\r\n"
+                + "· A backup is saved as *.levelbak before modification (only the first original backup is kept).\r\n"
+                + "· Only levels are raised and points granted; allocated skills and masteries are not reset.");
             Controls.Add(lblHelp);
 
             RefreshState();
@@ -191,8 +211,8 @@ namespace ChroniconToolbox.UI.Pages
                 string p = characterFiles[i].Path;
                 int h = CharacterLevels.GetHeroLevel(p);
                 int m = CharacterLevels.GetMasteryLevel(p);
-                characterCombo.Items.Add(string.Format("{0}（英雄 {1} / 专精 {2}）", characterFiles[i].Name,
-                    h < 0 ? "未知" : h.ToString(), m < 0 ? "未知" : m.ToString()));
+                characterCombo.Items.Add(string.Format(Loc.T("{0}（英雄 {1} / 专精 {2}）", "{0} (Hero {1} / Mastery {2})"), characterFiles[i].Name,
+                    h < 0 ? Loc.T("未知", "Unknown") : h.ToString(), m < 0 ? Loc.T("未知", "Unknown") : m.ToString()));
                 if (p == keep) sel = i;
             }
             if (sel < 0 && characterFiles.Count > 0) sel = 0;
@@ -214,7 +234,7 @@ namespace ChroniconToolbox.UI.Pages
             if (selectedPath == null)
             {
                 stateLabel.ForeColor = UiTheme.ColAmber;
-                stateLabel.Text = "请先选择要解锁的角色。";
+                stateLabel.Text = Loc.T("请先选择要解锁的角色。", "Please select a character to unlock first.");
                 return;
             }
             Apply(CharacterLevels.UnlockHeroLevel(selectedPath));
@@ -228,14 +248,15 @@ namespace ChroniconToolbox.UI.Pages
                 || target > CharacterLevels.MasteryLevelMax)
             {
                 stateLabel.ForeColor = UiTheme.ColAmber;
-                stateLabel.Text = string.Format("目标专精等级需为 {0}~{1} 之间的整数。",
+                stateLabel.Text = string.Format(Loc.T("目标专精等级需为 {0}~{1} 之间的整数。",
+                    "Target mastery level must be an integer between {0} and {1}."),
                     CharacterLevels.MasteryLevelMin, CharacterLevels.MasteryLevelMax);
                 return;
             }
             if (selectedPath == null)
             {
                 stateLabel.ForeColor = UiTheme.ColAmber;
-                stateLabel.Text = "请先选择要解锁的角色。";
+                stateLabel.Text = Loc.T("请先选择要解锁的角色。", "Please select a character to unlock first.");
                 return;
             }
             Apply(CharacterLevels.UnlockMasteryLevel(selectedPath, target));
@@ -261,25 +282,25 @@ namespace ChroniconToolbox.UI.Pages
             List<SaveReader.CharFileInfo> files = SaveReader.ListCharacterFiles();
             if (files.Count == 0)
             {
-                sb.AppendLine("未找到角色存档（*.char）。");
+                sb.AppendLine(Loc.T("未找到角色存档（*.char）。", "No character saves (*.char) found."));
                 return sb.ToString();
             }
-            sb.Append("英雄等级：");
+            sb.Append(Loc.T("英雄等级：", "Hero levels: "));
             for (int i = 0; i < files.Count; i++)
             {
                 int v = CharacterLevels.GetHeroLevel(files[i].Path);
-                if (i > 0) sb.Append("　·　");
+                if (i > 0) sb.Append(Loc.T("　·　", "  ·  "));
                 sb.Append(files[i].Name).Append(" ");
-                sb.Append(v < 0 ? "未知" : (v + " / " + CharacterLevels.HeroLevelMax + " 级"));
+                sb.Append(v < 0 ? Loc.T("未知", "Unknown") : (v + " / " + CharacterLevels.HeroLevelMax + Loc.T(" 级", "")));
             }
             sb.AppendLine();
-            sb.Append("专精等级：");
+            sb.Append(Loc.T("专精等级：", "Mastery levels: "));
             for (int i = 0; i < files.Count; i++)
             {
                 int v = CharacterLevels.GetMasteryLevel(files[i].Path);
-                if (i > 0) sb.Append("　·　");
+                if (i > 0) sb.Append(Loc.T("　·　", "  ·  "));
                 sb.Append(files[i].Name).Append(" ");
-                sb.Append(v < 0 ? "未知" : (v + " 级"));
+                sb.Append(v < 0 ? Loc.T("未知", "Unknown") : (v + Loc.T(" 级", "")));
             }
             return sb.ToString();
         }

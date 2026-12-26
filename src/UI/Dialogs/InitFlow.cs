@@ -25,20 +25,21 @@ namespace ChroniconToolbox.UI.Dialogs
             if (!ToolSettings.IsValidGameDirectory(dir))
             {
                 DialogResult ans = MessageBox.Show(owner,
-                    "尚未设置有效的游戏目录。\r\n是否现在选择 Chronicon 安装目录（含 Chronicon.exe 与 data.win）？",
-                    "需要游戏目录", MessageBoxButtons.YesNo, MessageBoxIcon.Information);
+                    Loc.T("尚未设置有效的游戏目录。\r\n是否现在选择 Chronicon 安装目录（含 Chronicon.exe 与 data.win）？",
+                        "No valid game directory is set.\r\nSelect the Chronicon install folder (containing Chronicon.exe and data.win) now?"),
+                    Loc.T("需要游戏目录", "Game directory required"), MessageBoxButtons.YesNo, MessageBoxIcon.Information);
                 if (ans == DialogResult.Yes)
                 {
                     using (FolderBrowserDialog fb = new FolderBrowserDialog())
                     {
-                        fb.Description = "请选择 Chronicon 游戏安装目录";
+                        fb.Description = Loc.T("请选择 Chronicon 游戏安装目录", "Select the Chronicon game folder");
                         if (fb.ShowDialog(owner) == DialogResult.OK) dir = fb.SelectedPath;
                     }
                 }
                 if (!ToolSettings.IsValidGameDirectory(dir))
                 {
                     BuildResult bad = new BuildResult();
-                    bad.Message = "未设置有效的游戏目录，已继续使用内置数据。";
+                    bad.Message = Loc.T("未设置有效的游戏目录，已继续使用内置数据。", "No valid game directory; continuing with built-in data.");
                     return bad;
                 }
                 ToolSettings.GameDirectory = dir;
@@ -57,7 +58,7 @@ namespace ChroniconToolbox.UI.Dialogs
             }
             if (!res.Ok && !res.Message.StartsWith("未设置"))
             {
-                MessageBox.Show(owner, res.Message, "初始化失败", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show(owner, res.Message, Loc.T("初始化失败", "Initialization failed"), MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
             return res;
         }

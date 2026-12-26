@@ -8,7 +8,7 @@
 //   CharSaveFile   一个存档文本文件，负责 JSON 层的字段读取与替换
 //
 // 二进制格式（实测）：
-//   变体   = u32 类型码 + 负载：0 / 13 → double；1 → u32 长度 + UTF8 字节；2 → 无负载
+//   变体   = u32 类型码 + 负载：0 / 13 → double；10 → int64；1 → u32 长度 + UTF8 字节；2 → 无负载
 //   容器   = 0x25B + u32 槽位数 + 变体（头部占位，通常为 null）
 //            + 槽位数 × [变体(物品 hex 文本), 变体(数量)]
 //   物品表 = 0x193 + u32 条目数 + 条目数 × [变体(键), 变体(值)]
@@ -27,11 +27,12 @@ namespace ChroniconToolbox.Data
         Str
     }
 
-    // 一个变体值。Code 记录原始类型码（数值 0/13、字符串 1、空 2），编码时原样写回。
+    // 一个变体值。Code 记录原始类型码（数值 0/13、int64 10、字符串 1、空 2），编码时原样写回。
     internal sealed class SaveVariant
     {
         public SaveVariantKind Kind;
         public double Num;
+        public long Int64;
         public string Str;
         public uint Code;
 
@@ -61,6 +62,16 @@ namespace ChroniconToolbox.Data
             return v;
         }
 
+        public static SaveVariant NewInt64(long value)
+        {
+            SaveVariant v = new SaveVariant();
+            v.Kind = SaveVariantKind.Num;
+            v.Num = (double)value;
+            v.Int64 = value;
+            v.Code = 10;
+            return v;
+        }
+
         public static SaveVariant NewStr(string text)
         {
             SaveVariant v = new SaveVariant();
@@ -73,6 +84,7 @@ namespace ChroniconToolbox.Data
         public bool IsNull { get { return Kind == SaveVariantKind.Null; } }
         public bool IsNum { get { return Kind == SaveVariantKind.Num; } }
         public bool IsStr { get { return Kind == SaveVariantKind.Str; } }
+        public bool IsInt64 { get { return Kind == SaveVariantKind.Num && Code == 10; } }
 
         public double AsNum(double def)
         {
@@ -119,6 +131,13 @@ namespace ChroniconToolbox.Data
         {
             uint t = U32();
             if (t == 0 || t == 13) return SaveVariant.NewNum(D64(), t);
+            if (t == 10)
+            {
+                if (pos + 8 > data.Length) throw new Exception("数据越界");
+                long v = BitConverter.ToInt64(data, pos);
+                pos += 8;
+                return SaveVariant.NewInt64(v);
+            }
             if (t == 1)
             {
                 int len = (int)U32();
@@ -157,7 +176,8 @@ namespace ChroniconToolbox.Data
             if (v.IsNum)
             {
                 U32(v.Code);
-                buf.AddRange(BitConverter.GetBytes(v.Num));
+                if (v.Code == 10) buf.AddRange(BitConverter.GetBytes(v.Int64));
+                else buf.AddRange(BitConverter.GetBytes(v.Num));
                 return;
             }
             byte[] raw = Encoding.UTF8.GetBytes(v.Str == null ? "" : v.Str);

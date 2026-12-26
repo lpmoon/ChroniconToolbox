@@ -12,6 +12,8 @@ namespace ChroniconToolbox.Data
     {
         public static string GameDirectory = "";
         public static string LocaleName = "CN";
+        public static bool LightTheme = false;             // 亮色模式
+        public static string UiLanguage = "zh";            // 界面语言：zh / en
 
         // 迷雾网格（ds_grid 注册表）的静态槽 RVA。游戏升级后该地址可能搬迁，
         // 工具在连接失败时自动重新定位并回写此值。1.4.0.0 默认 0x143aaae90。
@@ -75,6 +77,8 @@ namespace ChroniconToolbox.Data
                     string v = line.Substring(i + 1).Trim();
                     if (k == "gamedir") GameDirectory = v;
                     else if (k == "locale" && v.Length > 0) LocaleName = v;
+                    else if (k == "theme") LightTheme = v.Equals("light", StringComparison.OrdinalIgnoreCase);
+                    else if (k == "uilang" && v.Length > 0) UiLanguage = v;
                     else if (k == "autopotion") AutoPotionEnabled = (v == "1" || v.Equals("true", StringComparison.OrdinalIgnoreCase));
                     else if (k == "autopotion_threshold")
                     {
@@ -118,6 +122,8 @@ namespace ChroniconToolbox.Data
                 File.WriteAllText(ConfigPath,
                     "gamedir=" + GameDirectory + "\r\n" +
                     "locale=" + LocaleName + "\r\n" +
+                    "theme=" + (LightTheme ? "light" : "dark") + "\r\n" +
+                    "uilang=" + UiLanguage + "\r\n" +
                     "autopotion=" + (AutoPotionEnabled ? "1" : "0") + "\r\n" +
                     "autopotion_threshold=" + AutoPotionThreshold.ToString(System.Globalization.CultureInfo.InvariantCulture) + "\r\n" +
                     "autopotion_hp=" + AutoPotionHpAddr + "\r\n" +

@@ -5,6 +5,8 @@ using System.IO;
 using System.Runtime.InteropServices;
 using System.Text;
 
+using ChroniconToolbox.UI;
+
 namespace ChroniconToolbox.Core
 {
     internal sealed class GameProc : IDisposable, IGameMemory
@@ -59,9 +61,9 @@ namespace ChroniconToolbox.Core
         public static GameProc Attach(string exeName)
         {
             int pid = FindPid(exeName);
-            if (pid == 0) throw new Exception("未找到 Chronicon.exe，请先启动游戏");
+            if (pid == 0) throw new Exception(Loc.T("未找到 Chronicon.exe，请先启动游戏", "Chronicon.exe not found. Start the game first."));
             IntPtr h = Native.OpenProcess(Native.PROCESS_ALL, false, pid);
-            if (h == IntPtr.Zero) throw new Exception("OpenProcess 失败 err=" + Marshal.GetLastWin32Error());
+            if (h == IntPtr.Zero) throw new Exception(Loc.T("OpenProcess 失败 err=", "OpenProcess failed err=") + Marshal.GetLastWin32Error());
             GameProc p = new GameProc();
             p.Pid = pid;
             p.Handle = h;
@@ -84,7 +86,7 @@ namespace ChroniconToolbox.Core
             IntPtr[] mods = new IntPtr[1024];
             int needed;
             if (!Native.EnumProcessModules(Handle, mods, mods.Length * IntPtr.Size, out needed))
-                throw new Exception("EnumProcessModules 失败");
+                throw new Exception(Loc.T("EnumProcessModules 失败", "EnumProcessModules failed"));
             int cnt = needed / IntPtr.Size;
             for (int i = 0; i < cnt; i++)
             {
@@ -95,7 +97,7 @@ namespace ChroniconToolbox.Core
                         return unchecked((ulong)mods[i].ToInt64());
                 }
             }
-            throw new Exception("未找到 Chronicon.exe 模块基址");
+            throw new Exception(Loc.T("未找到 Chronicon.exe 模块基址", "Chronicon.exe module base address not found"));
         }
 
         public ulong Rva(ulong va)
@@ -108,7 +110,7 @@ namespace ChroniconToolbox.Core
             byte[] buf = new byte[size];
             IntPtr read;
             if (!Native.ReadProcessMemory(Handle, new IntPtr(unchecked((long)addr)), buf, size, out read))
-                throw new Exception(string.Format("ReadProcessMemory 失败 @{0:x} err={1}", addr, Marshal.GetLastWin32Error()));
+                throw new Exception(string.Format(Loc.T("ReadProcessMemory 失败 @{0:x} err={1}", "ReadProcessMemory failed @{0:x} err={1}"), addr, Marshal.GetLastWin32Error()));
             if (read.ToInt64() < size)
             {
                 byte[] real = new byte[read.ToInt64()];
@@ -122,7 +124,7 @@ namespace ChroniconToolbox.Core
         {
             IntPtr written;
             if (!Native.WriteProcessMemory(Handle, new IntPtr(unchecked((long)addr)), data, data.Length, out written))
-                throw new Exception(string.Format("WriteProcessMemory 失败 @{0:x} err={1}", addr, Marshal.GetLastWin32Error()));
+                throw new Exception(string.Format(Loc.T("WriteProcessMemory 失败 @{0:x} err={1}", "WriteProcessMemory failed @{0:x} err={1}"), addr, Marshal.GetLastWin32Error()));
         }
 
         public ulong ReadU64(ulong addr)

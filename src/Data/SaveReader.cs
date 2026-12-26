@@ -5,6 +5,7 @@ using System.IO;
 using System.Text;
 
 using ChroniconToolbox.Models;
+using ChroniconToolbox.UI;
 
 namespace ChroniconToolbox.Data
 {
@@ -24,7 +25,7 @@ namespace ChroniconToolbox.Data
             ItemRecord it = new ItemRecord();
             SaveVariant nv;
             if (f.TryGetValue("name", out nv) && nv != null) it.Name = nv.AsStr() ?? "";
-            if (it.Name.Length == 0) it.Name = "(未命名物品)";
+            if (it.Name.Length == 0) it.Name = Loc.T("(未命名物品)", "(Unnamed item)");
             it.Source = source;
             it.Owner = owner ?? "";
             it.Fields = f;
@@ -66,6 +67,12 @@ namespace ChroniconToolbox.Data
                 it.AttrText = libItem.AttrText;
             }
             return it;
+        }
+
+        // 把一件物品的十六进制数据解析为记录（不生成界面文字，调用方需要时再调用 ItemText.FillDisplay）
+        internal static ItemRecord BuildRecordFromHex(string itemHex, string source, string owner)
+        {
+            return BuildRecord(ItemBlob.Decode(itemHex).ToMap(), source, owner);
         }
 
         private static void AddContainer(SaveLoadResult res, CharSaveFile file,
@@ -147,7 +154,7 @@ namespace ChroniconToolbox.Data
             return list;
         }
 
-        private static void AddCharacterContainers(SaveLoadResult res, string charFile, bool includeShared,
+        private static void AddCharacterContainers(SaveLoadResult res, string charFile,
                                                    string owner, ref int order)
         {
             CharSaveFile file = CharSaveFile.Load(charFile);
@@ -155,16 +162,7 @@ namespace ChroniconToolbox.Data
             AddContainer(res, file, "i", "背包", owner, ref order);
             AddContainer(res, file, "e1inv", "预设背包", owner, ref order);
             AddContainer(res, file, "b", "无底包", owner, ref order);
-            if (includeShared) AddContainer(res, file, "s", "个人仓库", owner, ref order);
-        }
-
-        private static void AddStashContainer(SaveLoadResult res, ref int order)
-        {
-            string stashFile = Path.Combine(GetSaveDirectory(), "player.stash");
-            if (File.Exists(stashFile))
-            {
-                AddContainer(res, CharSaveFile.Load(stashFile), "a", "共享仓库", "", ref order);
-            }
+            AddContainer(res, file, "s", "个人仓库", owner, ref order);
         }
 
         public static SaveLoadResult LoadCharacter(string charFile)
@@ -174,14 +172,13 @@ namespace ChroniconToolbox.Data
             {
                 if (string.IsNullOrEmpty(charFile) || !File.Exists(charFile))
                 {
-                    res.Error = "未找到角色存档（*.char）";
+                    res.Error = Loc.T("未找到角色存档（*.char）", "Character save (*.char) not found");
                     return res;
                 }
                 res.CharName = Path.GetFileNameWithoutExtension(charFile);
                 res.SaveTime = File.GetLastWriteTime(charFile);
                 int order = 0;
-                AddCharacterContainers(res, charFile, true, "", ref order);
-                AddStashContainer(res, ref order);
+                AddCharacterContainers(res, charFile, "", ref order);
             }
             catch (Exception ex)
             {
@@ -198,20 +195,17 @@ namespace ChroniconToolbox.Data
                 List<CharFileInfo> files = ListCharacterFiles();
                 if (files.Count == 0)
                 {
-                    res.Error = "未找到角色存档（*.char）";
+                    res.Error = Loc.T("未找到角色存档（*.char）", "Character save (*.char) not found");
                     return res;
                 }
-                res.CharName = "全部角色（" + files.Count + " 个）";
+                res.CharName = Loc.T("全部角色（" + files.Count + " 个）", "All characters (" + files.Count + ")");
                 res.SaveTime = files[0].WriteTime;
                 int order = 0;
-                bool sharedAdded = false;
                 foreach (CharFileInfo ci in files)
                 {
-                    AddCharacterContainers(res, ci.Path, !sharedAdded, ci.Name, ref order);
-                    sharedAdded = true;
+                    AddCharacterContainers(res, ci.Path, ci.Name, ref order);
                     if (ci.WriteTime > res.SaveTime) res.SaveTime = ci.WriteTime;
                 }
-                AddStashContainer(res, ref order);
             }
             catch (Exception ex)
             {
@@ -227,7 +221,7 @@ namespace ChroniconToolbox.Data
             if (charFile == null)
             {
                 SaveLoadResult res = new SaveLoadResult();
-                res.Error = "未找到角色存档（*.char）";
+                res.Error = Loc.T("未找到角色存档（*.char）", "Character save (*.char) not found");
                 return res;
             }
             return LoadCharacter(charFile);

@@ -16,6 +16,7 @@ namespace ChroniconToolbox.Tests
             TestRunner.Add("共享仓库解锁：容器损坏时报错且不写盘", SharedUnlockCorrupt);
             TestRunner.Add("个人仓库解锁：改写解锁计数并保留 BOM", PersonalUnlockEditsCounter);
             TestRunner.Add("个人仓库解锁：已是满格时不改动文件", PersonalUnlockNoChange);
+            TestRunner.Add("个人仓库解锁：只解锁选中的角色", PersonalUnlockOnlySelected);
             TestRunner.Add("仓库解锁状态读取", UnlockedState);
         }
 
@@ -70,17 +71,17 @@ namespace ChroniconToolbox.Tests
                     Check.True(res.Ok, "解锁应成功：" + res.Message);
                     Check.False(res.NoChange, "有改动时不应标记为无变化");
                     Check.Equal(120, (long)res.Before, "解锁前格数");
-                    Check.Equal(640, (long)res.After, "解锁后格数");
-                    Check.Contains(res.Message, "已解锁格数 120 → 640，槽位容器 120 → 640 格", "结果文案");
+                    Check.Equal(800, (long)res.After, "解锁后格数");
+                    Check.Contains(res.Message, "已解锁格数 120 → 800，槽位容器 120 → 800 格", "结果文案");
 
                     ItemContainer c = LoadStashContainer(file);
-                    Check.Equal(640, (long)c.Slots.Count, "槽位应补齐到 640");
+                    Check.Equal(800, (long)c.Slots.Count, "槽位应补齐到 800");
                     Check.EqualHex(TestData.Blob("id", 1, "qt", 1), c.Slots[0].ItemHex, "原有物品 1 不变");
                     Check.EqualDouble(1.0, c.Slots[0].Quantity.AsNum(-1), 0, "原有数量不变");
                     Check.EqualHex(TestData.Blob("id", 2, "qt", 3), c.Slots[1].ItemHex, "原有物品 2 不变");
                     Check.EqualDouble(1.0, c.Slots[1].Quantity.AsNum(-1), 0, "原有数量不变");
                     Check.True(c.Slots[2].IsEmpty, "原有空槽保持为空");
-                    for (int i = 120; i < 640; i++)
+                    for (int i = 120; i < 800; i++)
                     {
                         ItemContainer.Slot s = c.Slots[i];
                         Check.True(s.Item.IsNum && s.Item.Code == 0 && s.Item.Num == 0, "新槽物品应为数值 0（第 " + i + " 格）");
@@ -92,7 +93,7 @@ namespace ChroniconToolbox.Tests
                     CharSaveFile after = CharSaveFile.Load(file);
                     string sz;
                     Check.True(after.TryGetRawNumber("sz", out sz), "应能读到 sz");
-                    Check.Equal("640.0", sz, "sz 应同步为满格");
+                    Check.Equal("800.0", sz, "sz 应同步为满格");
                     Check.Equal(original, File.ReadAllText(file + ".unlockbak", Encoding.UTF8), "备份应是原始文件内容");
                 });
             }
@@ -161,10 +162,10 @@ namespace ChroniconToolbox.Tests
                 string file = WriteChar(ws, CharText(), true);
                 WithSaveDir(ws, delegate
                 {
-                    StashUnlock.UnlockResult res = StashUnlock.UnlockPersonal();
+                    StashUnlock.UnlockResult res = StashUnlock.UnlockPersonal(file);
                     Check.True(res.Ok, "解锁应成功：" + res.Message);
                     Check.Equal(1, (long)res.Files, "应改动 1 个角色");
-                    Check.Contains(res.Message, "tester：已解锁 20 → 80 格", "结果文案");
+                    Check.Contains(res.Message, "角色 tester 的个人仓库已解锁：20 → 80 格", "结果文案");
                     Check.Equal(80, (long)StashUnlock.GetPersonalUnlocked(file), "解锁后应为 80 格");
                     Check.True(File.Exists(file + ".unlockbak"), "应产生备份");
 
@@ -181,13 +182,34 @@ namespace ChroniconToolbox.Tests
                 string file = WriteChar(ws, CharText(), false);
                 WithSaveDir(ws, delegate
                 {
-                    StashUnlock.UnlockPersonal();
+                    StashUnlock.UnlockPersonal(file);
                     string unlocked = File.ReadAllText(file, Encoding.UTF8);
-                    StashUnlock.UnlockResult res = StashUnlock.UnlockPersonal();
+                    StashUnlock.UnlockResult res = StashUnlock.UnlockPersonal(file);
                     Check.False(res.Ok, "已是满格时不应报告成功");
                     Check.True(res.NoChange, "应标记为无变化");
                     Check.Contains(res.Message, "个人仓库已经是满格状态", "无变化时的文案");
                     Check.Equal(unlocked, File.ReadAllText(file, Encoding.UTF8), "第二次不应改动文件");
+                });
+            }
+        }
+
+        private static void PersonalUnlockOnlySelected()
+        {
+            using (TempWorkspace ws = new TempWorkspace())
+            {
+                string a = ws.PathOf("roleA.char");
+                string b = ws.PathOf("roleB.char");
+                File.WriteAllText(a, CharText(), new UTF8Encoding(false));
+                File.WriteAllText(b, CharText(), new UTF8Encoding(false));
+                WithSaveDir(ws, delegate
+                {
+                    StashUnlock.UnlockResult res = StashUnlock.UnlockPersonal(a);
+                    Check.True(res.Ok, "解锁应成功：" + res.Message);
+                    Check.Contains(res.Message, "roleA", "文案应包含选中的角色");
+                    Check.Equal(80, (long)StashUnlock.GetPersonalUnlocked(a), "选中的角色应解锁到 80");
+                    Check.Equal(20, (long)StashUnlock.GetPersonalUnlocked(b), "未选中的角色应保持 20");
+                    Check.True(File.Exists(a + ".unlockbak"), "选中的角色应生成备份");
+                    Check.False(File.Exists(b + ".unlockbak"), "未选中的角色不应生成备份");
                 });
             }
         }

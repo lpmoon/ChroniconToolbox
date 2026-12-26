@@ -12,6 +12,8 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.Globalization;
 
+using ChroniconToolbox.UI;
+
 namespace ChroniconToolbox.Core
 {
     internal static class GridLocator
@@ -84,23 +86,26 @@ namespace ChroniconToolbox.Core
             // ① 静态槽里存的必须是堆指针（落在模块镜像内的地址不是注册表）
             ulong table;
             try { table = p.ReadU64(p.Rva(slotRva)); }
-            catch (Exception ex) { return Result.Fail("槽位 0x" + slotRva.ToString("x") + " 不可读：" + ex.Message); }
+            catch (Exception ex) { return Result.Fail(Loc.T("槽位 0x", "Slot 0x") + slotRva.ToString("x") + Loc.T(" 不可读：", " is not readable: ") + ex.Message); }
             if (!IsPtr(table))
-                return Result.Fail(string.Format("槽位 0x{0:x} 内容不是有效指针（0x{1:x}）", slotRva, table));
+                return Result.Fail(string.Format(Loc.T("槽位 0x{0:x} 内容不是有效指针（0x{1:x}）",
+                    "Slot 0x{0:x} does not contain a valid pointer (0x{1:x})"), slotRva, table));
 
             // ② 取注册表第 0 项，也就是小地图网格对象
             ulong grid;
             try { grid = p.ReadU64(table); }
-            catch (Exception ex) { return Result.Fail("注册表不可读：" + ex.Message); }
+            catch (Exception ex) { return Result.Fail(Loc.T("注册表不可读：", "Registry is not readable: ") + ex.Message); }
 
             int w, h;
             if (!TryGrid(p, grid, out w, out h))
-                return Result.Fail(string.Format("槽位 0x{0:x} 指向的不是 ds_grid 注册表（[0] 校验失败）", slotRva));
+                return Result.Fail(string.Format(Loc.T("槽位 0x{0:x} 指向的不是 ds_grid 注册表（[0] 校验失败）",
+                    "Slot 0x{0:x} does not point to a ds_grid registry ([0] check failed)"), slotRva));
 
             // ③ 单个 grid 合法还不够，要求整张表也像注册表，避免误认某个普通全局变量
             int valid = CountValidGrids(p, table, RegistryProbe);
             if (valid < MinRegistryGrids)
-                return Result.Fail(string.Format("槽位 0x{0:x} 的表内合法网格仅 {1} 个，不像是 ds_grid 注册表", slotRva, valid));
+                return Result.Fail(string.Format(Loc.T("槽位 0x{0:x} 的表内合法网格仅 {1} 个，不像是 ds_grid 注册表",
+                    "Slot 0x{0:x} has only {1} valid grids in its table; does not look like a ds_grid registry"), slotRva, valid));
 
             Result ok = new Result();
             ok.Ok = true;
@@ -111,7 +116,8 @@ namespace ChroniconToolbox.Core
             ok.Height = h;
             ok.Score = valid;
             ok.ElapsedMs = sw.ElapsedMilliseconds;
-            ok.Detail = string.Format("槽位 0x{0:x} 校验通过（{1}x{2}，表内网格 {3} 个）", slotRva, w, h, valid);
+            ok.Detail = string.Format(Loc.T("槽位 0x{0:x} 校验通过（{1}x{2}，表内网格 {3} 个）",
+                "Slot 0x{0:x} verified ({1}x{2}, {3} grids in table)"), slotRva, w, h, valid);
             return ok;
         }
 
@@ -124,10 +130,10 @@ namespace ChroniconToolbox.Core
             // ① 读 PE 头：拿映像大小与节表位置。这些字段偏移对所有 PE32+ 文件都是固定的。
             byte[] pe;
             try { pe = p.Read(p.Base, 0x400); }
-            catch (Exception ex) { return Result.Fail("读取 PE 头失败：" + ex.Message); }
+            catch (Exception ex) { return Result.Fail(Loc.T("读取 PE 头失败：", "Failed to read PE header: ") + ex.Message); }
 
             int e = BitConverter.ToInt32(pe, 0x3C);                  // e_lfanew：PE 签名偏移
-            if (e <= 0 || e > 0x300) return Result.Fail("PE 头异常（e_lfanew）");
+            if (e <= 0 || e > 0x300) return Result.Fail(Loc.T("PE 头异常（e_lfanew）", "Invalid PE header (e_lfanew)"));
             ulong sizeOfImage = (uint)BitConverter.ToInt32(pe, e + 0x50); // 整个镜像的虚拟大小
             int numSec = pe[e + 6] | (pe[e + 7] << 8);               // 节数量
             int optSize = pe[e + 20] | (pe[e + 21] << 8);            // 可选头长度
@@ -179,10 +185,12 @@ namespace ChroniconToolbox.Core
             }
 
             if (best == null)
-                return Result.Fail("未找到符合 ds_grid 注册表特征的静态槽，游戏结构可能又变了");
+                return Result.Fail(Loc.T("未找到符合 ds_grid 注册表特征的静态槽，游戏结构可能又变了",
+                    "No static slot matching the ds_grid registry pattern was found; the game structure may have changed again"));
             best.ScannedBytes = scanned;
             best.ElapsedMs = sw.ElapsedMilliseconds;
-            best.Detail = string.Format("自动定位成功：槽位 0x{0:x}，表 0x{1:x}，网格 {2}x{3}，表内合法网格 {4} 个，扫描 {5} 字节，耗时 {6} 毫秒",
+            best.Detail = string.Format(Loc.T("自动定位成功：槽位 0x{0:x}，表 0x{1:x}，网格 {2}x{3}，表内合法网格 {4} 个，扫描 {5} 字节，耗时 {6} 毫秒",
+                "Auto-located: slot 0x{0:x}, table 0x{1:x}, grid {2}x{3}, {4} valid grids in table, scanned {5} bytes in {6} ms"),
                 best.SlotRva, best.TableAddr, best.Width, best.Height, best.Score, scanned, best.ElapsedMs);
             return best;
         }

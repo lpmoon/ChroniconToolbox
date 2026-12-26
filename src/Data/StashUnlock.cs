@@ -3,7 +3,7 @@
 //   · 个人仓库：角色存档（*.char）的 "c" 字段里有一个 double 表示"已解锁格数"，
 //     按 10 递增、上限 80（8 排 × 10 列）。改这个值即可解锁，不需要动 "s" 槽位容器——
 //     游戏读档时会把 "s" 容器夹回 80 项，改数组长度无效。
-//   · 共享仓库：player.stash 的 "sz" 字段是已解锁格数，"a" 是预分配的槽位容器，上限 640。
+//   · 共享仓库：player.stash 的 "sz" 字段是已解锁格数，"a" 是预分配的槽位容器，上限 800。
 //   · 写入前统一备份为 *.unlockbak，游戏运行中拒绝执行。
 using System;
 using System.Collections.Generic;
@@ -11,13 +11,14 @@ using System.IO;
 using System.Text;
 
 using ChroniconToolbox.Core;
+using ChroniconToolbox.UI;
 
 namespace ChroniconToolbox.Data
 {
     internal static class StashUnlock
     {
         public const int PersonalMaxSlots = 80;   // 个人仓库总容量（游戏内固定 80 格 = 8 行 × 10 列）
-        public const int SharedMaxSlots = 640;    // 共享仓库总容量（64 行 × 10 列）
+        public const int SharedMaxSlots = 800;    // 共享仓库总容量（1.63+ 共 10 页，每页 8 行 × 10 列 = 80 格）
         public const int Columns = 10;
 
         private const string BackupSuffix = ".unlockbak";
@@ -37,55 +38,44 @@ namespace ChroniconToolbox.Data
             return GameProc.IsRunning();
         }
 
-        // ---------------------------------------------------------------- 个人仓库
-        public static UnlockResult UnlockPersonal()
+        // ---------------------------------------------------------------- 个人仓库（只解锁指定角色）
+        public static UnlockResult UnlockPersonal(string charFile)
         {
             UnlockResult res = new UnlockResult();
             if (IsGameRunning())
             {
-                res.Message = "请先关闭 Chronicon 再解锁仓库，否则游戏退出时会覆盖存档。";
+                res.Message = Loc.T("请先关闭 Chronicon 再解锁仓库，否则游戏退出时会覆盖存档。",
+                    "Close Chronicon before unlocking stash, or the game will overwrite the save on exit.");
                 return res;
             }
-            List<SaveReader.CharFileInfo> files = SaveReader.ListCharacterFiles();
-            if (files.Count == 0)
+            if (string.IsNullOrEmpty(charFile) || !File.Exists(charFile))
             {
-                res.Message = "未找到角色存档（*.char）。";
+                res.Message = Loc.T("未找到选中的角色存档（*.char）。", "Selected character save (*.char) not found.");
                 return res;
             }
-            StringBuilder detail = new StringBuilder();
-            int okCount = 0;
-            int fullCount = 0;
-            foreach (SaveReader.CharFileInfo ci in files)
-            {
-                string err;
-                int before;
-                bool changed = EditUnlockCounter(ci.Path, PersonalMaxSlots, out before, out err);
-                if (changed)
-                {
-                    okCount++;
-                    detail.AppendFormat("\r\n· {0}：已解锁 {1} → {2} 格", ci.Name, before, PersonalMaxSlots);
-                }
-                else if (err.Length > 0)
-                {
-                    detail.AppendFormat("\r\n· {0}：{1}", ci.Name, err);
-                }
-                else
-                {
-                    fullCount++;
-                    detail.AppendFormat("\r\n· {0}：已是 {1} 格", ci.Name, before);
-                }
-            }
-            res.Files = okCount;
-            res.Before = -1;
+            string name = Path.GetFileNameWithoutExtension(charFile);
+            string err;
+            int before;
+            bool changed = EditUnlockCounter(charFile, PersonalMaxSlots, out before, out err);
+            res.Before = before;
             res.After = PersonalMaxSlots;
-            res.Ok = okCount > 0;
-            res.NoChange = !res.Ok && fullCount > 0;
-            if (res.Ok)
-                res.Message = "个人仓库已解锁（" + okCount + " 个角色，上限 " + PersonalMaxSlots + " 格）：" + detail;
-            else if (fullCount > 0)
-                res.Message = "个人仓库已经是满格状态：" + detail;
+            if (changed)
+            {
+                res.Ok = true;
+                res.Files = 1;
+                res.Message = string.Format(Loc.T("角色 {0} 的个人仓库已解锁：{1} → {2} 格。",
+                    "Personal stash of {0} unlocked: {1} → {2} slots."), name, before, PersonalMaxSlots);
+            }
+            else if (err.Length > 0)
+            {
+                res.Message = Loc.T("角色 ", "Character ") + name + Loc.T(" 的个人仓库解锁失败：", " personal stash unlock failed: ") + err;
+            }
             else
-                res.Message = "个人仓库解锁失败：" + detail;
+            {
+                res.NoChange = true;
+                res.Message = string.Format(Loc.T("角色 {0} 的个人仓库已经是满格状态（{1} / {2} 格）。",
+                    "Personal stash of {0} is already full ({1} / {2} slots)."), name, before, PersonalMaxSlots);
+            }
             return res;
         }
 
@@ -95,13 +85,14 @@ namespace ChroniconToolbox.Data
             UnlockResult res = new UnlockResult();
             if (IsGameRunning())
             {
-                res.Message = "请先关闭 Chronicon 再解锁仓库，否则游戏退出时会覆盖存档。";
+                res.Message = Loc.T("请先关闭 Chronicon 再解锁仓库，否则游戏退出时会覆盖存档。",
+                    "Close Chronicon before unlocking stash, or the game will overwrite the save on exit.");
                 return res;
             }
             string stashFile = Path.Combine(SaveReader.GetSaveDirectory(), "player.stash");
             if (!File.Exists(stashFile))
             {
-                res.Message = "未找到共享仓库存档 player.stash。";
+                res.Message = Loc.T("未找到共享仓库存档 player.stash。", "Shared stash save player.stash not found.");
                 return res;
             }
             string err;
@@ -116,7 +107,7 @@ namespace ChroniconToolbox.Data
             int szBefore;
             if (!EditNumber(stashFile, "sz", SharedMaxSlots, out szBefore, out err))
             {
-                res.Message = "槽位容器已扩容，但改写 sz 失败：" + err;
+                res.Message = Loc.T("槽位容器已扩容，但改写 sz 失败：", "Slot container expanded, but updating sz failed: ") + err;
                 return res;
             }
             int slotBefore = before;
@@ -131,10 +122,12 @@ namespace ChroniconToolbox.Data
                 res.Ok = false;
                 res.NoChange = true;
                 res.Files = 0;
-                res.Message = string.Format("共享仓库已经是满格状态：已解锁 {0} 格、槽位 {1} 格。", szBefore, slotBefore);
+                res.Message = string.Format(Loc.T("共享仓库已经是满格状态：已解锁 {0} 格、槽位 {1} 格。",
+                    "Shared stash is already full: {0} unlocked, {1} slots."), szBefore, slotBefore);
                 return res;
             }
-            res.Message = string.Format("共享仓库已解锁：已解锁格数 {0} → {1}，槽位容器 {2} → {3} 格。",
+            res.Message = string.Format(Loc.T("共享仓库已解锁：已解锁格数 {0} → {1}，槽位容器 {2} → {3} 格。",
+                "Shared stash unlocked: unlocked {0} → {1}, slots {2} → {3}."),
                 szBefore, SharedMaxSlots, slotBefore, slotAfter);
             return res;
         }
@@ -188,13 +181,13 @@ namespace ChroniconToolbox.Data
             }
             catch (Exception ex)
             {
-                error = "读取存档失败：" + ex.Message;
+                error = Loc.T("读取存档失败：", "Failed to read save: ") + ex.Message;
                 return false;
             }
             string hex;
             if (!save.TryGetString("c", out hex) || hex == null)
             {
-                error = "存档中找不到角色杂项字段 c。";
+                error = Loc.T("存档中找不到角色杂项字段 c。", "Character misc field c not found in save.");
                 return false;
             }
             byte[] raw;
@@ -204,13 +197,13 @@ namespace ChroniconToolbox.Data
             }
             catch (Exception ex)
             {
-                error = "字段 c 解析失败：" + ex.Message;
+                error = Loc.T("字段 c 解析失败：", "Failed to parse field c: ") + ex.Message;
                 return false;
             }
             int hit = FindCounter(raw, target);
             if (hit < 0)
             {
-                error = "未在角色存档中找到个人仓库解锁计数。";
+                error = Loc.T("未在角色存档中找到个人仓库解锁计数。", "Personal stash unlock counter not found in character save.");
                 return false;
             }
             before = (int)BitConverter.ToDouble(raw, hit);
@@ -236,18 +229,18 @@ namespace ChroniconToolbox.Data
             }
             catch (Exception ex)
             {
-                error = "读取存档失败：" + ex.Message;
+                error = Loc.T("读取存档失败：", "Failed to read save: ") + ex.Message;
                 return false;
             }
             string hex;
             if (!save.TryGetString(key, out hex) || hex == null)
             {
-                error = "存档中找不到字段 \"" + key + "\"。";
+                error = Loc.T("存档中找不到字段 \"", "Field not found in save: \"") + key + "\".";
                 return false;
             }
             if (hex.Length == 0)
             {
-                error = "字段 \"" + key + "\" 为空。";
+                error = Loc.T("字段 \"", "Field \"") + key + Loc.T("\" 为空。", "\" is empty.");
                 return false;
             }
             byte[] raw;
@@ -257,17 +250,17 @@ namespace ChroniconToolbox.Data
             }
             catch (Exception ex)
             {
-                error = "字段 \"" + key + "\" 解析失败：" + ex.Message;
+                error = Loc.T("字段 \"", "Field \"") + key + Loc.T("\" 解析失败：", "\" parse failed: ") + ex.Message;
                 return false;
             }
             if (raw.Length < 8)
             {
-                error = "槽位容器数据过短。";
+                error = Loc.T("槽位容器数据过短。", "Slot container data is too short.");
                 return false;
             }
             if (BitConverter.ToUInt32(raw, 0) != ItemContainer.Marker)
             {
-                error = string.Format("槽位容器标记异常：0x{0:x}", BitConverter.ToUInt32(raw, 0));
+                error = string.Format(Loc.T("槽位容器标记异常：0x{0:x}", "Unexpected slot container marker: 0x{0:x}"), BitConverter.ToUInt32(raw, 0));
                 return false;
             }
             ItemContainer container;
@@ -277,7 +270,7 @@ namespace ChroniconToolbox.Data
             }
             catch (Exception ex)
             {
-                error = "槽位容器结构损坏：" + ex.Message;
+                error = Loc.T("槽位容器结构损坏：", "Slot container is corrupted: ") + ex.Message;
                 return false;
             }
             before = container.Slots.Count;
@@ -311,19 +304,19 @@ namespace ChroniconToolbox.Data
             }
             catch (Exception ex)
             {
-                error = "读取存档失败：" + ex.Message;
+                error = Loc.T("读取存档失败：", "Failed to read save: ") + ex.Message;
                 return false;
             }
             string token;
             if (!save.TryGetRawNumber(key, out token))
             {
-                error = "存档中找不到字段 \"" + key + "\"。";
+                error = Loc.T("存档中找不到字段 \"", "Field not found in save: \"") + key + "\".";
                 return false;
             }
             int cur = ParseInt(token);
             if (cur < 0)
             {
-                error = "字段 \"" + key + "\" 不是数字。";
+                error = Loc.T("字段 \"", "Field \"") + key + Loc.T("\" 不是数字。", "\" is not a number.");
                 return false;
             }
             before = cur;
@@ -345,7 +338,7 @@ namespace ChroniconToolbox.Data
             }
             catch (Exception ex)
             {
-                error = "备份存档失败：" + ex.Message;
+                error = Loc.T("备份存档失败：", "Failed to back up save: ") + ex.Message;
                 return false;
             }
         }
@@ -360,7 +353,7 @@ namespace ChroniconToolbox.Data
             }
             catch (Exception ex)
             {
-                error = "写入存档失败：" + ex.Message;
+                error = Loc.T("写入存档失败：", "Failed to write save: ") + ex.Message;
                 return false;
             }
         }

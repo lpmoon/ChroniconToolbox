@@ -2,6 +2,8 @@
 using System;
 using System.IO;
 
+using ChroniconToolbox.UI;
+
 namespace ChroniconToolbox.Core
 {
     internal sealed class MinimapFog
@@ -39,16 +41,17 @@ namespace ChroniconToolbox.Core
         {
             ulong table = p.ReadU64(p.Rva(slotRva));
             if (table <= 0x10000UL || table >= 0x7FFFFFFFFFFFUL)
-                throw new Exception(string.Format("ds_grid 表指针异常: {0:x}", table));
+                throw new Exception(string.Format(Loc.T("ds_grid 表指针异常: {0:x}", "Unexpected ds_grid table pointer: {0:x}"), table));
             ulong grid = p.ReadU64(table + (ulong)GridIndex * 8UL);
             if (grid <= 0x10000UL || grid >= 0x7FFFFFFFFFFFUL)
-                throw new Exception(string.Format("grid 指针异常: {0:x}", grid));
+                throw new Exception(string.Format(Loc.T("grid 指针异常: {0:x}", "Unexpected grid pointer: {0:x}"), grid));
             byte[] hdr = p.Read(grid, 0x18);
             ulong cells = U64(hdr, 0);
             int w = I32(hdr, 8);
             int h = I32(hdr, 12);
             if (w <= 0 || w > 4096 || h <= 0 || h > 4096 || cells <= 0x10000UL || cells >= 0x7FFFFFFFFFFFUL)
-                throw new Exception(string.Format("grid 尺寸异常: {0}x{1}（游戏版本可能已升级，需重新定位地址）", w, h));
+                throw new Exception(string.Format(Loc.T("grid 尺寸异常: {0}x{1}（游戏版本可能已升级，需重新定位地址）",
+                    "Unexpected grid size: {0}x{1} (the game may have been updated; the address needs to be located again)"), w, h));
 
             bool changed = (grid != GridPtr || w != Width || h != Height);
             // 1.4 的小地图网格是双缓冲：关闭暂停菜单（投递 ESC）后 cells 指针会在两块缓冲之间来回切换，
@@ -131,7 +134,7 @@ namespace ChroniconToolbox.Core
                 if (sw != Width || sh != Height)
                 {
                     Revealed = false;
-                    throw new Exception("区域已切换，快照尺寸不匹配，无法还原");
+                    throw new Exception(Loc.T("区域已切换，快照尺寸不匹配，无法还原", "Area changed; snapshot size does not match, cannot restore."));
                 }
                 byte[] raw = new byte[data.Length - 12];
                 Array.Copy(data, 12, raw, 0, raw.Length);

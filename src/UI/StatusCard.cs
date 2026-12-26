@@ -8,10 +8,7 @@ namespace ChroniconToolbox.UI
 {
     internal sealed class StatusCard : Control
     {
-        private static readonly Color ColCard = Color.FromArgb(0x23, 0x25, 0x36);
-        private static readonly Color ColBorder = Color.FromArgb(0x34, 0x38, 0x50);
-
-        public string ProcText = "未连接";
+        public string ProcText = Loc.T("未连接", "Disconnected");
         public string GridText = "—";
         public string ExplText = "—";
 
@@ -38,14 +35,16 @@ namespace ChroniconToolbox.UI
 
             RectangleF card = new RectangleF(0.5f, 0.5f, Width - 1.5f, Height - 1.5f);
             using (GraphicsPath path = UiTheme.RoundRect(card, 6f))
-            using (SolidBrush fill = new SolidBrush(ColCard))
-            using (Pen pen = new Pen(ColBorder))
+            using (SolidBrush fill = new SolidBrush(UiTheme.StatusCardBg))
+            using (Pen pen = new Pen(UiTheme.StatusCardBorder))
             {
                 g.FillPath(fill, path);
                 g.DrawPath(pen, path);
             }
 
-            string[] names = new string[] { "游戏进程", "地图网格", "已探索格" };
+            string[] names = Loc.English
+                ? new string[] { "Game process", "Map grid", "Explored" }
+                : new string[] { "游戏进程", "地图网格", "已探索格" };
             string[] vals = new string[] { ProcText, GridText, ExplText };
             using (Font fl = UiTheme.Ui(10f))
             using (Font fv = UiTheme.Mono(10f, FontStyle.Bold))

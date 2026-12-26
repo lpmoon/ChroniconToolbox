@@ -14,13 +14,21 @@ namespace ChroniconToolbox.UI
 {
     internal sealed class ItemDetailForm : Form
     {
-        public ItemDetailForm(ItemRecord it)
+        // 点击“添加物品…”后置为 true，由调用方在弹窗关闭后跳转到添加物品页
+        public bool AddRequested;
+
+        public ItemDetailForm(ItemRecord it) : this(it, false)
+        {
+        }
+
+        public ItemDetailForm(ItemRecord it, bool showAdd)
         {
             bool isSet = it.IsSetSummary;
-            Text = isSet ? "套装详情" : "物品详情";
+            bool hasAdd = showAdd && !isSet;
+            Text = isSet ? Loc.T("套装详情", "Set Details") : Loc.T("物品详情", "Item Details");
             // 套装成员列表高度随成员数变化，窗口高度必须跟着算，否则底部文本框会得到负高度而崩溃
             int setListH = isSet ? it.SetMembers.Count * 46 + 10 : 0;
-            int clientH = isSet ? Math.Min(820, 46 + setListH + 8 + 150 + 62) : 590;
+            int clientH = isSet ? Math.Min(820, 46 + setListH + 8 + 150 + 16) : (500 + (hasAdd ? 46 : 0));
             ClientSize = new Size(460, clientH);
             BackColor = UiTheme.BgColor;
             StartPosition = FormStartPosition.CenterParent;
@@ -80,7 +88,7 @@ namespace ChroniconToolbox.UI
                             {
                                 g.DrawString(m.Name, fName, nb, new RectangleF(50, y + 1, 370, 20), sfL);
                             }
-                            string meta = m.TypeName + "  ·  " + m.RarityName + (m.Level > 0 ? "  ·  等级 " + m.Level : "") + "  ·  #" + m.Id;
+                            string meta = m.TypeName + "  ·  " + m.RarityName + (m.Level > 0 ? "  ·  " + Loc.T("等级 ", "Level ") + m.Level : "") + "  ·  #" + m.Id;
                             if (m.AttrText.Length > 0) meta += "  ·  " + m.AttrText.Replace("；", "  ·  ");
                             using (SolidBrush mb = new SolidBrush(UiTheme.ColSub))
                             {
@@ -105,7 +113,7 @@ namespace ChroniconToolbox.UI
             if (isSet)
             {
                 StringBuilder bs = new StringBuilder();
-                bs.AppendLine("【套装加成】");
+                bs.AppendLine(Loc.T("【套装加成】", "[Set Bonuses]"));
                 string[] lines = it.SetBonus.Split(new string[] { " || " }, StringSplitOptions.RemoveEmptyEntries);
                 if (lines.Length > 0)
                 {
@@ -113,7 +121,7 @@ namespace ChroniconToolbox.UI
                 }
                 else
                 {
-                    bs.AppendLine("（无）");
+                    bs.AppendLine(Loc.T("（无）", "(none)"));
                 }
                 detailText = bs.ToString();
             }
@@ -123,122 +131,23 @@ namespace ChroniconToolbox.UI
             }
             tb.Text = detailText.Replace("\r\n", "\n").Replace("\n", "\r\n");
             tb.Location = new Point(16, textTop);
-            tb.Size = new Size(428, Math.Max(60, clientH - textTop - 96));
+            tb.Size = new Size(428, Math.Max(60, clientH - textTop - 16 - (hasAdd ? 46 : 0)));
             Controls.Add(tb);
 
-            BuildAttrBar(it, clientH);
-            BuildInjectBar(it, clientH);
-        }
-
-        private ItemRoll roll;
-
-        // 属性自定义入口：未设置时按类型上限随机
-        private void BuildAttrBar(ItemRecord it, int clientH)
-        {
-            Panel bar = new Panel();
-            bar.Location = new Point(16, clientH - 86);
-            bar.Size = new Size(428, 32);
-            bar.BackColor = BackColor;
-            Controls.Add(bar);
-
-            Label l = new Label();
-            l.AutoSize = false;
-            l.Location = new Point(0, 7);
-            l.Size = new Size(292, 20);
-            l.ForeColor = UiTheme.ColSub;
-            l.BackColor = BackColor;
-            l.Text = "属性：按类型上限随机";
-            bar.Controls.Add(l);
-
-            FlatButton b = new FlatButton();
-            b.Text = "自定义属性…";
-            b.Small = true;
-            b.Location = new Point(292, 0);
-            b.Size = new Size(136, 32);
-            b.Click += delegate
+            if (hasAdd)
             {
-                using (StatEditorForm f = new StatEditorForm(it, roll))
+                FlatButton btnAdd = new FlatButton();
+                btnAdd.Text = Loc.T("添加物品…", "Add Item...");
+                btnAdd.Accent = true;
+                btnAdd.Location = new Point(16, clientH - 42);
+                btnAdd.Size = new Size(140, 32);
+                btnAdd.Click += delegate
                 {
-                    if (f.ShowDialog(this) == DialogResult.OK)
-                    {
-                        roll = f.Roll;
-                        l.Text = "属性：已自定义";
-                    }
-                }
-            };
-            bar.Controls.Add(b);
-        }
-
-        // 底部「放入个人仓库」操作条
-        private void BuildInjectBar(ItemRecord it, int clientH)
-        {
-            Panel bar = new Panel();
-            bar.Location = new Point(16, clientH - 50);
-            bar.Size = new Size(428, 38);
-            bar.BackColor = BackColor;
-            Controls.Add(bar);
-
-            Label lbl = new Label();
-            lbl.Text = "放入个人仓库：";
-            lbl.AutoSize = false;
-            lbl.Location = new Point(0, 9);
-            lbl.Size = new Size(104, 20);
-            lbl.ForeColor = UiTheme.ColSub;
-            lbl.BackColor = BackColor;
-            bar.Controls.Add(lbl);
-
-            ComboBox cmb = new ComboBox();
-            cmb.DropDownStyle = ComboBoxStyle.DropDownList;
-            cmb.Location = new Point(106, 5);
-            cmb.Size = new Size(178, 24);
-            cmb.BackColor = UiTheme.CardColor;
-            cmb.ForeColor = UiTheme.ColInput;
-            List<SaveReader.CharFileInfo> chars = SaveReader.ListCharacterFiles();
-            for (int i = 0; i < chars.Count; i++) cmb.Items.Add(chars[i].Name);
-            if (cmb.Items.Count > 0) cmb.SelectedIndex = 0;
-            bar.Controls.Add(cmb);
-
-            FlatButton btn = new FlatButton();
-            btn.Text = "放入";
-            btn.Small = true;
-            btn.Location = new Point(292, 3);
-            btn.Size = new Size(136, 32);
-            btn.Click += delegate
-            {
-                if (chars.Count == 0)
-                {
-                    MessageBox.Show(this, "未找到角色存档（*.char）。", "无法放入",
-                        MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                    return;
-                }
-                if (ItemWriter.IsGameRunning())
-                {
-                    MessageBox.Show(this, "游戏正在运行。\r\n请先完全退出游戏，否则改动会在退出时被覆盖。",
-                        "请先退出游戏", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                    return;
-                }
-                SaveReader.CharFileInfo ci = chars[cmb.SelectedIndex < 0 ? 0 : cmb.SelectedIndex];
-                DialogResult ans = MessageBox.Show(this,
-                    "将「" + it.Name + "」放入角色 " + ci.Name + " 的个人仓库？\r\n\r\n" +
-                    "操作前会自动备份为同名 .itembak 文件。",
-                    "确认写入", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
-                if (ans != DialogResult.Yes) return;
-
-                ItemWriter.InjectResult res = ItemWriter.AddToCharacterStash(it, ci.Path, roll);
-                if (res.Ok)
-                {
-                    MessageBox.Show(this, res.Message + "\r\n\r\n备份：" + res.BackupPath +
-                        "\r\n\r\n重新进入游戏即可在仓库中看到。",
-                        "写入成功", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    AddRequested = true;
                     Close();
-                }
-                else
-                {
-                    MessageBox.Show(this, res.Message, "写入失败",
-                        MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                }
-            };
-            bar.Controls.Add(btn);
+                };
+                Controls.Add(btnAdd);
+            }
         }
     }
 }

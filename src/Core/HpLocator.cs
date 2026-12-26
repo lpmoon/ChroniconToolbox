@@ -8,6 +8,8 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.InteropServices;
 
+using ChroniconToolbox.UI;
+
 namespace ChroniconToolbox.Core
 {
     internal static class HpLocator
@@ -30,7 +32,8 @@ namespace ChroniconToolbox.Core
 
             public string Describe()
             {
-                return string.Format("总血量 {0:0.#}　·　当前 {1:0.#}（{2:0.#}%）",
+                return string.Format(Loc.T("总血量 {0:0.#}　·　当前 {1:0.#}（{2:0.#}%）",
+                    "Max HP {0:0.#}  ·  Current {1:0.#} ({2:0.#}%)"),
                     MaxValue, HpValue, MaxValue > 0 ? HpValue / MaxValue * 100.0 : 0.0);
             }
         }
@@ -50,12 +53,13 @@ namespace ChroniconToolbox.Core
             LocateResult res = new LocateResult();
             if (maxValue < MinHp || maxValue > MaxHp)
             {
-                res.Error = string.Format("总血量 {0} 不在合理范围（{1:0}~{2:0}）。", maxValue, MinHp, MaxHp);
+                res.Error = string.Format(Loc.T("总血量 {0} 不在合理范围（{1:0}~{2:0}）。",
+                    "Max HP {0} is out of the valid range ({1:0}~{2:0})."), maxValue, MinHp, MaxHp);
                 return res;
             }
             if (maxValue != Math.Floor(maxValue))
             {
-                res.Error = "总血量应为整数（界面显示的生命上限）。";
+                res.Error = Loc.T("总血量应为整数（界面显示的生命上限）。", "Max HP must be a whole number (the max health shown in game).");
                 return res;
             }
             try
@@ -65,12 +69,13 @@ namespace ChroniconToolbox.Core
             }
             catch (Exception ex)
             {
-                res.Error = "扫描内存失败：" + ex.Message;
+                res.Error = Loc.T("扫描内存失败：", "Memory scan failed: ") + ex.Message;
                 return res;
             }
             if (res.All.Count == 0)
             {
-                res.Error = string.Format("内存中没有找到总血量 {0:0}，请核对界面显示的生命上限数值。", maxValue);
+                res.Error = string.Format(Loc.T("内存中没有找到总血量 {0:0}，请核对界面显示的生命上限数值。",
+                    "Max HP {0:0} was not found in memory. Check the max health value shown in game."), maxValue);
                 return res;
             }
             // 1.4 起内存里会存在“生命上限 + 其它数值（如法力）”的干扰块，但满血时真实血量对的两个值必然相等，
@@ -87,8 +92,10 @@ namespace ChroniconToolbox.Core
             {
                 // 满血或血量未变化时无法自动确认，回退为手动选择
                 for (int i = 0; i < res.All.Count; i++) res.Confirmed.Add(res.All[i]);
-                res.Error = "数值已找到，但当前血量没有变化，无法自动确认。请按显示的百分比手动选择正确的一条"
-                    + "（建议让角色受伤/回血后再定位，可自动确认）。";
+                res.Error = Loc.T("数值已找到，但当前血量没有变化，无法自动确认。请按显示的百分比手动选择正确的一条",
+                    "Values found, but current HP did not change, so they cannot be confirmed automatically. Pick the correct entry manually by the displayed percentage")
+                    + Loc.T("（建议让角色受伤/回血后再定位，可自动确认）。",
+                    " (damage or heal the character, then locate again for automatic confirmation).");
             }
             return res;
         }
@@ -163,19 +170,21 @@ namespace ChroniconToolbox.Core
             }
             catch (Exception ex)
             {
-                res.Error = "扫描内存失败：" + ex.Message;
+                res.Error = Loc.T("扫描内存失败：", "Memory scan failed: ") + ex.Message;
                 return res;
             }
             if (res.All.Count == 0)
             {
-                res.Error = "未扫描到符合条件的数值对。请确认角色当前处于受伤状态（血量未满）。";
+                res.Error = Loc.T("未扫描到符合条件的数值对。请确认角色当前处于受伤状态（血量未满）。",
+                    "No matching value pairs found. Make sure the character is currently damaged (HP not full).");
                 return res;
             }
             System.Threading.Thread.Sleep(1200);
             res.Confirmed = Refine(p, res.All);
             if (res.Confirmed.Count == 0)
             {
-                res.Error = "候选数值没有发生变化，无法确认。请让角色处于非满血状态（正在回血或持续受伤）后重试。";
+                res.Error = Loc.T("候选数值没有发生变化，无法确认。请让角色处于非满血状态（正在回血或持续受伤）后重试。",
+                    "Candidate values did not change, so they cannot be confirmed. Make the character not at full HP (regenerating or taking damage) and try again.");
             }
             return res;
         }

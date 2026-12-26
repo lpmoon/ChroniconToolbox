@@ -9,11 +9,6 @@ namespace ChroniconToolbox.UI
 {
     internal sealed class ToggleSwitch : Control
     {
-        private static readonly Color TrackOff = Color.FromArgb(0x26, 0x2a, 0x3e);
-        private static readonly Color TrackOn = Color.FromArgb(0x33, 0xc9, 0x77);
-        private static readonly Color KnobOff = Color.FromArgb(0xd6, 0xda, 0xe8);
-        private static readonly Color KnobOn = Color.FromArgb(0xff, 0xff, 0xff);
-
         private bool on;
         private double animT;
         private readonly Timer animTimer;
@@ -130,8 +125,9 @@ namespace ChroniconToolbox.UI
             {
                 RectangleF glow = track;
                 glow.Inflate(5f, 5f);
+                Color glowColor = UiTheme.ToggleGlow;
                 using (GraphicsPath gp = UiTheme.RoundRect(glow, radius + 5f))
-                using (SolidBrush gb = new SolidBrush(Color.FromArgb((int)(38 * animT), 0x3d, 0xdc, 0x84)))
+                using (SolidBrush gb = new SolidBrush(Color.FromArgb((int)(38 * animT), glowColor.R, glowColor.G, glowColor.B)))
                 {
                     g.FillPath(gb, gp);
                 }
@@ -140,11 +136,11 @@ namespace ChroniconToolbox.UI
             // 轨道
             using (GraphicsPath tp = UiTheme.RoundRect(track, radius))
             {
-                using (SolidBrush tb = new SolidBrush(Blend(TrackOff, TrackOn, animT)))
+                using (SolidBrush tb = new SolidBrush(Blend(UiTheme.ToggleTrackOff, UiTheme.ToggleTrackOn, animT)))
                 {
                     g.FillPath(tb, tp);
                 }
-                using (Pen pen = new Pen(Color.FromArgb(70, 255, 255, 255), 1f))
+                using (Pen pen = new Pen(UiTheme.ToggleTrackBorder, 1f))
                 {
                     g.DrawPath(pen, tp);
                 }
@@ -160,13 +156,13 @@ namespace ChroniconToolbox.UI
             {
                 g.FillEllipse(sb, kx, ky + 2f, knobD, knobD);
             }
-            using (SolidBrush kb = new SolidBrush(Blend(KnobOff, KnobOn, animT)))
+            using (SolidBrush kb = new SolidBrush(Blend(UiTheme.ToggleKnobOff, UiTheme.ToggleKnobOn, animT)))
             {
                 g.FillEllipse(kb, kx, ky, knobD, knobD);
             }
 
             // 状态文字
-            string txt = on ? "已启用" : "已关闭";
+            string txt = on ? Loc.T("已启用", "On") : Loc.T("已关闭", "Off");
             using (Font f = UiTheme.Ui(10.5f, FontStyle.Bold))
             using (SolidBrush b = new SolidBrush(Blend(UiTheme.ColSub, UiTheme.ColGreen, animT)))
             using (StringFormat sf = new StringFormat())

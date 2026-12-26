@@ -1,0 +1,933 @@
+#id	name	type	quality	level	set	bonus	attrs	txt	flavor
+1	Leather Hood	3	0	1					
+2	Leather Armor	2	0	1					
+3	Druid Hood	3	0	7					
+4	Druid Armor	2	0	7					
+5	Ranger Hood	3	0	15					
+6	Ranger Armor	2	0	15					
+7	Plate Helmet	3	0	1					
+8	Plate Armor	2	0	1					
+9	Silver Helmet	3	0	7					
+10	Silver Armor	2	0	7					
+11	Gold Plate Helmet	3	0	15					
+12	Gold Plate Armor	2	0	15					
+13	Dark Hood	3	0	0					
+14	Dark Robes	2	0	0					
+15	Arcane Hood	3	0	7					
+16	Arcane Robes	2	0	7					
+17	Mage Hood	3	0	15					
+18	Mage Robes	2	0	15					
+19	Leather Cap	3	0	1					
+20	Fighter Harness	2	0	1					
+21	Bruiser Cap	3	0	7					
+22	Bruiser Armor	2	0	7					
+23	Brawler Cap	3	0	15					
+24	Brawler Harness	2	0	15					
+25	Bow	22	0	1					
+26	Longbow	22	0	1					
+27	Recurve Bow	22	0	1					
+28	Sword	21	0	1					
+29	Longsword	21	0	1					
+30	Short Sword	21	0	1					
+31	Staff	23	0	1					
+32	Crescent Staff	23	0	1					
+33	Orbed Staff	23	0	1					
+34	Fists	24	0	1					
+35	Pounders	24	0	1					
+36	Jabs	24	0	1					
+37	Leather Boots	14	0	1			Movement Speed +80		
+38	Crystal Heart	4	0	1			Health +100		
+39	Mana Orb	4	0	1			Mana +100		
+40	Power Ring	13	3	10			Movement Speed +100		Gotta go fast!
+41	Thorn Ring	13	3	10			Thorn Ring +100		
+42	Amulet of Repulsion	12	3	10			Hurt Knockback +150		
+43	Chimaera Band	13	3	10			Health Regeneration +100；Mana Regeneration +100		
+44	Imp Claw	18	2	1			Attack Speed +100		
+45	The Anchor	4	3	1			Sturdy +100；Lightning Resistance +200		
+46	Golem Heart	4	3	1			Burst +150；Fire Resistance +100		
+47	Treant Beads	4	3	1			Hurt Root +150；Poison Resistance +100		
+48	Nimble Boots	14	3	1			Nimble +100；Movement Speed +100		
+49	Hydra Scales	4	3	1			Hydra Scale +100		
+50	Demonband	13	3	10			Fire Damage +100		
+51	Meteorite Ring	13	4	10			Meteorite Ring +100		
+52	Sticky Fingers	4	3	1			Magic Find +150		
+53	Cloudrunners	14	4	1			Hurt Movement Speed +100；Kill Haste +100		
+54	Hound Whistle	4	3	15			Hound Whistle +100		Here boy!
+56	Elixir of Life	4	3	15			Poison Resistance +100；Health Regeneration +100		
+57	Boots of Hermes	14	4	1			Hermes +100；Movement Speed +100		
+58	Demon Claw	18	3	1			Critical Hit Chance +100；Demon Slaying +100		
+59	Chronicle of Knowledge	4	4	1			Knowledge +100		
+60	Elementium Stone	0	0	0					
+61	Ring	13	1	10					
+62	Loop	13	1	10					
+63	Iron Band	13	1	10					
+64	Circlet	13	1	10					
+66	Light's Blessing	12	3	10			Holy Nova +150		
+67	Powergem	4	3	1			Knockback +180		
+68	Wind Razor	20	4	30			Wind Razor +100；Physical Damage +100		
+69	Spellbook	17	0	1			Mana Regeneration +100		
+70	Spiked Shield	19	1	1			Block Rate +100；Block Damage +100		
+71	Barbed Wire	15	0	1			Damage +100		
+72	Maddoc's Cure	4	4	1			Critical Hit Chance +100；Poison +300；Chain Lightning +100		
+73	Terra Nova	22	4	30			Terra Nova +100；Physical Damage +100		
+74	Stormcaller's Aim	22	4	30	Stormcaller's Regalia	2 pieces: Lightning Rod applies a burn to foes struck, dealing the same amount of damage per second, for 5 seconds. This burn stacks. || 3 pieces: When Static gains a charge, it considers the total remaining Lightning Rod burn damage on the foe as part of the triggering skill. Lightning Rod and Static also gain an additional 40% chance to trigger. || 4 pieces: The Warden gains 40% Damage Reduction.	Lightning Damage +100；Attack Speed +100		...I am calling the rain.
+75	Heartpiercer	22	3	5			Heartpiercer +100		
+76	Spiderbite	22	3	5			Poison Damage +100		
+77	Serenity	22	4	10			Serenity +100		Can't take the sky from me
+78	Starfell	21	4	30			Starfell +100；Fire Damage +100		
+79	Rolling Thunder	21	4	5			Rolling Thunder +100；Lightning Damage +100		
+80	Iapetus	21	4	30			Iapetus +100；Physical Damage +100		
+81	Hallowed Blade	21	3	5			Hallowed Blade +100；Holy Damage +100；Vampire +100		
+82	Soulblade	21	3	5			Soulblade +100；Lightning Damage +100		
+83	Staff of Screaming Skulls	23	3	5			Screaming Skull +100		AAAAAAAAaaaaaaaa!
+84	Frostborne	23	4	30			Frostborne +100；Frost Damage +100		Born in the cold north...
+85	Brimstone Staff	23	4	30			Brimstone +100		
+86	Boomstick	23	3	15			The Boomstick +100；Effect Duration +100		
+87	Root of Evil	23	3	5			Poison Damage +100；Shadow Damage +100		
+88	Bad Boys	24	4	30			Bad Boys +100；Physical Damage +100		Whatcha gonna do?
+89	Arsonists	24	4	30			Arsonists +100；Fire Damage +100		
+90	Lightning Jabs	24	3	5			Lightning Jabs +100		
+91	Bloodsoaked Fists	24	4	30	Bloodsoaked Garb	2 pieces: Internal Hemorrhage now stacks infinitely, and Bloodbath increases all Bleed Damage by 15% per stack. || 3 pieces: Internal Hemorrhage is twice as effective when applied by non-Stone skills. Foes who die under the effect of Internal Hemorrhage erupt in an explosion of blood, dealing 250% of the total remaining damage of the effect to all foes within 3 meters. In addition, Internal Hemorrhage deals damage in a 3 meter radius on each tick. || 4 pieces: Bloodbath reduces damage taken by 40% while active.	Physical Damage +100；Bleed Damage +100		...The blood of their enemies - a weapon, and a bulwark.
+92	Nailers	24	3	5			Bleed +130		
+93	Key	33	1	1				Used to open locked treasure chests	
+100	Bloodsoaked Armor	2	4	30	Bloodsoaked Garb	2 pieces: Internal Hemorrhage now stacks infinitely, and Bloodbath increases all Bleed Damage by 15% per stack. || 3 pieces: Internal Hemorrhage is twice as effective when applied by non-Stone skills. Foes who die under the effect of Internal Hemorrhage erupt in an explosion of blood, dealing 250% of the total remaining damage of the effect to all foes within 3 meters. In addition, Internal Hemorrhage deals damage in a 3 meter radius on each tick. || 4 pieces: Bloodbath reduces damage taken by 40% while active.	Physical Damage +100；Effect Duration +100		...Abandoned traditions, abandoned heritage...
+101	Ragnarok Guard	2	4	5			Ragnarok Guard +100；Effect Duration +100		To withstand the End Times, one must embrace the heritage
+102	Dragonfire Armor	2	4	30	Dragonfire Garb	2 pieces: Explosive Manoeuvres always triggers on hit, and Destructive Manoeuvres deal 200% increased damage. || 3 pieces: Explosive Manoeuvres and Destructive Manoeuvres adds Rampage to the Berserker when triggered. Rampage stacks up to 20 times and increases the damage of Explosive Manoeuvres by 10% per stack for 5 seconds. || 4 pieces: Rampage adds 40% Damage Reduction while active.	Fire Damage +100；Health Regeneration +100		...Your hatred, your fear, and your appetite for vengeance have all mislead you...
+103	Flamebound Armor	2	4	5			Flamebound +100；Fire Damage +100		
+104	Wrathborn Helmet	3	4	10			Wrathborn +100；Critical Hit Chance +100		The Wrathborn, members of the Dragonkin Tribe cursed at birth with unending Rage, would only find release in the cold mountains of the Frostborn
+105	Helm of Might	3	4	20			Helm of Might +100		True might comes from inner strength, and control of our inherited Dragon Rage - Borekar The Mighty
+106	Firebreather	3	4	15			Firebreather +100；Fire Damage +100		
+107	Molten Medallion	12	4	50			Molten Medallion +100；Thorns +100		
+108	Winged Striders	14	3	1			Movement Speed +100		
+109	Ring of Titans	13	4	100			Titan Ring +100；Knockback +100		
+110	Helm o' War	3	3	1			Helm o' War +100；Physical Damage +100		Train well, and your voice will be both spear and shield. - Taldrem The Wise
+111	Vampire Lord's Cape	2	4	5			Vampire Lord's Cape +150；Leech +100		
+112	Demon Lord's Robes	2	4	30	Demon Lord's Regalia	2 pieces: Summons a permanent Infernal Demon. Casting Hell Pit now also teleports the Infernal Demon to the location of the Hell Pit. The Infernal Demon will taunt nearby foes after teleporting. Can only teleport once every 3 seconds. || 3 pieces: When the Warlock lands a hit with a fire spell the Infernal Demon becomes Empowered, increasing its damage stat by the damage dealt by the Warlock. This effect is multiplied by the current amount of souls held by the Warlock, and lasts for 10 seconds and can be refreshed. || 4 pieces: 50% of the damage taken by the Warlock is redirected to the Infernal Demon.	Fire Damage +100；Companion Damage +100		...That they were evil, born of sin - the opposite of all things good. Oh, how wrong we were...
+113	Lich's Armor	2	4	30	Coldhearted Lich	2 pieces: Spirit of Torment now deals 100% increased damage and deals its damage a 2 meter radius around itself. || 3 pieces: Spirit of Torment will now merge with other nearby Spirits, adding their damage up and refreshing their duration. || 4 pieces: Frozen Veil shields for an additional 3% of the Warlock's Maximum Health per stack, and the cooldown is removed.	Frost Damage +100；Reach +100		...As we reap and harvest their lives...
+114	Demonologist's Robes	2	4	15			Demonology +100；Demon Slaying +100		Nothing hates a Demon like another Demon
+115	Icecrown	3	4	20			Icecrown +100；Frost Orb +100		
+116	Infernal Horns	3	4	30			Infernal Horns +100；Fire Damage +100		
+117	Hood of the Master	3	3	20			Physical Resistance +100		The sound of drums
+118	Demon Lord's Horns	3	4	30	Demon Lord's Regalia	2 pieces: Summons a permanent Infernal Demon. Casting Hell Pit now also teleports the Infernal Demon to the location of the Hell Pit. The Infernal Demon will taunt nearby foes after teleporting. Can only teleport once every 3 seconds. || 3 pieces: When the Warlock lands a hit with a fire spell the Infernal Demon becomes Empowered, increasing its damage stat by the damage dealt by the Warlock. This effect is multiplied by the current amount of souls held by the Warlock, and lasts for 10 seconds and can be refreshed. || 4 pieces: 50% of the damage taken by the Warlock is redirected to the Infernal Demon.	Fire Damage +100		Long did we assume Demons to be elusive creatures of darkness from the pits of the earth...
+119	Supernova	13	4	10			Supernova +100；Power All +100		
+120	Hellstone Amulet	12	4	40			Hellstone +100；Fire Resistance +100		
+121	Lich's Touch	4	4	20			Lich's Touch +100；Frost Damage +100		
+122	Iceheart	4	4	15			Iceheart +100		
+123	Thundercharged Raiment	2	4	30	Thundercharged Battlegear	2 pieces: Using Lightning skills charges your armor, adding 1 stack of Charged Armor. Each stack of Charged Armor increases the damage of Avenger by 35%. Max 10 stacks, lasts 7 seconds. || 3 pieces: Lightning Satellites now base their damage on the damage of Avenger, and is improved by Satellite Strength. The Lightning Satellites are now also affected by Attack Speed and will trigger all on-hit effects when striking. || 4 pieces: Charged Armor now also adds 40% Damage Reduction while active.	Lightning Damage +100；Lightning Orb +100		...Chanting from their Tomes, their armors began to hum with power...
+124	Ayeela's Embrace	2	4	30	Avatar of Ayeela	2 pieces: Avatar of Life (Ultimate) is always active. Hallowed deals 300% additional damage and can now crit. || 3 pieces: Hallowed applies Judgment to foes struck by it, dealing the damage of Hallowed per second, for 7 seconds. Stacks infinitely. Striking any foe affected by Judgement with a Hammer skill will cause an explosion, dealing 300% of Judgement damage in a 3 meter radius. || 4 pieces: Receiving any form of healing blesses the Templar with 40% Damage Reduction for 5 seconds.	Holy Damage +100；Healing from all sources +100		...Channeling all their power, their faith, into her as she walked, untouched, through the darkness...
+125	Blessed Raiment	2	4	10			Blessed Raiment +100		
+126	Armor of Retribution	2	4	15			Armor of Retribution +100；Light Radius +100		
+127	Armor of the Shield Maiden	2	4	15			Shield Maiden +100		
+128	Crown of Justice	3	4	30			Crown of Justice +100；Bonus Block Rate +100		
+129	Crown of Solitude	3	4	20			Crown of Solitude +100		
+130	Protectorae	3	3	5			Health +80；Physical Resistance +80		
+131	Iactus	19	4	30			Iactus +100；Block Rate +100；Block Damage +100		
+132	Aegis	19	4	30			Aegis +100；Block Rate +100；Block Damage +100		
+133	Book of Purity	16	3	20			Book of Purity +100		
+134	Thundercharged Tome	16	4	30	Thundercharged Battlegear	2 pieces: Using Lightning skills charges your armor, adding 1 stack of Charged Armor. Each stack of Charged Armor increases the damage of Avenger by 35%. Max 10 stacks, lasts 7 seconds. || 3 pieces: Lightning Satellites now base their damage on the damage of Avenger, and is improved by Satellite Strength. The Lightning Satellites are now also affected by Attack Speed and will trigger all on-hit effects when striking. || 4 pieces: Charged Armor now also adds 40% Damage Reduction while active.	Lightning Damage +100；Thorns +100		...As orbs of pure lightning formed all around, the fiends were upon them...
+135	Heart of Grace	4	4	15			Heart of Grace +100		
+136	Forest Embrace	2	4	15			Forest Embrace +100；Poison Damage +100		
+137	Packleader's Vest	2	4	15			Packleader +100；Companion Health +100		
+138	Armor of the Elven Ranger	2	4	25			The Elven Ranger +100		
+139	Stormcaller's Regalia	2	4	30	Stormcaller's Regalia	2 pieces: Lightning Rod applies a burn to foes struck, dealing the same amount of damage per second, for 5 seconds. This burn stacks. || 3 pieces: When Static gains a charge, it considers the total remaining Lightning Rod burn damage on the foe as part of the triggering skill. Lightning Rod and Static also gain an additional 40% chance to trigger. || 4 pieces: The Warden gains 40% Damage Reduction.	Lightning Damage +100；Critical Hit Chance +100		...Alas, the Humans kept assaulting their forest, violently tearing and cutting the vegetation as if possessed, with seemingly no intent to stop...
+140	Stormcaller's Visage	3	4	30	Stormcaller's Regalia	2 pieces: Lightning Rod applies a burn to foes struck, dealing the same amount of damage per second, for 5 seconds. This burn stacks. || 3 pieces: When Static gains a charge, it considers the total remaining Lightning Rod burn damage on the foe as part of the triggering skill. Lightning Rod and Static also gain an additional 40% chance to trigger. || 4 pieces: The Warden gains 40% Damage Reduction.	Lightning Damage +100		For a while, they had silently watched from a distance. They did not understand why, nor did they want to act in retaliation...
+141	Crown of Storms	3	4	5			Critical Hit Chance +100；Chill +100；Chain Lightning +100		
+142	High Ranger's Vision	3	4	30	High Ranger's Gear	2 pieces: Overdraw and Double Draw have a 100% chance to trigger. Razor tips deal 100% increased damage. || 3 pieces: Razor Tips bleed stack infinitely, and Double Draw deals an additional 100% of the triggering skill's damage. || 4 pieces: The Warden gains 40% Damage Reduction.	Physical Damage +100		As we marched through the night, dawn finally broke, and with it, a whistling sound...
+143	Stormdweller Hood	3	4	30			Stormdweller +100；Power All +100		
+144	Saboteur's Hood	3	3	5			Saboteur +100		
+145	Band of Nature	13	3	30			Band of Nature +100；Mana Regeneration +100		
+146	Druid's Scroll of Storms	4	4	30			Druid's Scroll of Storms +100；Reach +100		
+147	Storm Pendant	12	4	15			Storm Pendant +100；Mana Regeneration +100		
+148	Trapper's Boots	14	3	5			Trapper's Boots +100；Movement Speed +100		
+149	Wrath Cage	2	3	1	Wrathful Revenge	2 pieces: Thorns increased by 25% of Damage stat. || 3 pieces: Thorns increased by an additional 50% of Damage stat.	Thorns +200；Critical Hit Chance +100		
+150	Robe of Corruption	2	4	25			Robe of Corruption +100		
+151	Master Scout's Armor	2	3	1	Master Scout's Gear	2 pieces: +20% Movement Speed. || 3 pieces: Become invisible if you don't attack or get hurt for 5 seconds.	Movement Speed +100；Critical Hit Chance +100		
+152	Jotunhelm	3	4	25			Jotunhelm +100		$And this helm,$ he asked the Trickster, $It will stop their healing?$
+153	Dragonleech	3	3	1			Leech +100；Poison Damage +100		
+154	Mindcage	3	3	1			Mana +100；Mana Regeneration +100		
+155	Helm of the Fallen King	3	3	1			Critical Hit Chance +100；Health +100		
+156	Golden Guard	3	3	1			Golden Guard +100；Thorns +100		A shiny Golden Guard
+157	Smoldering Gemstone	4	4	1			Smolder +100		
+158	Ring of Horror	13	4	10			Ring of Horror +100；Hurt Fear +200；Frost Resistance +100；Poison Resistance +100		
+159	The Skyshard	4	4	1			Skyshard +100		
+180	Elixir of Invisibility	31	2	1				Turns you invisible for 15 seconds.	
+181	Elixir of The Steadfast	31	1	1				Makes you immune to knockback and pull effects for 90 seconds.	
+182	Elixir of Fumes	31	1	1				Makes you drop poisonous clouds periodically for 60 seconds.	
+183	Elixir of Shock	31	1	1				Makes you sometimes shock nearby enemies for 60 seconds.	
+184	Elixir of Haste	31	2	1				Increases your movement speed by 15% for 15 seconds.	
+185	Elixir of Fortitude	31	2	1				Increases your maximum health by 15% for 90 seconds.	
+193	Icewind	22	3	5			Frost Damage +100		
+194	Bolt	22	3	5			Lightning Damage +100		
+195	Cael'is' Aim	22	3	5			Physical Damage +100		
+196	Stormdraw	22	4	30			Stormdraw +100；Frost Damage +100		
+197	Thunderstring	22	4	30			Thunderstring +100；Lightning Damage +100		
+198	Marruu's Rose	22	4	30			Marruu's Rose +100；Poison Damage +100		
+199	Vault Key	6	3	1				Opens the Vault in the Offering Chamber	
+200	Treasury Key	7	3	1				This ornate key surely opens something of great value.	
+201	Ancient Coin	7	2	1				An old coin. Could be offered at an altar in Upper Temple Halls.	
+203	Flamers	24	3	5			Flamers +100		
+204	Shatterfrost	23	3	5			Frost Damage +100		
+205	Firebug's Rod	23	3	5			Fire Damage +100		
+206	Hellstaff	23	4	30			Hellstaff +100；Fire Damage +100		
+207	The Kennerth	23	4	30			Kennerth +100；Shadow Damage +100		
+208	Bile Rod	23	4	30			Bile Rod +100；Poison Damage +100		
+210	Moore's Helmet	3	2	1			Resist All +100；Attack Speed +100		Tueri Et Servite
+211	Refugee's Tattered Vest	2	2	1			Mana Regeneration +100；Experience +100；Movement Speed +70		
+212	Amulet of the Apprentice	12	2	1			Effect Duration +150；Health Regeneration +100		
+213	Ring of Cleansing Fire	13	4	1			Burn +120；Fire Damage +100		
+214	Carapace of Mos'ag	2	3	1			Resist All +100；Damage +90；Thorns +90		
+215	Druid's Gold	13	3	1			Power All +100；Mana Regeneration +100		
+216	Bramblecrown	3	4	1			Thorns +150；Mana +100；Power All +150		
+217	Floe Fist	24	3	5			Frost Damage +100		
+218	Thunder Claps	24	4	30			Thunder Claps +100；Lightning Damage +100		
+219	Icebergs	24	4	30			Icebergs +100；Frost Damage +100		
+220	Family Heirloom	6	3	1				A family heirloom belonging to the Apprentice of Life in the Hall of Prayers.	
+221	The Headmistress' Spectacles	6	3	1				These belong to Headmistress Camille in the Temple Hallways	
+222	Treant Key	6	3	1				Connected to the Deepwood Shrine	
+223	Stag Key	6	3	1				Connected to the Deepwood Shrine	
+224	Pixie Key	6	3	1				Connected to the Deepwood Shrine	
+225	Atlas	21	3	5			Physical Damage +100；Bleed Damage +100		
+226	Helios	21	3	5			Fire Damage +100；Mana Regeneration +100		
+227	Jupiter	21	4	30			Jupiter +100；Lightning Damage +100		
+228	Illumine	21	4	30			Illumine +100；Holy Damage +100		
+229	Student's Textbook	4	3	1			Experience +100；Movement Speed +100	-50% Sleep#+200% Caffeine consumption	Shouldn't you be studying?
+230	Elixir of Flames	31	2	1				Grants all your attacks a chance to burn foes for Fire damage over 3 seconds. Lasts 60 seconds. Damage scales with your level.	
+231	Eastern Wing Key	6	3	1				The Key to the Eastern Wing, in The Courtyard.	
+232	Enchanter's Codex	6	3	1				I should bring this to Chantie, in The Chronicon.	
+241	Scroll of Testing 100M	32	5	1				Levels you up to level 100, Mastery 100, unlocks Anomalies all the way to 100, and grants you bags, potions, and a large amount of crystals	
+242	Scroll of Testing 1,000M	32	5	1				Levels you up to level 100, Mastery 1000, unlocks Anomalies all the way to 1000, and grants you bags, potions, and a large amount of crystals	Pretty neat huh?
+243	Scroll of Dimensions	32	3	1				Use to summon a two-way portal to an unstable dimension	
+244	Scroll of Challenge	32	3	1				Use to summon a one-way portal to a random challenge area	
+245	Scroll of Champions	32	3	1				Use to summon a random champion monster	
+247	Elixir of the Mind	31	2	1				Drink to reset your Skill Point allocations	
+249	Scroll of Return	32	1	1				Use to summon a two-way portal to the Chronicon	
+250	Minor Health Potion	30	0	1				Heals AMOUNT health instantly and over 5 seconds.	
+251	Minor Mana Potion	30	0	1				Restores AMOUNT mana instantly.	
+252	Small Health Potion	30	0	10				Restores 100 health instantly and over 5 seconds.	
+253	Small Mana Potion	30	0	10				Restores 75 mana instantly.	
+254	Health Potion	30	0	20				Restores 250 health instantly and over 5 seconds.	
+255	Mana Potion	30	0	20				Restores 130 mana instantly.	
+256	Medium Health Potion	30	0	30				Restores 425 health instantly and over 5 seconds.	
+257	Medium Mana Potion	30	0	30				Restores 200 mana instantly.	
+258	Great Health Potion	30	0	40				Restores 600 health instantly and over 5 seconds.	
+259	Great Mana Potion	30	0	40				Restores 300 mana instantly.	
+260	Greater Health Potion	30	0	50				Restores 800 health instantly and over 5 seconds.	
+261	Greater Mana Potion	30	0	50				Restores 400 mana instantly.	
+262	Grand Health Potion	30	0	60				Restores 1,000 health instantly and over 5 seconds.	
+263	Grand Mana Potion	30	0	60				Restores 520 mana instantly.	
+264	Superior Health Potion	30	0	70				Restores 1,300 health instantly and over 5 seconds.	
+265	Superior Mana Potion	30	0	70				Restores 650 mana instantly.	
+266	Supreme Health Potion	30	0	80				Restores 1,650 health instantly and over 5 seconds.	
+267	Supreme Mana Potion	30	0	80				Restores 800 mana instantly.	
+268	Extreme Health Potion	30	0	90				Restores 2,200 health instantly and over 5 seconds.	
+269	Extreme Mana Potion	30	0	90				Restores 900 mana instantly.	
+270	Soft Holiday Gift	10	0	0				Use to open!	It might be socks
+271	Badly Wrapped Holiday Gift	10	1	0				Use to open!	It has a matching bad rhyme on it
+272	Promising Holiday Gift	10	2	0				Use to open!	Hopefully a video game
+273	Pretty Holiday Gift	10	3	0				Use to open!	From: Mom
+274	Exceptional Holiday Gift	10	4	0				Use to open!	IS THAT FOR ME?
+275	Loot Container	10	1	1				Use to reveal the contents	
+276	Ultimate Health Potion	30	0	100				Restores 3,000 health instantly and over 5 seconds.	
+277	Ultimate Mana Potion	30	0	100				Restores 1,000 mana instantly.	
+278	Elixir of Mastery	31	2	1				Drink to reset your Mastery Point allocations	
+280	Amulet	12	1	10					
+281	Necklace	12	1	10					
+282	Medallion	12	1	10					
+283	Miasmic Band	13	3	10			Poison Damage +100		
+284	Frostband	13	3	10			Frost Damage +100		
+285	Blasphemy	13	3	10			Shadow Damage +100		
+286	Enforcer's Ring	13	3	10			Physical Damage +100		
+287	Righteous Circlet	13	3	10			Holy Damage +100		
+288	Static Loop	13	3	10			Lightning Damage +100		
+289	Terra's Binding	13	4	10			Terra's Binding +100		
+290	Hoarfrost	13	4	10			Hoarfrost +100；Frost Damage +150		
+291	Death's Bond	13	4	50			Death's Bond +100		
+292	Kingsrock	13	4	10			Kingsrock +100		
+293	Divine Link	13	4	10			Divine Link +100；Holy Damage +150		
+294	Ring of Thunder	13	4	10			Ring of Thunder +100；Lightning Damage +150		
+295	Magic Essence	25	1	1					
+296	Crystal Essence	25	2	1					
+297	Soul Essence	25	3	1					
+298	Memory Essence	25	4	1					
+300	Stormforce	13	3	10			Lightning Orb +100		
+301	Wintertale	12	3	10			Frost Orb +100		
+302	Demon's Guile	13	3	10			Molten Orb +100		
+303	Bad Voodoo	12	3	10			Poison Orb +100		
+304	Ring of Hope	13	3	10			Holy Orb +100		
+305	Darkskitter's Hide	2	3	1			Poison Damage +100；Hurt Poison +100		
+306	Mollug's One Ring	13	3	1			Mollug's One Ring +100；Fire Resistance +100		It beckons
+307	Mary's Mirror	4	3	1			Bleed +100；Bleed Damage +100		There's a girl in the reflection
+308	Glod's Coins	4	3	1			Bonus Crystals +100；Pickup Radius +100		
+309	Eye of The Watcher	3	3	1			Vampire +100；Leech +100		
+310	Bat Bat	23	3	1			Fire Damage +100；Molten Orb +100		Straight outta there
+311	Sleepwalker's Robe	2	3	1			Frost Damage +100；Frost Nova +100		Zzz
+312	The Woodwall	19	3	1			Block Rate +100；Block Damage +100；Thorns +100		
+313	Bramblefists	24	3	1			Bleed +100；Vampire +100		
+314	Deadeye Hood	3	3	1			Critical Hit Chance +100		
+315	Flamehorn	21	3	1			Fire Damage +100；Burst +100		
+316	So'eira's Needler	22	3	1			Attack Speed +100；Movement Speed +100		
+317	Pixie Gem	4	3	1			Experience +100；Health Regeneration +100		
+318	Thundercharged Blade	21	4	30	Thundercharged Battlegear	2 pieces: Using Lightning skills charges your armor, adding 1 stack of Charged Armor. Each stack of Charged Armor increases the damage of Avenger by 35%. Max 10 stacks, lasts 7 seconds. || 3 pieces: Lightning Satellites now base their damage on the damage of Avenger, and is improved by Satellite Strength. The Lightning Satellites are now also affected by Attack Speed and will trigger all on-hit effects when striking. || 4 pieces: Charged Armor now also adds 40% Damage Reduction while active.	Lightning Damage +100；Thorns +100		...Lightning crackled as they came to blows, and the fiends were no more.
+319	Demon Lord's Scepter	23	4	30	Demon Lord's Regalia	2 pieces: Summons a permanent Infernal Demon. Casting Hell Pit now also teleports the Infernal Demon to the location of the Hell Pit. The Infernal Demon will taunt nearby foes after teleporting. Can only teleport once every 3 seconds. || 3 pieces: When the Warlock lands a hit with a fire spell the Infernal Demon becomes Empowered, increasing its damage stat by the damage dealt by the Warlock. This effect is multiplied by the current amount of souls held by the Warlock, and lasts for 10 seconds and can be refreshed. || 4 pieces: 50% of the damage taken by the Warlock is redirected to the Infernal Demon.	Fire Damage +100；Companion Health +100		...But they are prone to be controlled, to be puppets. And I will show the world just how useful they can be.
+320	Firelord's Amulet	12	4	30			Firelord's Amulet +100		
+321	Lich's Crown	3	4	30	Coldhearted Lich	2 pieces: Spirit of Torment now deals 100% increased damage and deals its damage a 2 meter radius around itself. || 3 pieces: Spirit of Torment will now merge with other nearby Spirits, adding their damage up and refreshing their duration. || 4 pieces: Frozen Veil shields for an additional 3% of the Warlock's Maximum Health per stack, and the cooldown is removed.	Frost Damage +100		As we deliver death unto our enemies...
+322	Lich's Wand	23	4	30	Coldhearted Lich	2 pieces: Spirit of Torment now deals 100% increased damage and deals its damage a 2 meter radius around itself. || 3 pieces: Spirit of Torment will now merge with other nearby Spirits, adding their damage up and refreshing their duration. || 4 pieces: Frozen Veil shields for an additional 3% of the Warlock's Maximum Health per stack, and the cooldown is removed.	Frost Damage +100；Effect Duration +100		...And their spirits do our bidding.
+323	Ayeela's Wisdom	16	4	30	Avatar of Ayeela	2 pieces: Avatar of Life (Ultimate) is always active. Hallowed deals 300% additional damage and can now crit. || 3 pieces: Hallowed applies Judgment to foes struck by it, dealing the damage of Hallowed per second, for 7 seconds. Stacks infinitely. Striking any foe affected by Judgement with a Hammer skill will cause an explosion, dealing 300% of Judgement damage in a 3 meter radius. || 4 pieces: Receiving any form of healing blesses the Templar with 40% Damage Reduction for 5 seconds.	Holy Damage +100；Vampire +100		...Her spirit brimming with light, a shining beacon of faith in this once holy place...
+324	Ayeela's Will	21	4	30	Avatar of Ayeela	2 pieces: Avatar of Life (Ultimate) is always active. Hallowed deals 300% additional damage and can now crit. || 3 pieces: Hallowed applies Judgment to foes struck by it, dealing the damage of Hallowed per second, for 7 seconds. Stacks infinitely. Striking any foe affected by Judgement with a Hammer skill will cause an explosion, dealing 300% of Judgement damage in a 3 meter radius. || 4 pieces: Receiving any form of healing blesses the Templar with 40% Damage Reduction for 5 seconds.	Holy Damage +100；Vampire +100		...The bodies of the tainted, charred around them, evidence of her devotion. She was their Avatar.
+325	Ayeela's Sight	3	4	30	Avatar of Ayeela	2 pieces: Avatar of Life (Ultimate) is always active. Hallowed deals 300% additional damage and can now crit. || 3 pieces: Hallowed applies Judgment to foes struck by it, dealing the damage of Hallowed per second, for 7 seconds. Stacks infinitely. Striking any foe affected by Judgement with a Hammer skill will cause an explosion, dealing 300% of Judgement damage in a 3 meter radius. || 4 pieces: Receiving any form of healing blesses the Templar with 40% Damage Reduction for 5 seconds.	Holy Damage +100		As they pressed on deeper into the corrupted halls, focusing all their will on the young priestess...
+326	Thundercharged Crown	3	4	30	Thundercharged Battlegear	2 pieces: Using Lightning skills charges your armor, adding 1 stack of Charged Armor. Each stack of Charged Armor increases the damage of Avenger by 35%. Max 10 stacks, lasts 7 seconds. || 3 pieces: Lightning Satellites now base their damage on the damage of Avenger, and is improved by Satellite Strength. The Lightning Satellites are now also affected by Attack Speed and will trigger all on-hit effects when striking. || 4 pieces: Charged Armor now also adds 40% Damage Reduction while active.	Lightning Damage +100		As the horde of fiends charged at them, the Templars remained steadfast...
+327	Master Scout's Hood	3	3	1	Master Scout's Gear	2 pieces: +20% Movement Speed. || 3 pieces: Become invisible if you don't attack or get hurt for 5 seconds.	Critical Hit Chance +100		
+328	Master Scout's Boots	14	3	1	Master Scout's Gear	2 pieces: +20% Movement Speed. || 3 pieces: Become invisible if you don't attack or get hurt for 5 seconds.	Movement Speed +100		
+329	Hate Crown	3	3	1	Wrathful Revenge	2 pieces: Thorns increased by 25% of Damage stat. || 3 pieces: Thorns increased by an additional 50% of Damage stat.	Thorns +150		
+330	Pain Lid	19	3	1	Wrathful Revenge	2 pieces: Thorns increased by 25% of Damage stat. || 3 pieces: Thorns increased by an additional 50% of Damage stat.	Block Rate +100；Block Damage +100；Thorns +150		
+331	Seeker's Fortune	3	3	1	Seeker's Gambit	2 pieces: +50% Pickup Radius. || 3 pieces: +50% Magic Find.	Bonus Crystals +150；Magic Find +50		
+332	Seeker's Reach	2	3	1	Seeker's Gambit	2 pieces: +50% Pickup Radius. || 3 pieces: +50% Magic Find.	Pickup Radius +150；Bonus Crystals +50；Magic Find +50		
+333	Seeker's Luck	4	3	1	Seeker's Gambit	2 pieces: +50% Pickup Radius. || 3 pieces: +50% Magic Find.	Magic Find +150；Bonus Crystals +50		
+334	Challenger's Helm	3	3	1	Challenger's Determination	2 pieces: Shrines will always spawn a champion monster. || 3 pieces: Twice as likely to encounter Unstable Dimensions and Challenge Scrolls.	Critical Hit Chance +150		
+335	Challenger's Armor	2	3	1	Challenger's Determination	2 pieces: Shrines will always spawn a champion monster. || 3 pieces: Twice as likely to encounter Unstable Dimensions and Challenge Scrolls.	Health +100；Health Regeneration +100		
+336	Challenger's Boots	14	3	1	Challenger's Determination	2 pieces: Shrines will always spawn a champion monster. || 3 pieces: Twice as likely to encounter Unstable Dimensions and Challenge Scrolls.	Movement Speed +100；Attack Speed +100		
+337	Bloodsoaked Helmet	3	4	30	Bloodsoaked Garb	2 pieces: Internal Hemorrhage now stacks infinitely, and Bloodbath increases all Bleed Damage by 15% per stack. || 3 pieces: Internal Hemorrhage is twice as effective when applied by non-Stone skills. Foes who die under the effect of Internal Hemorrhage erupt in an explosion of blood, dealing 250% of the total remaining damage of the effect to all foes within 3 meters. In addition, Internal Hemorrhage deals damage in a 3 meter radius on each tick. || 4 pieces: Bloodbath reduces damage taken by 40% while active.	Physical Damage +100		Left without purpose, but with Dragon wrath, unguided...
+338	Brutal Stompers	14	4	20			Brutal Stompers +100；Movement Speed +100		
+339	Dragonfire Visage	3	4	30	Dragonfire Garb	2 pieces: Explosive Manoeuvres always triggers on hit, and Destructive Manoeuvres deal 200% increased damage. || 3 pieces: Explosive Manoeuvres and Destructive Manoeuvres adds Rampage to the Berserker when triggered. Rampage stacks up to 20 times and increases the damage of Explosive Manoeuvres by 10% per stack for 5 seconds. || 4 pieces: Rampage adds 40% Damage Reduction while active.	Fire Damage +100		You have driven us to near extinction, and for what purpose?..
+340	Dragonfire Fists	24	4	30	Dragonfire Garb	2 pieces: Explosive Manoeuvres always triggers on hit, and Destructive Manoeuvres deal 200% increased damage. || 3 pieces: Explosive Manoeuvres and Destructive Manoeuvres adds Rampage to the Berserker when triggered. Rampage stacks up to 20 times and increases the damage of Explosive Manoeuvres by 10% per stack for 5 seconds. || 4 pieces: Rampage adds 40% Damage Reduction while active.	Fire Damage +100；Overpower +100		...For we are the Dragonkin, and now you will know our wrath.
+341	High Ranger's Guard	2	4	30	High Ranger's Gear	2 pieces: Overdraw and Double Draw have a 100% chance to trigger. Razor tips deal 100% increased damage. || 3 pieces: Razor Tips bleed stack infinitely, and Double Draw deals an additional 100% of the triggering skill's damage. || 4 pieces: The Warden gains 40% Damage Reduction.	Physical Damage +100；Critical Hit Chance +100		...Arrows struck my comrades all around me, bearing down upon us like heavy rain...
+342	High Ranger's Deadeye	22	4	30	High Ranger's Gear	2 pieces: Overdraw and Double Draw have a 100% chance to trigger. Razor tips deal 100% increased damage. || 3 pieces: Razor Tips bleed stack infinitely, and Double Draw deals an additional 100% of the triggering skill's damage. || 4 pieces: The Warden gains 40% Damage Reduction.	Physical Damage +100；Bleed Damage +100		...There, in the distance, a singular ranger drew her bow.
+343	High Ranger's Gift	20	4	30	High Ranger's Gear	2 pieces: Overdraw and Double Draw have a 100% chance to trigger. Razor tips deal 100% increased damage. || 3 pieces: Razor Tips bleed stack infinitely, and Double Draw deals an additional 100% of the triggering skill's damage. || 4 pieces: The Warden gains 40% Damage Reduction.	Attack Speed +100；Bleed Damage +100		...I sought cover, and tried to spot the army of enemy archers...
+344	Elven Wisdom	23	3	1			Mana Regeneration +100；Health Regeneration +100；Leech +100		
+345	Unknown Warden Arrow	9	1	1				When purchased, provides you with a random offhand for the Warden (arrow) of any quality up to Legendary...	Are you feeling lucky?
+346	Unknown Templar Offhand	9	1	1				When purchased, provides you with a random offhand for the Templar (Shield or Tome) of any quality up to Legendary...	Are you feeling lucky?
+347	Unknown Warlock Spellbook	9	1	1				When purchased, provides you with a random offhand for the Warlock (Spellbook) of any quality up to Legendary...	Are you feeling lucky?
+348	Unknown Berserker Claw	9	1	1				When purchased, provides you with a random offhand for the Berserker (Claw) of any quality up to Legendary...	Are you feeling lucky?
+350	Unknown Helmet	9	1	1				When purchased, provides you with a random helmet of any quality up to Legendary...	Are you feeling lucky?
+351	Unknown Armor	9	1	1				When purchased, provides you with a random armor of any quality up to Legendary...	Are you feeling lucky?
+352	Unknown Accessory	9	1	1				When purchased, provides you with a random accessory of any quality up to Legendary...	Are you feeling lucky?
+353	Unknown Templar Weapon	9	1	1				When purchased, provides you with a random Templar weapon of any quality up to Legendary...	Are you feeling lucky?
+354	Unknown Berserker Weapon	9	1	1				When purchased, provides you with a random Berserker weapon of any quality up to Legendary...	Are you feeling lucky?
+355	Unknown Warden Weapon	9	1	1				When purchased, provides you with a random Warden weapon of any quality up to Legendary...	Are you feeling lucky?
+356	Unknown Warlock Weapon	9	1	1				When purchased, provides you with a random Warlock weapon of any quality up to Legendary...	Are you feeling lucky?
+357	Unknown Ring (level 10+)	9	1	10				When purchased, provides you with a random ring of any quality up to Legendary...	Are you feeling lucky?
+358	Unknown Amulet (level 10+)	9	1	10				When purchased, provides you with a random amulet of any quality up to Legendary...	Are you feeling lucky?
+359	Unknown Boots	9	1	1				When purchased, provides you with random boots of any quality up to Legendary...	Are you feeling lucky?
+364	Desecrator's Face	3	4	30	Desecrator's Raiment	2 pieces: Desecration also spawns a Skull, which will store damage from all nearby Desecration triggers. After 1.5 seconds, the Skull deals 300% of the total damage absorbed to all foes within 5 meters. || 3 pieces: Foes struck by Desecration receive 50% increased damage from Desecration and the Skull. This effect stacks infinitely. In addition, Desecration slows foes hit by 50% for 2 seconds. || 4 pieces: The Warlock is healed for 1% Health each time Desecration strikes a foe. Overhealing from any source is turned into a Shield, absorbing up to 30% of the Warlock's Maximum Health.	Shadow Damage +100		What is Death, but not the goal of Life? Too long we have worshipped Life...
+365	Desecrator's Cage	2	4	30	Desecrator's Raiment	2 pieces: Desecration also spawns a Skull, which will store damage from all nearby Desecration triggers. After 1.5 seconds, the Skull deals 300% of the total damage absorbed to all foes within 5 meters. || 3 pieces: Foes struck by Desecration receive 50% increased damage from Desecration and the Skull. This effect stacks infinitely. In addition, Desecration slows foes hit by 50% for 2 seconds. || 4 pieces: The Warlock is healed for 1% Health each time Desecration strikes a foe. Overhealing from any source is turned into a Shield, absorbing up to 30% of the Warlock's Maximum Health.	Shadow Damage +100；Reach +100		...Only to be betrayed in the very end. No, we must strive to not only worship Death...
+366	Desecrator's Touch	23	4	30	Desecrator's Raiment	2 pieces: Desecration also spawns a Skull, which will store damage from all nearby Desecration triggers. After 1.5 seconds, the Skull deals 300% of the total damage absorbed to all foes within 5 meters. || 3 pieces: Foes struck by Desecration receive 50% increased damage from Desecration and the Skull. This effect stacks infinitely. In addition, Desecration slows foes hit by 50% for 2 seconds. || 4 pieces: The Warlock is healed for 1% Health each time Desecration strikes a foe. Overhealing from any source is turned into a Shield, absorbing up to 30% of the Warlock's Maximum Health.	Shadow Damage +100；Attack Speed +100		...and Death reigns supreme.
+367	Death's List	4	4	30			Death List +100；Shadow Damage +100		...He's making a list, he's checking it twice...
+368	Bloodbinder's Helm	3	4	30	Blood Binder's Raiment	2 pieces: If there are no Clots alive and 3 or more Living Blood, they will merge into a large Clot, adding up their stats. When the Clot dies, it deals 500% of its damage as Poison damage in a 3 meter radius. Lasts 10 seconds. || 3 pieces: Clots will absorb nearby Living Bloods, adding their Health and Damage to itself. Clots and Living Blood will apply an infinitely stacking poison debuff on foes hurt by their attacks and their death explosion, dealing the damage of the attack each second, for 5 seconds. || 4 pieces: The Warlock gains 5% Damage Reduction each time a Living Blood or Clot is formed, stacking up to 40%. Effect lasts 7 seconds.	Poison Damage +100		Blood magic? A most foul school, to be approached with great caution...
+369	Bloodbinder's Robes	2	4	30	Blood Binder's Raiment	2 pieces: If there are no Clots alive and 3 or more Living Blood, they will merge into a large Clot, adding up their stats. When the Clot dies, it deals 500% of its damage as Poison damage in a 3 meter radius. Lasts 10 seconds. || 3 pieces: Clots will absorb nearby Living Bloods, adding their Health and Damage to itself. Clots and Living Blood will apply an infinitely stacking poison debuff on foes hurt by their attacks and their death explosion, dealing the damage of the attack each second, for 5 seconds. || 4 pieces: The Warlock gains 5% Damage Reduction each time a Living Blood or Clot is formed, stacking up to 40%. Effect lasts 7 seconds.	Poison Damage +100；Effect Duration +100		...To drain the very life essence from your foes...
+370	Bloodbinder's Staff	23	4	30	Blood Binder's Raiment	2 pieces: If there are no Clots alive and 3 or more Living Blood, they will merge into a large Clot, adding up their stats. When the Clot dies, it deals 500% of its damage as Poison damage in a 3 meter radius. Lasts 10 seconds. || 3 pieces: Clots will absorb nearby Living Bloods, adding their Health and Damage to itself. Clots and Living Blood will apply an infinitely stacking poison debuff on foes hurt by their attacks and their death explosion, dealing the damage of the attack each second, for 5 seconds. || 4 pieces: The Warlock gains 5% Damage Reduction each time a Living Blood or Clot is formed, stacking up to 40%. Effect lasts 7 seconds.	Poison Damage +100；Companion Damage +100		...An eternal cycle of death and suffering.
+371	Pestilence	13	4	20			Pestilence +100；Poison Damage +100		
+372	Caine's Vision	3	4	30	Caine's Battlegear	2 pieces: Flare has 100% chance to trigger and allows the Templar to move unhindered through foes and objects. Holy Fire (Aura) now deals the same damage as Blaze while Flare is active, and the damage of Blaze is now improved by Aura Effect. || 3 pieces: While Flare is active each strike of Holy Fire weakens the foe, increasing the damage it takes from Holy Fire by 100%, stacking infinitely. || 4 pieces: Flare adds 40% Damage Reduction while active.	Fire Damage +100		Suddenly, a flash of fire and light appeared, cutting through the battlefield, laying waste to all around it...
+373	Caine's Armor	2	4	30	Caine's Battlegear	2 pieces: Flare has 100% chance to trigger and allows the Templar to move unhindered through foes and objects. Holy Fire (Aura) now deals the same damage as Blaze while Flare is active, and the damage of Blaze is now improved by Aura Effect. || 3 pieces: While Flare is active each strike of Holy Fire weakens the foe, increasing the damage it takes from Holy Fire by 100%, stacking infinitely. || 4 pieces: Flare adds 40% Damage Reduction while active.	Fire Damage +100；Movement Speed +100		...Moving unpredictably and with great speed, it suddenly came to a full stop on a ridge, with the world around it turned to ash...
+374	Caine's Fire	21	4	30	Caine's Battlegear	2 pieces: Flare has 100% chance to trigger and allows the Templar to move unhindered through foes and objects. Holy Fire (Aura) now deals the same damage as Blaze while Flare is active, and the damage of Blaze is now improved by Aura Effect. || 3 pieces: While Flare is active each strike of Holy Fire weakens the foe, increasing the damage it takes from Holy Fire by 100%, stacking infinitely. || 4 pieces: Flare adds 40% Damage Reduction while active.	Fire Damage +100；Reach +100		...He spoke, and let his words echo across the charred battlefield: I am Caine; Avatar of War.
+375	Caine's Deflector	19	4	30	Caine's Battlegear	2 pieces: Flare has 100% chance to trigger and allows the Templar to move unhindered through foes and objects. Holy Fire (Aura) now deals the same damage as Blaze while Flare is active, and the damage of Blaze is now improved by Aura Effect. || 3 pieces: While Flare is active each strike of Holy Fire weakens the foe, increasing the damage it takes from Holy Fire by 100%, stacking infinitely. || 4 pieces: Flare adds 40% Damage Reduction while active.	Block Rate +100；Block Damage +100；Movement Speed +100		...The flames then receded, and a man stood in their place, clad in powerful armor humming with immense heat and power...
+376	Reckoning's Sight	3	4	30	The Reckoning	2 pieces: Taking damage grants the Templar Reckoning, increasing Thorns by 50% per stack, stacking 10 times and lasting 10 seconds. || 3 pieces: Reckoning also increases attack speed by 3% per stack. Thorns damage is dealt on hit. || 4 pieces: Reckoning increases Damage Reduction by 40% while active.	Thorns +100		Hold the line, Templars!
+377	Reckoning's Cage	2	4	30	The Reckoning	2 pieces: Taking damage grants the Templar Reckoning, increasing Thorns by 50% per stack, stacking 10 times and lasting 10 seconds. || 3 pieces: Reckoning also increases attack speed by 3% per stack. Thorns damage is dealt on hit. || 4 pieces: Reckoning increases Damage Reduction by 40% while active.	Physical Damage +100；Thorns +100		...Once again we are faced with insurmountable odds...
+378	Reckoning's Instrument	21	4	30	The Reckoning	2 pieces: Taking damage grants the Templar Reckoning, increasing Thorns by 50% per stack, stacking 10 times and lasting 10 seconds. || 3 pieces: Reckoning also increases attack speed by 3% per stack. Thorns damage is dealt on hit. || 4 pieces: Reckoning increases Damage Reduction by 40% while active.	Physical Damage +100；Thorns +100		...And let them break themselves upon us.
+379	Reckoning's Safeguard	19	4	30	The Reckoning	2 pieces: Taking damage grants the Templar Reckoning, increasing Thorns by 50% per stack, stacking 10 times and lasting 10 seconds. || 3 pieces: Reckoning also increases attack speed by 3% per stack. Thorns damage is dealt on hit. || 4 pieces: Reckoning increases Damage Reduction by 40% while active.	Block Rate +100；Block Damage +100；Thorns +100		...And once again we shall triumph! Let them come...
+380	Spirit Visage	3	4	30	Spiritual Garb	2 pieces: Spirit Link now connects up to 6 foes to the host, and all foes affected take 20% increased damage from all sources. || 3 pieces: Soul Link now deals the damage in a 2 meter radius. When a Spirit Link host is struck, it is Weakened, taking 30% increased damage for 5 seconds. This effect stacks. In addition, a Soul Bomb will form over the host, releasing after 2 seconds to deal the total built up Lightning damage in a 3 meter radius as direct damage, triggering other on-hit effects. || 4 pieces: Spirit Link now also links with the Berserker, redirecting 40% of the damage received to all foes affected by Spirit Link.	Lightning Damage +100		A selected few of the Sky Lords received unusual blessings...
+381	Spirit Vest	2	4	30	Spiritual Garb	2 pieces: Spirit Link now connects up to 6 foes to the host, and all foes affected take 20% increased damage from all sources. || 3 pieces: Soul Link now deals the damage in a 2 meter radius. When a Spirit Link host is struck, it is Weakened, taking 30% increased damage for 5 seconds. This effect stacks. In addition, a Soul Bomb will form over the host, releasing after 2 seconds to deal the total built up Lightning damage in a 3 meter radius as direct damage, triggering other on-hit effects. || 4 pieces: Spirit Link now also links with the Berserker, redirecting 40% of the damage received to all foes affected by Spirit Link.	Lightning Damage +100；Effect Duration +100		...Blessings not typically associated with any of the Dragon Tribes...
+382	Spirit Fist	24	4	30	Spiritual Garb	2 pieces: Spirit Link now connects up to 6 foes to the host, and all foes affected take 20% increased damage from all sources. || 3 pieces: Soul Link now deals the damage in a 2 meter radius. When a Spirit Link host is struck, it is Weakened, taking 30% increased damage for 5 seconds. This effect stacks. In addition, a Soul Bomb will form over the host, releasing after 2 seconds to deal the total built up Lightning damage in a 3 meter radius as direct damage, triggering other on-hit effects. || 4 pieces: Spirit Link now also links with the Berserker, redirecting 40% of the damage received to all foes affected by Spirit Link.	Lightning Damage +100；Critical Hit Chance +100		...Making them very empathic, and exceedingly lethal.
+383	Spirit Carver	18	4	30	Spiritual Garb	2 pieces: Spirit Link now connects up to 6 foes to the host, and all foes affected take 20% increased damage from all sources. || 3 pieces: Soul Link now deals the damage in a 2 meter radius. When a Spirit Link host is struck, it is Weakened, taking 30% increased damage for 5 seconds. This effect stacks. In addition, a Soul Bomb will form over the host, releasing after 2 seconds to deal the total built up Lightning damage in a 3 meter radius as direct damage, triggering other on-hit effects. || 4 pieces: Spirit Link now also links with the Berserker, redirecting 40% of the damage received to all foes affected by Spirit Link.	Attack Speed +100；Reach +100		...The ability to connect with the Spirit, the very Soul of other beings...
+384	Northern Rage Helm	3	4	30	Northern Rage	2 pieces: +300% Rage Generation. || 3 pieces: Frost skills also apply Frostbound to foes, storing the damage dealt to the foe, and adds it to the next hit of Rage Release, multiplied by the damage percentage of Rage Release. Effect lasts for 5 seconds and stacks infinitely. || 4 pieces: Rage Release now grants the Berserker 40% Damage Reduction for 5 seconds when triggered.	Frost Damage +100		Here we chose to live in seclusion, and yet we are beset by foes at all sides...
+385	Northern Rage Hide	2	4	30	Northern Rage	2 pieces: +300% Rage Generation. || 3 pieces: Frost skills also apply Frostbound to foes, storing the damage dealt to the foe, and adds it to the next hit of Rage Release, multiplied by the damage percentage of Rage Release. Effect lasts for 5 seconds and stacks infinitely. || 4 pieces: Rage Release now grants the Berserker 40% Damage Reduction for 5 seconds when triggered.	Frost Damage +100；Minimum Rage +100		...We live here to learn to control our Rage, to coexist with others...
+386	Northern Rage Fists	24	4	30	Northern Rage	2 pieces: +300% Rage Generation. || 3 pieces: Frost skills also apply Frostbound to foes, storing the damage dealt to the foe, and adds it to the next hit of Rage Release, multiplied by the damage percentage of Rage Release. Effect lasts for 5 seconds and stacks infinitely. || 4 pieces: Rage Release now grants the Berserker 40% Damage Reduction for 5 seconds when triggered.	Frost Damage +100；Reach +100		...Destroy them. Release your Rage.
+387	Frostborn Heirloom	12	4	30			Frostborn Heirloom +100		An ancient relic from the Frostborn Dragon Tribe
+388	Everspring's Crown	3	4	30	Everspring Raiment	2 pieces: Pods stack infinitely, and Bloom is twice as likely to trigger || 3 pieces: Pods have an increased 20% chance to burst, and when bursting they spawn small twisters, dealing the same amount of damage per second, for 3 seconds. Bursts also empower twisters within their damage range, adding the burst damage to the twister's damage. In addition, all poison skills always apply 3 stacks of Pods per hit. || 4 pieces: The Warden gains 40% Damage Reduction.	Poison Damage +100		In a crown of roses, undying and beautiful...
+389	Everspring's Embrace	2	4	30	Everspring Raiment	2 pieces: Pods stack infinitely, and Bloom is twice as likely to trigger || 3 pieces: Pods have an increased 20% chance to burst, and when bursting they spawn small twisters, dealing the same amount of damage per second, for 3 seconds. Bursts also empower twisters within their damage range, adding the burst damage to the twister's damage. In addition, all poison skills always apply 3 stacks of Pods per hit. || 4 pieces: The Warden gains 40% Damage Reduction.	Poison Damage +100；Reach +100		...She strode across the fields and forests...
+390	Everspring's Breeze	22	4	30	Everspring Raiment	2 pieces: Pods stack infinitely, and Bloom is twice as likely to trigger || 3 pieces: Pods have an increased 20% chance to burst, and when bursting they spawn small twisters, dealing the same amount of damage per second, for 3 seconds. Bursts also empower twisters within their damage range, adding the burst damage to the twister's damage. In addition, all poison skills always apply 3 stacks of Pods per hit. || 4 pieces: The Warden gains 40% Damage Reduction.	Poison Damage +100；Health Regeneration +100		...As spring followed eternally in her wake.
+391	Everspring's Thorn	20	4	30	Everspring Raiment	2 pieces: Pods stack infinitely, and Bloom is twice as likely to trigger || 3 pieces: Pods have an increased 20% chance to burst, and when bursting they spawn small twisters, dealing the same amount of damage per second, for 3 seconds. Bursts also empower twisters within their damage range, adding the burst damage to the twister's damage. In addition, all poison skills always apply 3 stacks of Pods per hit. || 4 pieces: The Warden gains 40% Damage Reduction.	Damage +100；Effect Duration +100		...Pods popping, flowers blooming, nature perpetually renewed...
+392	Snowstorm Eye	3	4	30	Snowstorm Armor	2 pieces: Foes affected by Winter's Chill take 15% increased damage from Snow Blast. This effect stacks infinitely. || 3 pieces: When triggered, Snow Blast now also summons a Snow Ball which will hover above the target foe, building up damage based on the Snow Blast triggers. After 3 seconds, a pause in Snow Blast procs, or if the foe dies, the Snow Ball strikes the ground dealing 120% of the stored up damage to all foes within 7 meters. || 4 pieces: The Warden gains 40% damage reduction.	Frost Damage +100		Beset by the biting cold of the winter's chill...
+393	Snowstorm Grasp	2	4	30	Snowstorm Armor	2 pieces: Foes affected by Winter's Chill take 15% increased damage from Snow Blast. This effect stacks infinitely. || 3 pieces: When triggered, Snow Blast now also summons a Snow Ball which will hover above the target foe, building up damage based on the Snow Blast triggers. After 3 seconds, a pause in Snow Blast procs, or if the foe dies, the Snow Ball strikes the ground dealing 120% of the stored up damage to all foes within 7 meters. || 4 pieces: The Warden gains 40% damage reduction.	Frost Damage +100；Critical Hit Damage +100		...Barraged by bursts of snow and ice, a relentless assault of nature...
+394	Snowstorm Bite	22	4	30	Snowstorm Armor	2 pieces: Foes affected by Winter's Chill take 15% increased damage from Snow Blast. This effect stacks infinitely. || 3 pieces: When triggered, Snow Blast now also summons a Snow Ball which will hover above the target foe, building up damage based on the Snow Blast triggers. After 3 seconds, a pause in Snow Blast procs, or if the foe dies, the Snow Ball strikes the ground dealing 120% of the stored up damage to all foes within 7 meters. || 4 pieces: The Warden gains 40% damage reduction.	Frost Damage +100；Movement Speed +100		...The snow of the mountains coming down upon them.
+395	Winter's Coming	13	4	30			Winter's Coming +100；Mana Regeneration +100		
+396	Pouch	11	0	0			Slot +100	Expands your inventory space!	
+397	Satchel	11	1	0			Slot +100	Expands your inventory space!	
+398	Gear Bag	11	2	0			Slot +100	Expands your inventory space!	
+399	Backpack	11	3	0			Slot +100	Expands your inventory space!	
+400	Bottomless Bag	11	4	0			Slot +100	Expands your inventory space!	Actually has a bottom to keep things from falling out
+402	Moe's Fury	24	3	5			Moe's Fury +100		Pohx's curse
+403	Grasswalkers	14	3	1			Hurt Root +100		
+404	Escapists	14	3	1			Hurt Movement Speed +100		
+405	Kickers	14	3	1			Knockback +100		
+406	Sludge Treaders	14	3	1			Sludge Treads +100；Poison Damage +100		Yuck!
+407	Nightcap	3	3	1			Death Nova +100		One of the four mysterious masks...
+408	Lightcap	3	3	1			Holy Nova +100；Light Radius +100		One of the four mysterious masks...
+409	Blightcap	3	3	1			Hurt Poison +100		One of the four mysterious masks...
+410	Frightcap	3	3	1			Hurt Fear +100		One of the four mysterious masks...
+411	Mightcap	3	4	1			Mightcap +100		
+412	Heart of Fire	12	3	10			Burst +100		
+413	Nova	12	3	10			Frost Nova +100		
+414	Goreneck	12	4	10			Gib Regeneration +100；Gib Damage +100		
+415	Health Injector	4	4	100			Health Injection +100		
+416	Mana Injector	4	4	100			Mana Injection +100		
+417	Dragon Claw	18	3	1			Burst +100；Kill Explode +100		A small proof of a great heritage
+418	Claw	18	0	1			Damage +100		
+419	Arrows	20	0	1					
+420	Snowpiercer	20	4	30			Snowpiercer +100；Frost Damage +100		
+421	Nature's Barbs	20	4	30			Nature's Barbs +100；Thorns +100		
+422	Thunderpoint	20	4	30			Thunderpoint +100；Lightning Damage +100		
+423	Book of Destruction	17	4	15			Book of Destruction +100；Fire Damage +100		
+424	Book of Desecration	17	4	15			Book of Desecration +100；Shadow Damage +100		
+425	Firestone	4	3	1			Molten Orb +100；Frost Resistance +100		One of the six mysterious elemental stones...
+426	Froststone	4	3	1			Frost Orb +100；Fire Resistance +100		One of the six mysterious elemental stones...
+427	Thunderstone	4	3	1			Lightning Orb +100；Poison Resistance +100		One of the six mysterious elemental stones...
+428	Poisonstone	4	3	1			Poison Orb +100；Lightning Resistance +100		One of the six mysterious elemental stones...
+429	Shadowstone	4	3	1			Shadow Orb +100；Holy Resistance +100		One of the six mysterious elemental stones...
+430	Lightstone	4	3	1			Holy Orb +100；Shadow Resistance +100		One of the six mysterious elemental stones...
+431	Elementium Stone	4	4	1			Elementium Stone +100；Power All +100		
+432	Houndmaster's Vest	2	4	5			Movement Speed +5		
+433	Darkwalkers	14	4	15			The Darkwalkers +100		
+438	Lantern	4	0	1			Light Radius +100		
+439	Small Charm	4	0	1					
+440	Charm	4	0	5			Bonus Crystals +50		
+441	Ancient Charm	4	0	10			Physical Resistance +50		
+442	Cloak	4	0	1			Health Regeneration +100		
+443	Cape	4	0	10			Mana Regeneration +100		
+444	Leather Boots	14	0	1					
+445	Druid Boots	14	0	7					
+446	Ranger Boots	14	0	15					
+447	Plate Greaves	14	0	1					
+448	Silver Greaves	14	0	7					
+449	Gold Plate Greaves	14	0	15					
+450	Dark Slippers	14	0	1					
+451	Arcane Slippers	14	0	7					
+452	Mage Slippers	14	0	15					
+453	Fighter Boots	14	0	1					
+454	Bruiser Boots	14	0	7					
+455	Brawler Boots	14	0	15					
+456	Wooden Shield	19	0	1			Block Rate +100；Block Damage +100		
+457	Round Shield	19	0	7			Block Rate +100；Block Damage +100		
+458	Heater Shield	19	0	15			Block Rate +100；Block Damage +100		
+459	Knight Shield	19	0	25			Block Rate +100；Block Damage +100		
+460	Tower Shield	19	0	35			Block Rate +100；Block Damage +100		
+461	Book of Boils	17	4	20			Book of Boils +100；Poison Damage +100		
+462	Book of Duplus	17	4	20			Book of Duplus +100；Frost Damage +100		
+463	Tome	16	0	1					
+464	Tome of Wrath	16	4	30			Tome of Wrath +100；Lightning Damage +100		
+465	Tome of Vengeance	16	4	30			Tome of Vengeance +100；Companion Damage +100		
+466	Tome of Condemnation	16	4	30			Tome of Condemnation +100；Fire Damage +100		
+467	Tome of Redemption	16	4	30			Tome of Redemption +100；Holy Damage +100		
+468	Claws of Gluttony	18	4	11			Claws of Gluttony +100；Physical Damage +100		
+469	Amp Claw	18	4	15			Amp Claw +100；Lightning Damage +100		
+470	Wrath Claw	18	4	15			Wrath Claw +100；Fire Damage +100		
+471	Wyrmtooth	18	4	20			Wyrmtooth +100；Frost Damage +100		
+472	Bastion	19	3	5			Block Rate +100；Block Damage +100；Health +150		
+473	Reflector	19	3	5			Block Rate +100；Block Damage +100；Thorns +100；Resist All +100		
+474	Shrank's Vindicator	19	4	40			Vindicator +100；Block Rate +100；Block Damage +100		
+475	Brisk Darts	20	3	1			Attack Speed +100		
+476	Pain Bolts	20	3	10			Pain Bolts +100；Critical Hit Damage +100		
+477	Book of Gore	17	3	1			Kill Explode +300		
+478	Book of Vampiris	17	3	1			Vampire +300		
+479	Tome of Healing	16	3	5			Kill Healing +200；Healing from all sources +100		
+480	Tome of Defiance	16	3	5			Resist All +100；Damage +100		
+481	Obsidian Shield	19	3	1			Block Rate +100；Block Damage +100；Resist All +100		
+482	Flickerfang	4	3	1			Poison +100；Poison Damage +100		
+483	Anxiety	4	3	1			Vampire +100；Leech +100		
+484	Moreq's Cape	4	3	1			Shadow Resistance +100；Death Nova +100		It's torn
+485	Brackenbow	22	3	1			Critical Hit Damage +100；Attack Speed +100		
+486	Rosepack	11	3	1			Slot +100		
+487	Bewts	14	3	1			Hurt Slow +100；Hurt Movement Speed +100		
+488	Foul Schematics	4	3	1			Effect Duration +100；Cooldown Reduction +100；Pickup Radius +100		
+489	The Bugfix	4	3	1			Arachnid Slaying +100；Fire Damage +100		
+490	Gilrad's Insight	12	3	1			Effect Duration +100；Cooldown Reduction +100		
+491	Blessed Mantle	4	3	1			Holy Damage +100；Holy Smite +100		
+492	Thunderstompers	14	3	1			Lightning Damage +100；Hurt Movement Speed +100		
+493	The Darkstaff	23	3	1			Shadow Damage +100；Kill Explode +100		
+494	Thief's Hideaway	4	3	1	Thief's Gamble	2 pieces: Picking up Crystals increases Movement Speed by 2% for 5 seconds. Stacks 20 times.	Pickup Radius +100		
+495	Thief's Getaway	14	3	1	Thief's Gamble	2 pieces: Picking up Crystals increases Movement Speed by 2% for 5 seconds. Stacks 20 times.	Movement Speed +100		
+496	Obligation	12	3	1	Master's Command	2 pieces: All companions become Elite, granting them an additional special attack, multiplying their base health by 2, and their base damage by 5. In addition, the Companion Damage stat is 25% more effective.	Companion Damage +200		
+497	Union	13	3	1	Master's Command	2 pieces: All companions become Elite, granting them an additional special attack, multiplying their base health by 2, and their base damage by 5. In addition, the Companion Damage stat is 25% more effective.	Companion Health +200		
+498	Hoard	12	3	1	The Harvest	2 pieces: +50% Pickup Strength and Pickup Radius.	Vampire +100		
+499	Reap	13	3	1	The Harvest	2 pieces: +50% Pickup Strength and Pickup Radius.	Leech +100		
+500	Porthos	12	4	100	All For One	2 pieces: All your bonus Damage Element stats are added to the Damage Element of the skill in your first skill slot.	Power All +100		
+501	Aramis	13	4	100	All For One	2 pieces: All your bonus Damage Element stats are added to the Damage Element of the skill in your first skill slot.	Power All +100		
+502	Athos	12	4	100	One For All	2 pieces: Your highest Resistance stat, multiplied by 3, is now added to all Damage Element stats.	Critical Hit Damage +100		
+503	D'Artagnan	13	4	100	One For All	2 pieces: Your highest Resistance stat, multiplied by 3, is now added to all Damage Element stats.	Vampire +100		
+504	Moon	12	4	1	Sun & Moon	2 pieces: When casting a Frost skill, bonus Fire damage is multiplied by 3. When casting a Fire skill, bonus Frost damage is multiplied by 3. This effect lasts 7 seconds.	Frost Damage +100		
+505	Sun	13	4	1	Sun & Moon	2 pieces: When casting a Frost skill, bonus Fire damage is multiplied by 3. When casting a Fire skill, bonus Frost damage is multiplied by 3. This effect lasts 7 seconds.	Fire Damage +100		
+506	Retaliator's Choker	12	4	1	Furious Retaliation	2 pieces: Adds 50% of your Maximum Health to Thorns. || 3 pieces: Adds 30% of your damage to Thorns. || 4 pieces: Periodically taunts all nearby foes.	Health +100		
+507	Retaliator's Bond	13	4	1	Furious Retaliation	2 pieces: Adds 50% of your Maximum Health to Thorns. || 3 pieces: Adds 30% of your damage to Thorns. || 4 pieces: Periodically taunts all nearby foes.	Movement Speed +100		
+508	Retaliator's Cloak	4	4	1	Furious Retaliation	2 pieces: Adds 50% of your Maximum Health to Thorns. || 3 pieces: Adds 30% of your damage to Thorns. || 4 pieces: Periodically taunts all nearby foes.	Health Regeneration +100		
+509	Retaliator's Striders	14	4	1	Furious Retaliation	2 pieces: Adds 50% of your Maximum Health to Thorns. || 3 pieces: Adds 30% of your damage to Thorns. || 4 pieces: Periodically taunts all nearby foes.	Thorns +100		
+510	Summoner's Hood	3	4	1	Summoner's Garb	2 pieces: +250% Companion Health & Companion Damage. || 3 pieces: +50% to all Damage Elements per active Companion skill.	Companion Damage +100		
+511	Summoner's Robe	2	4	1	Summoner's Garb	2 pieces: +250% Companion Health & Companion Damage. || 3 pieces: +50% to all Damage Elements per active Companion skill.	Companion Health +100		
+512	Summoner's Charm	4	4	1	Summoner's Garb	2 pieces: +250% Companion Health & Companion Damage. || 3 pieces: +50% to all Damage Elements per active Companion skill.	Companion Damage +100		
+513	Summoner's Footwear	14	4	1	Summoner's Garb	2 pieces: +250% Companion Health & Companion Damage. || 3 pieces: +50% to all Damage Elements per active Companion skill.	Companion Health +100		
+514	Heartstone	4	4	100			Heartstone +100；Health Regeneration +100		
+515	Boomring	13	4	100			Boomring +100；Reach +100		
+516	Death Choker	12	4	100			Choker +100；Pickup Strength +100		
+517	Pathmakers	14	4	100			Pathmakers +100；Movement Speed +100		
+518	Extra-Ordinary Cap	3	4	100			Extra-Ordinary +100；Power All +100		Not that ordinary, after all.
+519	Jeopardy	13	4	100			Jeopardy +100；Enrage +100		
+520	Elementium Armor	2	4	100			Elementium +100；Health +100		Forged in ancient times with forgotten knowledge
+521	Phantoma	21	4	100			Phantom +100；Damage +100		
+522	Face Breakers	24	4	100			Face Breakers +100；Critical Hit Chance +100		
+523	Death Speaker	23	4	100			Death Speaker +100；Power All +100		
+524	Harp	22	4	100			Harp +100；Reach +100		
+525	Hurtblocker	19	4	100			Block Damage +100；Block Rate +100；Hurtblocker +100；Resist All +100		
+526	Dodgeclaw	18	4	100			Dodgeclaw +100；Evasion +100		
+527	Book of Meteora	17	4	100			Meteora +100；Attack Speed +100		Easier to run
+528	Tumblespike	20	4	100			Tumblespike +100；Movement Speed +100		
+529	Fleetstriders	14	4	100			Fleetstride +100；Evasion +100		These boots were made for walkin'
+530	Elixir of Advanced Anomaly	31	2	1				Increases your Anomaly Level by up to 5 levels, but will not exceed your current record. Must be used in Tinkas Domain.	A relic of the past
+531	Elixir of Reversed Anomaly	31	2	1				Reduces your Anomaly Level by 5 levels. Must be used in Tinkas Domain.	A relic of the past
+532	Elixir of Scrambled Anomaly	31	2	1				Scrambles your Anomaly layouts, generating a fresh set of levels. Does not affect your progress. Must be used in Tinkas Domain.	A relic of the past
+535	Soulpurger's Crown	3	4	30	Soulpurger's Regalia	2 pieces: Foes struck by Expulsion are set on fire, dealing 50% of the damage dealt per second, for 7 seconds. The burn stacks infinitely. || 3 pieces: Expulsion now has a 100% chance to trigger, and each trigger of Expulsion adds Radiance to the Templar, increasing attack speed and movement speed by 5%, stacking up to 10 times. Effect lasts 5 seconds. || 4 pieces: Radiance adds 40% Damage Reduction.	Holy Damage +100		Nearly overwhelmed by the corrupted, they fell into formation around the priests, deep in prayer...
+536	Soulpurger's Garment	2	4	30	Soulpurger's Regalia	2 pieces: Foes struck by Expulsion are set on fire, dealing 50% of the damage dealt per second, for 7 seconds. The burn stacks infinitely. || 3 pieces: Expulsion now has a 100% chance to trigger, and each trigger of Expulsion adds Radiance to the Templar, increasing attack speed and movement speed by 5%, stacking up to 10 times. Effect lasts 5 seconds. || 4 pieces: Radiance adds 40% Damage Reduction.	Holy Damage +100；Overpower +100		...Zealously, they chanted, as light began to pierce the blackened sky, clearing the unnatural darkness around them...
+537	Soulpurger's Blade	21	4	30	Soulpurger's Regalia	2 pieces: Foes struck by Expulsion are set on fire, dealing 50% of the damage dealt per second, for 7 seconds. The burn stacks infinitely. || 3 pieces: Expulsion now has a 100% chance to trigger, and each trigger of Expulsion adds Radiance to the Templar, increasing attack speed and movement speed by 5%, stacking up to 10 times. Effect lasts 5 seconds. || 4 pieces: Radiance adds 40% Damage Reduction.	Holy Damage +100；Reach +100		...Night turned into day as hundreds of screams echoed in the light; their souls torn from corrupted husks. They had been purged.
+538	Soulpurger's Aegis	19	4	30	Soulpurger's Regalia	2 pieces: Foes struck by Expulsion are set on fire, dealing 50% of the damage dealt per second, for 7 seconds. The burn stacks infinitely. || 3 pieces: Expulsion now has a 100% chance to trigger, and each trigger of Expulsion adds Radiance to the Templar, increasing attack speed and movement speed by 5%, stacking up to 10 times. Effect lasts 5 seconds. || 4 pieces: Radiance adds 40% Damage Reduction.	Block Rate +100；Block Damage +100；Thorns +100		...The Templars' weapons now brimmed with light and holy energy, and upon striking their foes, enormous blasts of pure light erupted...
+539	Thundering Will	3	4	30	The Thundering Army	2 pieces: Summons permanent Soul Replications and a permanent Soul Avatar. Their base health and damage is doubled. || 3 pieces: Each hit by these companions weaken the foe, increasing the damage they take by 25%, stacking infinitely. || 4 pieces: 40% of the damage taken by the Templar is redirected and shared evenly between any active Soul Avatar and Soul Replicas.	Lightning Damage +100		Alone, she stood among the bodies of her fallen sisters, surrounded by unholy demons...
+540	Thundering Bastion	2	4	30	The Thundering Army	2 pieces: Summons permanent Soul Replications and a permanent Soul Avatar. Their base health and damage is doubled. || 3 pieces: Each hit by these companions weaken the foe, increasing the damage they take by 25%, stacking infinitely. || 4 pieces: 40% of the damage taken by the Templar is redirected and shared evenly between any active Soul Avatar and Soul Replicas.	Lightning Damage +100；Companion Health +100		...Facing a certain defeat, she was left with only one option, and raised her blade towards the sky...
+541	Thundering Charge	21	4	30	The Thundering Army	2 pieces: Summons permanent Soul Replications and a permanent Soul Avatar. Their base health and damage is doubled. || 3 pieces: Each hit by these companions weaken the foe, increasing the damage they take by 25%, stacking infinitely. || 4 pieces: 40% of the damage taken by the Templar is redirected and shared evenly between any active Soul Avatar and Soul Replicas.	Lightning Damage +100；Companion Damage +100		...Empowered, she shouted: Rise, sisters, and purge this land with righteous thunder!
+542	Thundering Guard	19	4	30	The Thundering Army	2 pieces: Summons permanent Soul Replications and a permanent Soul Avatar. Their base health and damage is doubled. || 3 pieces: Each hit by these companions weaken the foe, increasing the damage they take by 25%, stacking infinitely. || 4 pieces: 40% of the damage taken by the Templar is redirected and shared evenly between any active Soul Avatar and Soul Replicas.	Block Rate +100；Block Damage +100；Companion Health +100		...Thunder rumbled in the skies above, and cracked with a deafening boom as it struck her raised blade...
+543	War God's Crown	3	4	30	War God Armor	2 pieces: Burning Conviction now stacks infinitely, and slows foes by 30%. || 3 pieces: Foes affected by Burning Conviction receive a burst of fire damage when hit, dealing damage equal to 30% of the total remaining damage of Burning Conviction. || 4 pieces: +40% Damage Reduction.	Fire Damage +100		As the ember of our conviction chars our enemies' resolve...
+544	War God's Plate	2	4	30	War God Armor	2 pieces: Burning Conviction now stacks infinitely, and slows foes by 30%. || 3 pieces: Foes affected by Burning Conviction receive a burst of fire damage when hit, dealing damage equal to 30% of the total remaining damage of Burning Conviction. || 4 pieces: +40% Damage Reduction.	Fire Damage +100；Mana Regeneration +100		...None can stand against our burning might...
+545	War God's Blade	21	4	30	War God Armor	2 pieces: Burning Conviction now stacks infinitely, and slows foes by 30%. || 3 pieces: Foes affected by Burning Conviction receive a burst of fire damage when hit, dealing damage equal to 30% of the total remaining damage of Burning Conviction. || 4 pieces: +40% Damage Reduction.	Fire Damage +100；Overpower +100		...As the fires of war burn brighter than ever before.
+546	War God's Opus	16	4	30	War God Armor	2 pieces: Burning Conviction now stacks infinitely, and slows foes by 30%. || 3 pieces: Foes affected by Burning Conviction receive a burst of fire damage when hit, dealing damage equal to 30% of the total remaining damage of Burning Conviction. || 4 pieces: +40% Damage Reduction.	Fire Damage +100；Attack Speed +100		...And we shall find great glory...
+547	Valkyrie Winged Helmet	3	4	30	Valkyrie Battlegear	2 pieces: Sword skills attack with 100% increased attack speed, and Sharp Steel now stacks infinitely. || 3 pieces: Phantom Shield always triggers, and Shield skills have their base damage increased by the Templar's block chance. In addition, Sharp Steel deals damage in a 3 meter radius on each tick. || 4 pieces: +30% Damage Reduction, +10% Block Chance, +10% Damage Blocked.	Physical Damage +100		Sisters! We are once again rallied to war!
+548	Valkyrie Battleplate	2	4	30	Valkyrie Battlegear	2 pieces: Sword skills attack with 100% increased attack speed, and Sharp Steel now stacks infinitely. || 3 pieces: Phantom Shield always triggers, and Shield skills have their base damage increased by the Templar's block chance. In addition, Sharp Steel deals damage in a 3 meter radius on each tick. || 4 pieces: +30% Damage Reduction, +10% Block Chance, +10% Damage Blocked.	Physical Damage +100；Attack Speed +100		...For we are the quickest of blades...
+549	Valkyrie Blade	21	4	30	Valkyrie Battlegear	2 pieces: Sword skills attack with 100% increased attack speed, and Sharp Steel now stacks infinitely. || 3 pieces: Phantom Shield always triggers, and Shield skills have their base damage increased by the Templar's block chance. In addition, Sharp Steel deals damage in a 3 meter radius on each tick. || 4 pieces: +30% Damage Reduction, +10% Block Chance, +10% Damage Blocked.	Physical Damage +100；Bleed Damage +100		...We are the Valkyrie!
+550	Valkyrie Safeguard	19	4	30	Valkyrie Battlegear	2 pieces: Sword skills attack with 100% increased attack speed, and Sharp Steel now stacks infinitely. || 3 pieces: Phantom Shield always triggers, and Shield skills have their base damage increased by the Templar's block chance. In addition, Sharp Steel deals damage in a 3 meter radius on each tick. || 4 pieces: +30% Damage Reduction, +10% Block Chance, +10% Damage Blocked.	Block Rate +100；Block Damage +100；Bleed Damage +100		...The strongest of shields...
+552	Cataclysmic Helm	3	4	30	Cataclysmic Battlegear	2 pieces: Quake has 100% chance to trigger, and all Stone Skills deal 30% increased damage. || 3 pieces: Stalagmites instead form in a nova around the Berserker, releasing after 2 seconds to deal 300% of the total built up damage of all Stalagmites. Each hit of Quake increases the damage the Stalagmite nova deals by 15% to that target. || 4 pieces: All Stone Skills grants the Berserker Earth Ward for 10 seconds. Earth Ward lowers damage taken by 40%.	Physical Damage +100		As the night became day, and the ground quaked...
+553	Cataclysmic Armor	2	4	30	Cataclysmic Battlegear	2 pieces: Quake has 100% chance to trigger, and all Stone Skills deal 30% increased damage. || 3 pieces: Stalagmites instead form in a nova around the Berserker, releasing after 2 seconds to deal 300% of the total built up damage of all Stalagmites. Each hit of Quake increases the damage the Stalagmite nova deals by 15% to that target. || 4 pieces: All Stone Skills grants the Berserker Earth Ward for 10 seconds. Earth Ward lowers damage taken by 40%.	Physical Damage +100；Reach +100		...As the Dragons took to the skies, and vanished...
+554	Cataclysmic Fists	24	4	30	Cataclysmic Battlegear	2 pieces: Quake has 100% chance to trigger, and all Stone Skills deal 30% increased damage. || 3 pieces: Stalagmites instead form in a nova around the Berserker, releasing after 2 seconds to deal 300% of the total built up damage of all Stalagmites. Each hit of Quake increases the damage the Stalagmite nova deals by 15% to that target. || 4 pieces: All Stone Skills grants the Berserker Earth Ward for 10 seconds. Earth Ward lowers damage taken by 40%.	Physical Damage +100；Overpower +100		...And what answers he found in the depths of the Caldera, he took to his grave.
+555	Cataclysmic Claws	18	4	30	Cataclysmic Battlegear	2 pieces: Quake has 100% chance to trigger, and all Stone Skills deal 30% increased damage. || 3 pieces: Stalagmites instead form in a nova around the Berserker, releasing after 2 seconds to deal 300% of the total built up damage of all Stalagmites. Each hit of Quake increases the damage the Stalagmite nova deals by 15% to that target. || 4 pieces: All Stone Skills grants the Berserker Earth Ward for 10 seconds. Earth Ward lowers damage taken by 40%.	Attack Speed +100；Critical Hit Chance +100		...Balgar left his sacred duty to guard their Temple, in search of answers...
+556	Bloodsoaked Ripper	18	4	30	Bloodsoaked Garb	2 pieces: Internal Hemorrhage now stacks infinitely, and Bloodbath increases all Bleed Damage by 15% per stack. || 3 pieces: Internal Hemorrhage is twice as effective when applied by non-Stone skills. Foes who die under the effect of Internal Hemorrhage erupt in an explosion of blood, dealing 250% of the total remaining damage of the effect to all foes within 3 meters. In addition, Internal Hemorrhage deals damage in a 3 meter radius on each tick. || 4 pieces: Bloodbath reduces damage taken by 40% while active.	Attack Speed +100；Bleed Damage +100		...Only endless rage and slaughter, an eternal melee...
+557	Skysoul Helmet	3	4	30	Skysoul Fragments	2 pieces: Dragon Soul applies a debuff dealing 200% of the damage dealt as damage per second for 7 seconds to all foes struck, stacking infinitely. || 3 pieces: Dragon Spirit and Dragon Soul have 100% chance to trigger and Dragon's Grace now deals damage in a 2 meter radius, and applies the damaging debuff. Dragon Soul also deals the total stacked up damage of the damaging debuff in a 2 meter radius upon impact with its target. || 4 pieces: Dragon Spirit adds 40% Damage Reduction while active.	Lightning Damage +100		Suddenly, the Sky Lords, who had sailed on the clouds for generations, were cast to the ground...
+558	Skysoul Armor	2	4	30	Skysoul Fragments	2 pieces: Dragon Soul applies a debuff dealing 200% of the damage dealt as damage per second for 7 seconds to all foes struck, stacking infinitely. || 3 pieces: Dragon Spirit and Dragon Soul have 100% chance to trigger and Dragon's Grace now deals damage in a 2 meter radius, and applies the damaging debuff. Dragon Soul also deals the total stacked up damage of the damaging debuff in a 2 meter radius upon impact with its target. || 4 pieces: Dragon Spirit adds 40% Damage Reduction while active.	Lightning Damage +100；Overpower +100		...The great Dragons of the sky all rose together, soaring far above the highest clouds...
+559	Skysoul Pounders	24	4	30	Skysoul Fragments	2 pieces: Dragon Soul applies a debuff dealing 200% of the damage dealt as damage per second for 7 seconds to all foes struck, stacking infinitely. || 3 pieces: Dragon Spirit and Dragon Soul have 100% chance to trigger and Dragon's Grace now deals damage in a 2 meter radius, and applies the damaging debuff. Dragon Soul also deals the total stacked up damage of the damaging debuff in a 2 meter radius upon impact with its target. || 4 pieces: Dragon Spirit adds 40% Damage Reduction while active.	Lightning Damage +100；Reach +100		...And one day, they shall return.
+560	Skysoul Claws	18	4	30	Skysoul Fragments	2 pieces: Dragon Soul applies a debuff dealing 200% of the damage dealt as damage per second for 7 seconds to all foes struck, stacking infinitely. || 3 pieces: Dragon Spirit and Dragon Soul have 100% chance to trigger and Dragon's Grace now deals damage in a 2 meter radius, and applies the damaging debuff. Dragon Soul also deals the total stacked up damage of the damaging debuff in a 2 meter radius upon impact with its target. || 4 pieces: Dragon Spirit adds 40% Damage Reduction while active.	Attack Speed +100；Movement Speed +100		..Away into oblivion. Quickly, quietly, and without warning, they all disappeared...
+561	Dragonfire Claws	18	4	30	Dragonfire Garb	2 pieces: Explosive Manoeuvres always triggers on hit, and Destructive Manoeuvres deal 200% increased damage. || 3 pieces: Explosive Manoeuvres and Destructive Manoeuvres adds Rampage to the Berserker when triggered. Rampage stacks up to 20 times and increases the damage of Explosive Manoeuvres by 10% per stack for 5 seconds. || 4 pieces: Rampage adds 40% Damage Reduction while active.	Attack Speed +100；Reach +100		...We are not Demons. We are what Demons fear...
+562	Volcanic Visage	3	4	30	Volcanic Garb	2 pieces: Molten Veins has a 2 meter wider radius and is now also triggered on attacks, and Lava Blood now stacks infinitely. || 3 pieces: Thorns damage is increased by 10% for each point of Rage, and Lava Blood has 100% chance to trigger. || 4 pieces: Every 3 points of Rage adds 1% Damage Reduction to the Berserker.	Fire Damage +100		The blessings of our Dragon Tribe are many...
+563	Volcanic Armor	2	4	30	Volcanic Garb	2 pieces: Molten Veins has a 2 meter wider radius and is now also triggered on attacks, and Lava Blood now stacks infinitely. || 3 pieces: Thorns damage is increased by 10% for each point of Rage, and Lava Blood has 100% chance to trigger. || 4 pieces: Every 3 points of Rage adds 1% Damage Reduction to the Berserker.	Fire Damage +100；Rage Generation +100		...But this unsatiable, unbridled Rage...
+564	Volcanic Fists	24	4	30	Volcanic Garb	2 pieces: Molten Veins has a 2 meter wider radius and is now also triggered on attacks, and Lava Blood now stacks infinitely. || 3 pieces: Thorns damage is increased by 10% for each point of Rage, and Lava Blood has 100% chance to trigger. || 4 pieces: Every 3 points of Rage adds 1% Damage Reduction to the Berserker.	Fire Damage +100；Thorns +100		...It is a curse of unbearable pain.
+565	Volcanic Claws	18	4	30	Volcanic Garb	2 pieces: Molten Veins has a 2 meter wider radius and is now also triggered on attacks, and Lava Blood now stacks infinitely. || 3 pieces: Thorns damage is increased by 10% for each point of Rage, and Lava Blood has 100% chance to trigger. || 4 pieces: Every 3 points of Rage adds 1% Damage Reduction to the Berserker.	Attack Speed +100；Minimum Rage +100		...A Rage which turns the blood in our veins into molten magma...
+566	Northern Rage Claws	18	4	30	Northern Rage	2 pieces: +300% Rage Generation. || 3 pieces: Frost skills also apply Frostbound to foes, storing the damage dealt to the foe, and adds it to the next hit of Rage Release, multiplied by the damage percentage of Rage Release. Effect lasts for 5 seconds and stacks infinitely. || 4 pieces: Rage Release now grants the Berserker 40% Damage Reduction for 5 seconds when triggered.	Attack Speed +100；Rage Generation +100		...Unfortunately, there is now only one path left...
+567	Frostwyrm Visage	3	4	30	Gust of the Frost Wyrms	2 pieces: Frost Winds has 100% chance to trigger, and Frostbite stacks infinitely. || 3 pieces: The maximum amount of active Frost Winds is increased by 10. Each time Frostbite deals damage, it spawns a spiraling Frost Wyrm that damages all it touches. || 4 pieces: Frost Winds adds 40% Damage Reduction to the Berserker when triggered. Effect lasts 5 seconds.	Frost Damage +100		We are the Frostborn, and our home is here in the cold mountains of the great north. However...
+568	Frostwyrm Armor	2	4	30	Gust of the Frost Wyrms	2 pieces: Frost Winds has 100% chance to trigger, and Frostbite stacks infinitely. || 3 pieces: The maximum amount of active Frost Winds is increased by 10. Each time Frostbite deals damage, it spawns a spiraling Frost Wyrm that damages all it touches. || 4 pieces: Frost Winds adds 40% Damage Reduction to the Berserker when triggered. Effect lasts 5 seconds.	Frost Damage +100；Effect Duration +100		...Be it that we are in the green fields and deep marshes of the west...
+569	Frostwyrm Fists	24	4	30	Gust of the Frost Wyrms	2 pieces: Frost Winds has 100% chance to trigger, and Frostbite stacks infinitely. || 3 pieces: The maximum amount of active Frost Winds is increased by 10. Each time Frostbite deals damage, it spawns a spiraling Frost Wyrm that damages all it touches. || 4 pieces: Frost Winds adds 40% Damage Reduction to the Berserker when triggered. Effect lasts 5 seconds.	Frost Damage +100；Attack Speed +100		...The great forests of the Elves, or the desert dunes of our Guardian kin...
+570	Frostwyrm Claw	18	4	30	Gust of the Frost Wyrms	2 pieces: Frost Winds has 100% chance to trigger, and Frostbite stacks infinitely. || 3 pieces: The maximum amount of active Frost Winds is increased by 10. Each time Frostbite deals damage, it spawns a spiraling Frost Wyrm that damages all it touches. || 4 pieces: Frost Winds adds 40% Damage Reduction to the Berserker when triggered. Effect lasts 5 seconds.	Attack Speed +100；Minimum Rage +100		...The winds of the Frost Wyrms are always at our backs.
+571	Amulet of Despair	12	4	100			Despair +100；Hurt Slow +100		
+572	Quadruplets	4	4	100			Quadruplets +100；Power All +100		
+573	Skull Mask	3	4	100			Skull Mask +100；Damage +100		
+574	Weyrick's Crown	3	4	100			Weyrick's Crown +100；Gem Strength +100		
+575	Royal Armor	2	4	100			Royal Armor +100；Vampire +100		
+576	Windcaller's Guise	3	4	30	Windcaller's Regalia	2 pieces: All Physical skills spawn small Whirlwinds on the foe on hit. The Whirlwinds deal equal damage to the skill that triggered them, per second, and lasts 3 seconds. 2 meter damage radius. If Whirlwinds collide they will merge, refreshing their duration and combining their damage. When a Whirlwind is about to expire it will automatically seek out other Whirlwinds to merge with. || 3 pieces: Whirlwinds now last 7 seconds and are twice as strong. Windwalker (Ultimate) now lasts until death, and will cast Gale rank 5 every 5 seconds. Whirlwinds will now strike nearby foes with Pods if it passes through a Toxic Storm, Hail if it passes through a Hail Storm, and Lightning Rod if it passes through a Thunder Storm - if you have those skills. || 4 pieces: The Warden gains 40% Damage Reduction.	Physical Damage +100		With as little as a whisper, she strode effortlessly across the field...
+577	Windcaller's Armor	2	4	30	Windcaller's Regalia	2 pieces: All Physical skills spawn small Whirlwinds on the foe on hit. The Whirlwinds deal equal damage to the skill that triggered them, per second, and lasts 3 seconds. 2 meter damage radius. If Whirlwinds collide they will merge, refreshing their duration and combining their damage. When a Whirlwind is about to expire it will automatically seek out other Whirlwinds to merge with. || 3 pieces: Whirlwinds now last 7 seconds and are twice as strong. Windwalker (Ultimate) now lasts until death, and will cast Gale rank 5 every 5 seconds. Whirlwinds will now strike nearby foes with Pods if it passes through a Toxic Storm, Hail if it passes through a Hail Storm, and Lightning Rod if it passes through a Thunder Storm - if you have those skills. || 4 pieces: The Warden gains 40% Damage Reduction.	Physical Damage +100；Reach +100		...Gusts of wind emerging all around, spiraling and enveloping her...
+578	Windcaller's Gust	22	4	30	Windcaller's Regalia	2 pieces: All Physical skills spawn small Whirlwinds on the foe on hit. The Whirlwinds deal equal damage to the skill that triggered them, per second, and lasts 3 seconds. 2 meter damage radius. If Whirlwinds collide they will merge, refreshing their duration and combining their damage. When a Whirlwind is about to expire it will automatically seek out other Whirlwinds to merge with. || 3 pieces: Whirlwinds now last 7 seconds and are twice as strong. Windwalker (Ultimate) now lasts until death, and will cast Gale rank 5 every 5 seconds. Whirlwinds will now strike nearby foes with Pods if it passes through a Toxic Storm, Hail if it passes through a Hail Storm, and Lightning Rod if it passes through a Thunder Storm - if you have those skills. || 4 pieces: The Warden gains 40% Damage Reduction.	Physical Damage +100；Attack Speed +100		...Creating a raging wind of catastrophic proportions.
+579	Windcaller's Needle	20	4	30	Windcaller's Regalia	2 pieces: All Physical skills spawn small Whirlwinds on the foe on hit. The Whirlwinds deal equal damage to the skill that triggered them, per second, and lasts 3 seconds. 2 meter damage radius. If Whirlwinds collide they will merge, refreshing their duration and combining their damage. When a Whirlwind is about to expire it will automatically seek out other Whirlwinds to merge with. || 3 pieces: Whirlwinds now last 7 seconds and are twice as strong. Windwalker (Ultimate) now lasts until death, and will cast Gale rank 5 every 5 seconds. Whirlwinds will now strike nearby foes with Pods if it passes through a Toxic Storm, Hail if it passes through a Hail Storm, and Lightning Rod if it passes through a Thunder Storm - if you have those skills. || 4 pieces: The Warden gains 40% Damage Reduction.	Attack Speed +100；Overpower +100		...The whisper quickly turning into a howl, as the gusts collide...
+580	Stormcaller's Shock	20	4	30	Stormcaller's Regalia	2 pieces: Lightning Rod applies a burn to foes struck, dealing the same amount of damage per second, for 5 seconds. This burn stacks. || 3 pieces: When Static gains a charge, it considers the total remaining Lightning Rod burn damage on the foe as part of the triggering skill. Lightning Rod and Static also gain an additional 40% chance to trigger. || 4 pieces: The Warden gains 40% Damage Reduction.	Attack Speed +100；Movement Speed +100		...And so the Druid rose, let out a sad sigh and looked to his fellows. He spoke:...
+581	Wispmother's Crown	3	4	30	Armor of The Wispmother	2 pieces: Lightning skills apply Wisp Spark to foes, increasing the damage they take from Wisps by 5% of the damage percentage of the used skill, and makes the Wisps target the foe. Wisp Spark both lasts and stacks infinitely. || 3 pieces: Spawns an additional 3 Wisps, and the Wisp's Chain Lightning attack is replaced with Thunder Orb, dealing increased damage. || 4 pieces: The Warden gains 40% Damage Reduction.	Lightning Damage +100		As orbs of lightning emerged around the soldiers...
+582	Wispmother's Gown	2	4	30	Armor of The Wispmother	2 pieces: Lightning skills apply Wisp Spark to foes, increasing the damage they take from Wisps by 5% of the damage percentage of the used skill, and makes the Wisps target the foe. Wisp Spark both lasts and stacks infinitely. || 3 pieces: Spawns an additional 3 Wisps, and the Wisp's Chain Lightning attack is replaced with Thunder Orb, dealing increased damage. || 4 pieces: The Warden gains 40% Damage Reduction.	Lightning Damage +100；Companion Damage +100		...Lightning struck and chained between their metal clad bodies...
+583	Wispmother's Bow	22	4	30	Armor of The Wispmother	2 pieces: Lightning skills apply Wisp Spark to foes, increasing the damage they take from Wisps by 5% of the damage percentage of the used skill, and makes the Wisps target the foe. Wisp Spark both lasts and stacks infinitely. || 3 pieces: Spawns an additional 3 Wisps, and the Wisp's Chain Lightning attack is replaced with Thunder Orb, dealing increased damage. || 4 pieces: The Warden gains 40% Damage Reduction.	Lightning Damage +100；Effect Duration +100		...The Wisps followed her every command.
+584	Wispmother's Arrow	20	4	30	Armor of The Wispmother	2 pieces: Lightning skills apply Wisp Spark to foes, increasing the damage they take from Wisps by 5% of the damage percentage of the used skill, and makes the Wisps target the foe. Wisp Spark both lasts and stacks infinitely. || 3 pieces: Spawns an additional 3 Wisps, and the Wisp's Chain Lightning attack is replaced with Thunder Orb, dealing increased damage. || 4 pieces: The Warden gains 40% Damage Reduction.	Attack Speed +100；Companion Health +100		...The orbs moving and attacking with ferocity, as if they were alive...
+585	Shroom Tender's Hood	3	4	30	Shroom Tender's Garb	2 pieces: Spores always trigger on cast, and all mushrooms spawned from Spores are twice as strong. || 3 pieces: Mushrooms now grow from each foe hit by the Spores. Mushrooms now also weaken nearby foes when popping, causing them to take 10% increased damage from all mushrooms. This effect stacks infinitely. Mushrooms empowered by Sporelings adds three additional stacks per empowerment. || 4 pieces: The Warden gains 40% Damage Reduction.	Poison Damage +100		From spore to sky-reaching stems, she tended to the shrooms...
+586	Shroom Tender's Armor	2	4	30	Shroom Tender's Garb	2 pieces: Spores always trigger on cast, and all mushrooms spawned from Spores are twice as strong. || 3 pieces: Mushrooms now grow from each foe hit by the Spores. Mushrooms now also weaken nearby foes when popping, causing them to take 10% increased damage from all mushrooms. This effect stacks infinitely. Mushrooms empowered by Sporelings adds three additional stacks per empowerment. || 4 pieces: The Warden gains 40% Damage Reduction.	Poison Damage +100；Mana Regeneration +100		...Walking in the shade beneath their caps...
+587	Shroom Tender's Bow	22	4	30	Shroom Tender's Garb	2 pieces: Spores always trigger on cast, and all mushrooms spawned from Spores are twice as strong. || 3 pieces: Mushrooms now grow from each foe hit by the Spores. Mushrooms now also weaken nearby foes when popping, causing them to take 10% increased damage from all mushrooms. This effect stacks infinitely. Mushrooms empowered by Sporelings adds three additional stacks per empowerment. || 4 pieces: The Warden gains 40% Damage Reduction.	Poison Damage +100；Attack Speed +100		...And anyone who disturbed it would meet a terrible fate.
+588	Shroom Tender's Arrow	20	4	30	Shroom Tender's Garb	2 pieces: Spores always trigger on cast, and all mushrooms spawned from Spores are twice as strong. || 3 pieces: Mushrooms now grow from each foe hit by the Spores. Mushrooms now also weaken nearby foes when popping, causing them to take 10% increased damage from all mushrooms. This effect stacks infinitely. Mushrooms empowered by Sporelings adds three additional stacks per empowerment. || 4 pieces: The Warden gains 40% Damage Reduction.	Damage +100；Reach +100		...The mushroom forest was a sanctuary...
+589	Snowstorm Cut	20	4	30	Snowstorm Armor	2 pieces: Foes affected by Winter's Chill take 15% increased damage from Snow Blast. This effect stacks infinitely. || 3 pieces: When triggered, Snow Blast now also summons a Snow Ball which will hover above the target foe, building up damage based on the Snow Blast triggers. After 3 seconds, a pause in Snow Blast procs, or if the foe dies, the Snow Ball strikes the ground dealing 120% of the stored up damage to all foes within 7 meters. || 4 pieces: The Warden gains 40% damage reduction.	Damage +100；Reach +100		...Sudden darkness, the skies blocked out...
+590	Torrential Cowl	3	4	30	Torrential Raiment	2 pieces: Pummel stacks infinitely and adds an additional 15% damage increase per stack, and Pelted strikes twice as fast. || 3 pieces: Pelted lasts forever, and Torrent always triggers and additionally restores 1% mana. || 4 pieces: The Warden gains 40% Damage Reduction.	Frost Damage +100		As the hail clinked off his armor, the knight laughed in her face and struck a killing blow...
+591	Torrential Garb	2	4	30	Torrential Raiment	2 pieces: Pummel stacks infinitely and adds an additional 15% damage increase per stack, and Pelted strikes twice as fast. || 3 pieces: Pelted lasts forever, and Torrent always triggers and additionally restores 1% mana. || 4 pieces: The Warden gains 40% Damage Reduction.	Frost Damage +100；Reach +100		...But as he traveled back to town to collect his bounty, the hail did not stop...
+592	Torrential Bow	22	4	30	Torrential Raiment	2 pieces: Pummel stacks infinitely and adds an additional 15% damage increase per stack, and Pelted strikes twice as fast. || 3 pieces: Pelted lasts forever, and Torrent always triggers and additionally restores 1% mana. || 4 pieces: The Warden gains 40% Damage Reduction.	Frost Damage +100；Attack Speed +100		...As he finally laid down, too weak to move, the hail remained.
+593	Torrential Arrow	20	4	30	Torrential Raiment	2 pieces: Pummel stacks infinitely and adds an additional 15% damage increase per stack, and Pelted strikes twice as fast. || 3 pieces: Pelted lasts forever, and Torrent always triggers and additionally restores 1% mana. || 4 pieces: The Warden gains 40% Damage Reduction.	Damage +100；Attack Speed +100		...It followed him relentlessly, days turning into weeks...
+594	Bloodbinder's Tome	17	4	30	Blood Binder's Raiment	2 pieces: If there are no Clots alive and 3 or more Living Blood, they will merge into a large Clot, adding up their stats. When the Clot dies, it deals 500% of its damage as Poison damage in a 3 meter radius. Lasts 10 seconds. || 3 pieces: Clots will absorb nearby Living Bloods, adding their Health and Damage to itself. Clots and Living Blood will apply an infinitely stacking poison debuff on foes hurt by their attacks and their death explosion, dealing the damage of the attack each second, for 5 seconds. || 4 pieces: The Warlock gains 5% Damage Reduction each time a Living Blood or Clot is formed, stacking up to 40%. Effect lasts 7 seconds.	Mana Regeneration +100；Companion Health +100		...And with it, form creatures to do your bidding...
+595	Demon Lord's Tome	17	4	30	Demon Lord's Regalia	2 pieces: Summons a permanent Infernal Demon. Casting Hell Pit now also teleports the Infernal Demon to the location of the Hell Pit. The Infernal Demon will taunt nearby foes after teleporting. Can only teleport once every 3 seconds. || 3 pieces: When the Warlock lands a hit with a fire spell the Infernal Demon becomes Empowered, increasing its damage stat by the damage dealt by the Warlock. This effect is multiplied by the current amount of souls held by the Warlock, and lasts for 10 seconds and can be refreshed. || 4 pieces: 50% of the damage taken by the Warlock is redirected to the Infernal Demon.	Fire Damage +100；Movement Speed +100		...If anything, my research shows that they are a race just like Human, Elf, and Orc...
+596	Lich's Manifesto	17	4	30	Coldhearted Lich	2 pieces: Spirit of Torment now deals 100% increased damage and deals its damage a 2 meter radius around itself. || 3 pieces: Spirit of Torment will now merge with other nearby Spirits, adding their damage up and refreshing their duration. || 4 pieces: Frozen Veil shields for an additional 3% of the Warlock's Maximum Health per stack, and the cooldown is removed.	Frost Damage +100；Health +100		...We claim their souls for ourselves...
+597	Desecrator's Work	17	4	30	Desecrator's Raiment	2 pieces: Desecration also spawns a Skull, which will store damage from all nearby Desecration triggers. After 1.5 seconds, the Skull deals 300% of the total damage absorbed to all foes within 5 meters. || 3 pieces: Foes struck by Desecration receive 50% increased damage from Desecration and the Skull. This effect stacks infinitely. In addition, Desecration slows foes hit by 50% for 2 seconds. || 4 pieces: The Warlock is healed for 1% Health each time Desecration strikes a foe. Overhealing from any source is turned into a Shield, absorbing up to 30% of the Warlock's Maximum Health.	Shadow Damage +100；Vampire +100		...But to control it, to manipulate it, to eliminate the weakness that is Life, so that we become Death...
+598	Plague Mage's Helm	3	4	30	Plague Mage Raiment	2 pieces: Infection stacks infinitely. || 3 pieces: Contagion has 100% chance to trigger. || 4 pieces: The Warlock gains a Shield for 50% of his Maximum Health when Contagion triggers, however the Shield will weaken the Warlock if destroyed, preventing it from being re-applied for 5 seconds.	Poison Damage +100		Infection and disease, the final enemies of man...
+599	Plague Mage's Robes	2	4	30	Plague Mage Raiment	2 pieces: Infection stacks infinitely. || 3 pieces: Contagion has 100% chance to trigger. || 4 pieces: The Warlock gains a Shield for 50% of his Maximum Health when Contagion triggers, however the Shield will weaken the Warlock if destroyed, preventing it from being re-applied for 5 seconds.	Poison Damage +100；Reach +100		...What if we could control it, wield it even...
+600	Plague Mage's Staff	23	4	30	Plague Mage Raiment	2 pieces: Infection stacks infinitely. || 3 pieces: Contagion has 100% chance to trigger. || 4 pieces: The Warlock gains a Shield for 50% of his Maximum Health when Contagion triggers, however the Shield will weaken the Warlock if destroyed, preventing it from being re-applied for 5 seconds.	Poison Damage +100；Effect Duration +100		...And empowerment to those learned in its ways.
+601	Plague Mage's Spellbook	17	4	30	Plague Mage Raiment	2 pieces: Infection stacks infinitely. || 3 pieces: Contagion has 100% chance to trigger. || 4 pieces: The Warlock gains a Shield for 50% of his Maximum Health when Contagion triggers, however the Shield will weaken the Warlock if destroyed, preventing it from being re-applied for 5 seconds.	Leech +100；Attack Speed +100		...To bring great destruction upon our foes...
+602	Burning Hell Crown	3	4	30	Regalia of Burning Hells	2 pieces: Flaming Hells stacks infinitely. || 3 pieces: Demonic Fury is also cast on all companions. If the Warlock has no companion skills, Flaming Hells is instead applied 5 stacks at a time. || 4 pieces: The Warlock and their companions gain 40% Damage Reduction for 6 seconds after triggering Demonic Fury.	Fire Damage +100		Hell? What is it but a fictional representation of all things evil?..
+603	Burning Hell Robes	2	4	30	Regalia of Burning Hells	2 pieces: Flaming Hells stacks infinitely. || 3 pieces: Demonic Fury is also cast on all companions. If the Warlock has no companion skills, Flaming Hells is instead applied 5 stacks at a time. || 4 pieces: The Warlock and their companions gain 40% Damage Reduction for 6 seconds after triggering Demonic Fury.	Fire Damage +100；Effect Duration +100		...I must ask you, Council of Templars, what separates our flames from those of the great and holy Caine?..
+604	Burning Hell Scepter	23	4	30	Regalia of Burning Hells	2 pieces: Flaming Hells stacks infinitely. || 3 pieces: Demonic Fury is also cast on all companions. If the Warlock has no companion skills, Flaming Hells is instead applied 5 stacks at a time. || 4 pieces: The Warlock and their companions gain 40% Damage Reduction for 6 seconds after triggering Demonic Fury.	Fire Damage +100；Critical Hit Damage +100		...Your beliefs are misguided, dear Council. Frankly, I think they are Heresy. And you will all burn for it.
+605	Burning Hell Opus	17	4	30	Regalia of Burning Hells	2 pieces: Flaming Hells stacks infinitely. || 3 pieces: Demonic Fury is also cast on all companions. If the Warlock has no companion skills, Flaming Hells is instead applied 5 stacks at a time. || 4 pieces: The Warlock and their companions gain 40% Damage Reduction for 6 seconds after triggering Demonic Fury.	Fire Damage +100；Companion Health +100		...Are ours not the same bright light of purity? The same cleansing warmth of Life?..
+606	Deathbringer's Helm	3	4	30	Deathbringer's Raiment	2 pieces: Every time a foe is affected by Cold Death, the damage of Cold Death on that foe is increased by 10%. Stacks infinitely. || 3 pieces: Corpse Shatter always triggers and will spread any Cold Death bonus damage stacks to all foes hit. || 4 pieces: Each trigger of Bone Chill adds 10% Damage Reduction to the Warlock, stacking up to 40% and lasting 7 seconds.	Frost Damage +100		The chill of death touches everything alive eventually...
+607	Deathbringer's Robes	2	4	30	Deathbringer's Raiment	2 pieces: Every time a foe is affected by Cold Death, the damage of Cold Death on that foe is increased by 10%. Stacks infinitely. || 3 pieces: Corpse Shatter always triggers and will spread any Cold Death bonus damage stacks to all foes hit. || 4 pieces: Each trigger of Bone Chill adds 10% Damage Reduction to the Warlock, stacking up to 40% and lasting 7 seconds.	Frost Damage +100；Critical Hit Damage +100		...It slows life down, and prepares it for the final cold embrace...
+608	Deathbringer's Staff	23	4	30	Deathbringer's Raiment	2 pieces: Every time a foe is affected by Cold Death, the damage of Cold Death on that foe is increased by 10%. Stacks infinitely. || 3 pieces: Corpse Shatter always triggers and will spread any Cold Death bonus damage stacks to all foes hit. || 4 pieces: Each trigger of Bone Chill adds 10% Damage Reduction to the Warlock, stacking up to 40% and lasting 7 seconds.	Frost Damage +100；Overpower +100		...And shatter those claimed by the cold.
+609	Deathbringer's Chronicle	17	4	30	Deathbringer's Raiment	2 pieces: Every time a foe is affected by Cold Death, the damage of Cold Death on that foe is increased by 10%. Stacks infinitely. || 3 pieces: Corpse Shatter always triggers and will spread any Cold Death bonus damage stacks to all foes hit. || 4 pieces: Each trigger of Bone Chill adds 10% Damage Reduction to the Warlock, stacking up to 40% and lasting 7 seconds.	Frost Damage +100；Attack Speed +100		...We will channel this, and empower it...
+610	Masochist's Helm	3	4	30	Masochist's Garb	2 pieces: Death Knight (Ultimate) lasts until death. Masochism has one stack added per second and stacks 10 more times. All Bone skills have their damage increased by 25% of Thorns. || 3 pieces: Bane skills weaken enemies on hit, increasing the damage they take from Bane skills by 30%. This effect stacks infinitely. Bone Splinters also stack infinitely. In addition, Masochism adds 30% increased Thorns per stack. || 4 pieces: Each stack of Masochism reduces the damage taken by the Warlock by 5%, up to 40%.	Shadow Damage +100		The Council recognizes your importance in recent and past events, and with that in mind, you will live...
+611	Masochist's Robes	2	4	30	Masochist's Garb	2 pieces: Death Knight (Ultimate) lasts until death. Masochism has one stack added per second and stacks 10 more times. All Bone skills have their damage increased by 25% of Thorns. || 3 pieces: Bane skills weaken enemies on hit, increasing the damage they take from Bane skills by 30%. This effect stacks infinitely. Bone Splinters also stack infinitely. In addition, Masochism adds 30% increased Thorns per stack. || 4 pieces: Each stack of Masochism reduces the damage taken by the Warlock by 5%, up to 40%.	Shadow Damage +100；Resist All +100		...However we cannot turn a blind eye towards the atrocities you and your disciples have committed...
+612	Masochist's Staff	23	4	30	Masochist's Garb	2 pieces: Death Knight (Ultimate) lasts until death. Masochism has one stack added per second and stacks 10 more times. All Bone skills have their damage increased by 25% of Thorns. || 3 pieces: Bane skills weaken enemies on hit, increasing the damage they take from Bane skills by 30%. This effect stacks infinitely. Bone Splinters also stack infinitely. In addition, Masochism adds 30% increased Thorns per stack. || 4 pieces: Each stack of Masochism reduces the damage taken by the Warlock by 5%, up to 40%.	Shadow Damage +100；Thorns +100		...Henceforth you and your disciples are exiled from the Templar Order. The Death Knights are no more.
+613	Masochist's Journal	17	4	30	Masochist's Garb	2 pieces: Death Knight (Ultimate) lasts until death. Masochism has one stack added per second and stacks 10 more times. All Bone skills have their damage increased by 25% of Thorns. || 3 pieces: Bane skills weaken enemies on hit, increasing the damage they take from Bane skills by 30%. This effect stacks infinitely. Bone Splinters also stack infinitely. In addition, Masochism adds 30% increased Thorns per stack. || 4 pieces: Each stack of Masochism reduces the damage taken by the Warlock by 5%, up to 40%.	Shadow Damage +100；Thorns +100		...Nor can we ignore the heresy of your actions and beliefs...
+614	Putrid Pouch	11	0	0			Slot +100	Expands your inventory space!	
+615	Moore's Satchel	11	1	0			Slot +100	Expands your inventory space!	
+616	Unbreakable Bond	13	4	100	The Bond	2 pieces: +30% Companion Health and Damage.	Unbreakable Bond +100；Companion Damage +100		
+617	Life Guard	3	4	100			Life Guard +100；Low Health Heal +100		
+620	Rough Cube Charoite	26	0	1				Can be socketed into equipment	
+621	Cut Cube Charoite	26	1	1				Can be socketed into equipment	
+622	Polished Cube Charoite	26	2	1				Can be socketed into equipment	
+623	Rough Sphere Charoite	27	0	1				Can be socketed into equipment	
+624	Cut Sphere Charoite	27	1	1				Can be socketed into equipment	
+625	Polished Sphere Charoite	27	2	1				Can be socketed into equipment	
+626	Rough Star Charoite	28	0	1				Can be socketed into equipment	
+627	Cut Star Charoite	28	1	1				Can be socketed into equipment	
+628	Polished Star Charoite	28	2	1				Can be socketed into equipment	
+629	Rough Cube Chrysoberyl	26	0	1				Can be socketed into equipment	
+630	Cut Cube Chrysoberyl	26	1	1				Can be socketed into equipment	
+631	Polished Cube Chrysoberyl	26	2	1				Can be socketed into equipment	
+632	Rough Sphere Chrysoberyl	27	0	1				Can be socketed into equipment	
+633	Cut Sphere Chrysoberyl	27	1	1				Can be socketed into equipment	
+634	Polished Sphere Chrysoberyl	27	2	1				Can be socketed into equipment	
+635	Rough Star Chrysoberyl	28	0	1				Can be socketed into equipment	
+636	Cut Star Chrysoberyl	28	1	1				Can be socketed into equipment	
+637	Polished Star Chrysoberyl	28	2	1				Can be socketed into equipment	
+638	Rough Cube Hematite	26	0	1				Can be socketed into equipment	
+639	Cut Cube Hematite	26	1	1				Can be socketed into equipment	
+640	Polished Cube Hematite	26	2	1				Can be socketed into equipment	
+641	Rough Sphere Hematite	27	0	1				Can be socketed into equipment	
+642	Cut Sphere Hematite	27	1	1				Can be socketed into equipment	
+643	Polished Sphere Hematite	27	2	1				Can be socketed into equipment	
+644	Rough Star Hematite	28	0	1				Can be socketed into equipment	
+645	Cut Star Hematite	28	1	1				Can be socketed into equipment	
+646	Polished Star Hematite	28	2	1				Can be socketed into equipment	
+647	Rough Cube Orthoclase	26	0	1				Can be socketed into equipment	
+648	Cut Cube Orthoclase	26	1	1				Can be socketed into equipment	
+649	Polished Cube Orthoclase	26	2	1				Can be socketed into equipment	
+650	Rough Sphere Orthoclase	27	0	1				Can be socketed into equipment	
+651	Cut Sphere Orthoclase	27	1	1				Can be socketed into equipment	
+652	Polished Sphere Orthoclase	27	2	1				Can be socketed into equipment	
+653	Rough Star Orthoclase	28	0	1				Can be socketed into equipment	
+654	Cut Star Orthoclase	28	1	1				Can be socketed into equipment	
+655	Polished Star Orthoclase	28	2	1				Can be socketed into equipment	
+656	Rough Cube Citrine	26	0	1				Can be socketed into equipment	
+657	Cut Cube Citrine	26	1	1				Can be socketed into equipment	
+658	Polished Cube Citrine	26	2	1				Can be socketed into equipment	
+659	Rough Sphere Citrine	27	0	1				Can be socketed into equipment	
+660	Cut Sphere Citrine	27	1	1				Can be socketed into equipment	
+661	Polished Sphere Citrine	27	2	1				Can be socketed into equipment	
+662	Rough Star Citrine	28	0	1				Can be socketed into equipment	
+663	Cut Star Citrine	28	1	1				Can be socketed into equipment	
+664	Polished Star Citrine	28	2	1				Can be socketed into equipment	
+665	Rough Cube Kyanite	26	0	1				Can be socketed into equipment	
+666	Cut Cube Kyanite	26	1	1				Can be socketed into equipment	
+667	Polished Cube Kyanite	26	2	1				Can be socketed into equipment	
+668	Rough Sphere Kyanite	27	0	1				Can be socketed into equipment	
+669	Cut Sphere Kyanite	27	1	1				Can be socketed into equipment	
+670	Polished Sphere Kyanite	27	2	1				Can be socketed into equipment	
+671	Rough Star Kyanite	28	0	1				Can be socketed into equipment	
+672	Cut Star Kyanite	28	1	1				Can be socketed into equipment	
+673	Polished Star Kyanite	28	2	1				Can be socketed into equipment	
+674	Rough Cube Larimar	26	0	1				Can be socketed into equipment	
+675	Cut Cube Larimar	26	1	1				Can be socketed into equipment	
+676	Polished Cube Larimar	26	2	1				Can be socketed into equipment	
+677	Rough Sphere Larimar	27	0	1				Can be socketed into equipment	
+678	Cut Sphere Larimar	27	1	1				Can be socketed into equipment	
+679	Polished Sphere Larimar	27	2	1				Can be socketed into equipment	
+680	Rough Star Larimar	28	0	1				Can be socketed into equipment	
+681	Cut Star Larimar	28	1	1				Can be socketed into equipment	
+682	Polished Star Larimar	28	2	1				Can be socketed into equipment	
+683	Citrine	-4	0	0				Click to display all your Citrine gems	
+684	Kyanite	-4	0	0				Click to display all your Kyanite gems	
+685	Larimar	-4	0	0				Click to display all your Larimar gems	
+686	Chrysoberyl	-4	0	0				Click to display all your Chrysoberyl gems	
+687	Hematite	-4	0	0				Click to display all your Hematite gems	
+688	Orthoclase	-4	0	0				Click to display all your Orthoclase gems	
+689	Charoite	-4	0	0				Click to display all your Charoite gems	
+690	Unknown Sphere Gem	27	0	0				You haven't found this gem yet	
+691	Unknown Cube Gem	26	0	0				You haven't found this gem yet	
+692	Unknown Star Gem	28	0	0				You haven't found this gem yet	
+693	Ancient Tablet	6	3	1				Diana Jones will be highly interested in this.	
+694	Scroll	32	1	1					
+695	Scroll	32	2	1					
+696	Scroll	32	3	1					
+697	Scroll	32	4	1					
+698	Cackling bone	29	3	1				Use: The bone cackles madly, causing nearby foes to run away in fear for 3 seconds	Hehahehahehhoo
+699	Fin'ley's magical map	29	3	1				Use: Fully reveal the map	
+700	The Ripper	18	3	1			Bleed Damage +100；Bleed +100		
+701	Windtalon's Charm	4	3	1			Lightning Damage +100；Movement Speed +100		
+702	Skin of the Rock Worm	2	3	1			Damage Reduction +100		
+703	Skull of Grotesk	3	3	1			Poison Damage +100；Hurt Poison +100		
+704	Eye of Volkanum	12	3	1			Fire Damage +100；Fire Resistance +100；Hurt Burn +100		
+705	Ghostly Veil	3	3	1			Spectral Slaying +100；Evasion +100		
+706	Howling Horn	4	3	1			Frost Damage +100；Frost Orb +100		
+707	Spectral Armor	2	4	100			Spectral Armor +100；Resist All +100		
+708	Crown of Aerefthas	3	3	1			Holy Damage +100；Holy Nova +100		
+709	Ravash's Bloodied Bone	4	3	1			Bleed Damage +100；Bleed +100		
+710	Key to Pools of Eternity	6	3	1				Diana Jones will be highly interested in this.	
+711	Brother's Ring	6	3	1				This likely belonged to the Lost Girl's brother.	
+712	Ring of Marvellous Gems	13	4	1				Rolls random permanent sockets	Worn by Nobles with too much money
+713	Weyrick's Finery	2	4	15				+1 of each socket type	The old King's finest garments
+714	Jorgen's Key	6	3	1				Opens Jorgen's Chest in The Southern Advance.	
+715	Holiday Sack	11	4	1			Slot +100		
+716	Red Holiday Hat	3	4	1	'Tis The Season	2 pieces: Let it snow!	Experience +100；Bonus Crystals +100；Magic Find +100		Highly impractical for combat situations
+717	Soft Happy Holiday Mittens	24	4	1	'Tis The Season	2 pieces: Let it snow!			Surprisingly, it only makes the wearer happy
+718	Jolly Blade of Holiday Spirits	21	4	1	'Tis The Season	2 pieces: Let it snow!			'tis the Season!
+719	Seasonal Bow of Shared Joy	22	4	1	'Tis The Season	2 pieces: Let it snow!			Sharing the joy, one arrow at a time
+720	Not-So-Evil Candy Cane	23	4	1	'Tis The Season	2 pieces: Let it snow!			Even us evil folk are nice sometimes
+721	The Hardcore	2	4	30			Hardcore +100		
+722	Ferocity	12	4	100			Ferocity +100；Health +100		
+723	Hydrascale Boots	14	4	100			Hydrascale Boots +100；Damage Reduction +100		
+724	Challenger's Charm	4	4	30			Challenger's Charm +100		
+725	Gravity	12	4	100			Gravity +100；Satellite Strength +100		
+726	Sublime Health Potion	30	1	100				Restores 5,000 health instantly and over 5 seconds.	
+727	Sublime Mana Potion	30	1	100				Restores 1,500 mana instantly.	
+728	Health Injector Mk2	4	4	100			Health Injection Mk2 +100；Health +100		
+729	Mana Injector Mk2	4	4	100			Mana Injection Mk2 +100；Mana +100		
+730	Rahlence's Resolution	4	4	100			Rahlence's Resolution +100；Effect Duration +100		
+731	Codex	29	3	1					
+732	Champion's Crown	25	4	50				Commonly used in Transmutation	Drops on Heroic difficulty or higher, from level 50 and up
+733	Prismatic Sphere	25	4	50				Can be Transmuted to add a permanent Sphere socket	Drops on Heroic difficulty or higher, from level 50 and up
+734	Prismatic Cube	25	4	50				Can be Transmuted to add a permanent Cube socket	Drops on Heroic difficulty or higher, from level 50 and up
+735	Prismatic Star	25	4	50				Can be Transmuted to add a permanent Star socket	Drops on Heroic difficulty or higher, from level 50 and up
+736	Ring of Pure Energies	13	4	100			Pure Energy +100；Mana Cost Reduction +100		
+737	Unknown Scroll	9	1	1				When purchased, provides you with a random spellscroll...	Are you feeling lucky?
+738	Spell Codex	25	4	50				Can be transmuted with Spell Scrolls	Drops on Heroic difficulty or higher, from level 50 and up
+739	Entity's Eccentricity	4	4	100			Entity's Eccentricity +100；Satellite Strength +100		Bring Down the Sky.
+740	Lesser Rune	5	4	100				Can be transmuted onto items without an existing Rune	
+741	Blank Runestone	5	4	100				Can be transmuted with an item to absorb its power	Awarded for completing Elite Dungeon Anomalies
+742	Greater Rune	5	4	100				Can be transmuted onto items without an existing Rune	
+743	Battle Boots	14	4	100			Battle Boots +100；Movement Speed +100		
+744	Lusombra's Path	14	4	40			Lusombra's Path +100；Shadow Resistance +100		She who walk in darkness need shine the brightest.
+745	Boots of The Dancing Maiden	14	4	20			The Dancing Maiden +100		
+746	Acrobat's Slippers	14	4	15			Acrobat's Slippers +100；Movement Speed +100		Not very slippy
+747	Boots of The Snow Elf	14	4	35			Boots of The Snow Elf +100；Movement Speed +100		
+748	Blazing Striders	14	4	30			Blazing Stride +100		
+749	Murmur	3	4	35			Murmur +100		
+750	The Bone Spear	23	4	25			The Bone Spear +100；Thorns +100		
+751	Static Echoes	12	4	30			Static Echoes +100		
+752	Jon's Book of Souls	17	4	100			Jon's Book of Souls +100；Cooldown Reduction +100		
+753	Art of Combat	16	4	100			The Art of Combat +100；Attack Speed +100		Contains a myriad of advanced combat techniques used by the most skilled Templars.
+754	Staggering Boots	14	4	30			Staggering Boots +100；Movement Speed +100		
+755	Windflurry	20	4	30			Windflurry +100；Physical Damage +100		
+756	Finned Arrow	20	4	30			Finned Arrow +100；Lightning Damage +100		
+757	Advancing Army	14	4	30			Advancing Army +100；Movement Speed +100		
+758	Tear of The Arch Druid	12	4	100			Tear of The Arch Druid +100；Power All +100		.. and as his life faded, so did the corruption. A tear, shimmering and crystallized, fell from his eye.
+759	Star of The Pure	12	4	60			Star of The Pure +100		
+760	Vestige of Lost Souls	2	4	100			Vestige of Lost Souls +100；Mana +100		By our sacrifice be guarded.
+761	Wolf Tooth Necklace	12	4	25			Wolf Tooth Necklace +100；Bleed Damage +100		Awoo!
+762	Loaded Bolts	20	4	50			Loaded Bolts +100；Attack Speed +100		
+763	Call of the Wild	4	4	30			Call of the Wild +100；Companion Damage +100		
+764	Gaia	22	4	100			Gaia +100；Companion Damage +100		
+765	Heart of the Forest	4	4	100			Heart of the Forest +100；Mana Regeneration +100		A gem most precious, grown inside the most sacred tree in all of Rosewood.
+766	Thistle Thorn	20	4	25			Thistle Thorn +100；Attack Speed +100		
+767	Lucilla's Vision	3	4	100			Lucilla's Vision +100；Health +100		
+769	Tenacious Defender	21	4	30			Tenacious Defender +100；Block Rate +100；Block Damage +100		Tribute.
+770	Captain's Shield	19	4	40			Captain's Shield +100；Block Rate +100；Block Damage +100		Incredibly hard, yet bouncy.
+771	Nemesis	19	4	50			Nemesis +100；Block Rate +100；Block Damage +100		Stop hitting yourself.
+772	Balgar's Binding	4	4	100			Balgar's Binding +100；Damage Stagger +100		Throw your strongest punch, and mine will always be stronger. - Balgar The Cunning
+773	Wraps of the Lone Ranger	4	4	100			Lone Ranger +100；Reach +100		In solitude, the Ranger finds strength.
+774	Council's Gavel	4	4	100			Council's Gavel +100；Stun +100		Sealed the fate of a million souls.
+775	Tongue of the Deceiver	4	4	100			Deceiver's Tongue +100；Leech +100		A Curse upon you, dear brothers.
+776	Unwavering Loyalty	12	4	100	The Bond	2 pieces: +30% Companion Health and Damage.	Unwavering Loyalty +100		
+777	Splinter Skull Amulet	12	4	30			Splinter Skull +100；Bleed Damage +100		
+778	Gritstone Amulet	12	4	30			Gritstone +100；Physical Damage +100		
+779	Hallowed Helm	3	4	1			Spooky +100；Resist All +100；Power All +100		A gift from the pumpkin man.
+780	Pumpkin	6	0	1					Freshly harvested!
+781	Ancient Sickle	6	3	1					This thing is very old...
+782	Unusual Pumpkin	29	3	1					Shimmers in the moonlight.
+783	Dragonring	13	4	40			Dragonring +100；Fire Damage +100		Forged in the burning blood of the fallen.
+784	Hydraloop	13	4	20			Hydraloop +100		It appears to be hissing...
+785	Ring of Blades	13	4	40			Ring of Blades +100		Once worn by an ancient blademaster.
+786	Hammerblade	21	4	30			Hammerblade +100；Attack Speed +100		Surprisingly practical.
+787	Wind Dancer's Elegance	2	4	100			Elegance +100；Pickup Strength +100		Swish-swosh.
+788	The Thumper	4	4	1			The Thumper +100		Thump, thump, thump.
+789	Skin of Terror	2	3	1			Damage +1	Has 3 Star Sockets and Gems inserted.	Boo.
+790	Fang of Alucard	4	3	1			Fang of Alucard +100；Vampire +100		
+791	Ancient Bone	4	3	1			Ancient Bone +100		Oddly Small.
+792	Eye of Hazioxth	12	3	1			Eye of Hazioxth +100；Spectral Slaying +100		Sees All.
+793	Shizbuk's Tail	4	3	1			Shizbuk's Tail +100		
+794	Ring of Hunger	13	3	1			Ring of Hunger +100		Don't eat it.
+795	Skull of Harlon	3	3	1			Skull of Harlon +100		
+796	Skull of Grimm	29	3	1				Use: Cast Bone Curse V.	
+797	Wing of Sziirk	29	3	1				Use: Teleport up to 10 meters forwards, dealing 300% fire damage to all foes teleported through.	
+798	Molten Skin Boots	14	3	1			Molten Skin Boots +100		Makes you look cool.
+799	Sight Beyond	4	3	1			Reach +100；Pickup Radius +100；Light Radius +100		
+800	Stone of Tephra	4	3	1			Stone of Tephra +100		
+801	Boots of Hazard	14	4	30			Hazard +100；Vampire +100		
+802	Fungimancer's Loop	13	4	30			Fungimancer's Loop +100；Poison Damage +100		
+803	Grimm	23	4	100			Grimm +100；Reach +100		Fear the reaper.
+804	Simulacra	23	4	100			Simulacra +100；Critical Hit Chance +100		
+805	Haymaker	24	4	100			Haymaker +100；Attack Speed +100		
+806	The Last Word	24	4	100			The Last Word +100；Reach +100		
+807	Aspect of the Ethereal	13	4	100			Aspect of the Ethereal +100；Hellfire +100；Twister +100		
+808	Contra	19	4	100			Block Damage +100；Block Rate +100；Contra +100；Reach +100		The best defense is a good offense.
+809	Venerata	21	4	100			Venerata +100；Mana Cost Reduction +100		The honored blade.
+810	Ancient Claw of The Firstborn	18	4	100			Ancient Claw of The Firstborn +100；Attack Speed +100		The bloodline remains strong.
+811	Prayer Beads	4	4	100			Prayer Beads +100；Movement Speed +100		
+812	Talisman of Spines	12	4	100			Talisman of Spines +100；Thorns +100		Pointy.
+813	Crown of Innate Probability	3	4	100			Crown of Innate Probability +100；Damage Reduction +100		New possibilities arise.
+814	Mantle of the Dragonkin	4	4	100			Mantle of the Dragonkin +100；Kill Haste +100		
+816	Battlemaster's Cape	4	4	100			Battlemaster's Cape +100；Evasion +100		
+817	Cosmic Cape	4	4	100			Cosmic +100；Mana +100		
+818	Primordial Rose	13	4	100			Primordial Rose +100；Resist All +100		
+819	Rimeheart	13	4	30			Rimeheart +100；Frost Damage +100		
+820	Frozen Anger	4	4	30			Frozen Anger +100；Rage Generation +100		
+821	Paingrinder	4	4	30			Paingrinder +100；Thorns +100		
+822	Drakehoof	14	4	20			Drakehoof +100；Movement Speed +100		
+823	Gemstone Tiara	3	4	40			Gemstone Tiara +100；Gem Strength +100		
+824	Stormchasers	14	4	100			Stormchasers +100；Evasion +100		
+825	Faith	12	4	30			Faith +100		
+826	Contender	3	4	30			Contender +100		
+827	Sniper's Eye	3	4	30			Sniper Eye +100；Critical Hit Chance +100		
+828	Runelord's Remorse	25	4	100				Can be transmuted with Runed items to destroy the Rune	Drops on Heroic difficulty or higher, on level 100
+829	Prismatic Liquid	25	4	100				Can be transmuted with items containing a Prismatic Socket to remove the socket	Drops on Heroic difficulty or higher, on level 100
+830	Heart of The Community	4	3	1			Community +100		A special gift to a great community
+831	COL Dye	34	4	1				Use: Unlock this dye for your Wardrobe.	
+832	Heatwall	19	4	30			Heatwall +100；Block Rate +100；Block Damage +100		Keep away from flammable objects.
+833	Tarot Card	25	4	100					Bring these to Tarot for great rewards.
+834	Tainted Blood	25	5	100					Used for Mythical crafting.
+835	Enchanted Leaf	25	5	100					Used for Mythical crafting.
+836	Electrified Hair	25	5	100					Used for Mythical crafting.
+837	Giant Tooth	25	5	100					Used for Mythical crafting.
+838	Evil Eye	25	5	100					Used for Mythical crafting.
+839	Ancient Hilt	25	5	100					Used for Mythical crafting.
+840	Ancient Blade	25	5	100					Used for Mythical crafting.
+841	Ancient Straps	25	5	100					Used for Mythical crafting.
+842	Ancient Gloves	25	5	100					Used for Mythical crafting.
+843	Ancient String	25	5	100					Used for Mythical crafting.
+844	Ancient Bow	25	5	100					Used for Mythical crafting.
+845	Ancient Power Crystal	25	5	100					Used for Mythical crafting.
+846	Ancient Staff	25	5	100					Used for Mythical crafting.
+847	Treant Bark	25	3	100					Used to grow Ancient Beasts.
+848	Fae Dust	25	3	100					Used to grow Ancient Beasts.
+849	Fresh Foliage	25	3	100					Used to grow Ancient Beasts.
+850	Sandworm Meat	25	3	100					Used to grow Ancient Beasts.
+851	Beast Chunk	25	3	100					Used to grow Ancient Beasts.
+852	Clear Ice	25	3	100					Used to grow Ancient Beasts.
+853	Gargoyle Gravel	25	3	100					Used to grow Ancient Beasts.
+854	Elemental Energy	25	3	100					Used to grow Ancient Beasts.
+855	Crunchy Rock	25	3	100					Used to grow Ancient Beasts.
+856	Golem Bits	25	3	100					Used to grow Ancient Beasts.
+857	Undead Bones	25	3	100					Used to grow Ancient Beasts.
+858	Nutritious Ash	25	3	100					Used to grow Ancient Beasts.
+859	Spirit Guard	2	4	100			Spirit Guard +100；Mana +100		Those strong in spirit shall overcome.
+860	Artifact Fragments	25	4	1					Bring these to Diana Jones for great rewards.
+861	Golden Crystals	25	4	1					
+862	未知物品 #862	31	1	1					
+863	未知物品 #863	31	2	1					
+864	未知物品 #864	31	3	1					
+865	未知物品 #865	35	1	1					
+866	未知物品 #866	35	2	1					
+867	未知物品 #867	35	3	1					
+868	MK 1 Injector	29	0	1					
+869	MK 2 Injector	29	1	1					
+870	MK 3 Rapid Injector	29	2	1					
+871	MK 3 Enhanced Injector	29	2	1					
+872	MK 3 Potion Injector	29	2	1					
+873	MK 4 Elixir Injector	29	3	1					
+874	MK 4 Health Injector	29	3	1					
+875	MK 4 Mana Injector	29	3	1					
+876	MK 5 Super Injector	29	4	1					
+877	MK 1 Launcher	29	0	1					
+878	MK 2 Launcher	29	1	1					
+879	MK 3 Rapid Launcher	29	2	1					
+880	MK 3 Catapult Launcher	29	2	1					
+881	MK 3 Scatter Launcher	29	2	1					
+882	MK 4 Rapid Catapult Launcher	29	3	1					
+883	MK 4 Rapid Scatter Launcher	29	3	1					
+884	MK 4 Scatterpult Launcher	29	3	1					
+885	MK 5 Super Launcher	29	4	1					
+886	Freyja	22	4	100			Freyja +100；Effect Duration +100		
+887	Elementium Point	20	4	100			Elementium Point +100；Attack Speed +100		
+888	Face Guard	3	0	1					
+889	Overalls	2	0	1					
+890	Rough Boots	14	0	1					
+891	Goggles	3	0	7					
+892	Apron	2	0	7					
+893	Mech Boots	14	0	7					
+894	Visor	3	0	15					
+895	Padded Suit	2	0	15					
+896	Padded Boots	14	0	15					
+897	Axe	36	0	1					
+898	Chopper	36	0	1					
+899	Hack	36	0	1					
+900	Slugger	37	0	1			Damage +100		
+901	Blaster	37	0	1			Reach +100		
+902	Repeater	37	0	1			Attack Speed +100		
+903	Unknown Mechanist Weapon	9	1	1				When purchased, provides you with a random Mechanist weapon of any quality up to Legendary...	
+904	Unknown Mechanist Gun	9	1	1				When purchased, provides you with a random offhand for the Mechanist (Gun) of any quality up to Legendary...	
+905	Saw Master's Face Guard	3	4	30	Saw Master's Toolkit	2 pieces: Puncture stacks infinitely. Axe, Gun, and Saw Blade skills deal 30% increased damage. || 3 pieces: Loose Blades are guaranteed to trigger, spawn in pairs, and deal 50% increased damage. When a foe affected by Puncture dies, a Loose Blade is spawned from it, dealing the total remaining damage of Puncture. || 4 pieces: The Mechanist gains 3% Damage Reduction for each nearby foe. Bosses count as 15 foes.	Physical Damage +100		They've lost control, blinded by bloodlust and carnage!..
+906	Saw Master's Apron	2	4	30	Saw Master's Toolkit	2 pieces: Puncture stacks infinitely. Axe, Gun, and Saw Blade skills deal 30% increased damage. || 3 pieces: Loose Blades are guaranteed to trigger, spawn in pairs, and deal 50% increased damage. When a foe affected by Puncture dies, a Loose Blade is spawned from it, dealing the total remaining damage of Puncture. || 4 pieces: The Mechanist gains 3% Damage Reduction for each nearby foe. Bosses count as 15 foes.	Physical Damage +100；Spiked Orb +100		...Friend and foe alike, we're all viable targets of their madness...
+907	Saw Master's Axe	36	4	30	Saw Master's Toolkit	2 pieces: Puncture stacks infinitely. Axe, Gun, and Saw Blade skills deal 30% increased damage. || 3 pieces: Loose Blades are guaranteed to trigger, spawn in pairs, and deal 50% increased damage. When a foe affected by Puncture dies, a Loose Blade is spawned from it, dealing the total remaining damage of Puncture. || 4 pieces: The Mechanist gains 3% Damage Reduction for each nearby foe. Bosses count as 15 foes.	Physical Damage +100；Bleed Damage +100		...Run.
+908	Saw Master's Slugger	37	4	30	Saw Master's Toolkit	2 pieces: Puncture stacks infinitely. Axe, Gun, and Saw Blade skills deal 30% increased damage. || 3 pieces: Loose Blades are guaranteed to trigger, spawn in pairs, and deal 50% increased damage. When a foe affected by Puncture dies, a Loose Blade is spawned from it, dealing the total remaining damage of Puncture. || 4 pieces: The Mechanist gains 3% Damage Reduction for each nearby foe. Bosses count as 15 foes.	Physical Damage +100；Bleed Damage +100		...The Saw Master approaches, and there is only one thing we can do...
+909	Drone Pilot's Visor	3	4	30	Drone Pilot's Gear	2 pieces: Mega Drones (Ultimate) is always active, and Turret skills gain the Drone tag, benefitting from this Ultimate. Automated Targeting (passive) can now stack the targeting marks infinitely. || 3 pieces: When reaching Maximum Ammo, all Ammo is consumed, increasing the damage of Turrets and Drones by 100% for each Ammo consumed, for 7 seconds. || 4 pieces: The Mechanist gains 5% Damage Reduction for each Drone.	Physical Damage +100		Get moving! Keep the turrets up and running!..
+910	Drone Pilot's Suit	2	4	30	Drone Pilot's Gear	2 pieces: Mega Drones (Ultimate) is always active, and Turret skills gain the Drone tag, benefitting from this Ultimate. Automated Targeting (passive) can now stack the targeting marks infinitely. || 3 pieces: When reaching Maximum Ammo, all Ammo is consumed, increasing the damage of Turrets and Drones by 100% for each Ammo consumed, for 7 seconds. || 4 pieces: The Mechanist gains 5% Damage Reduction for each Drone.	Physical Damage +100；Spiked Orb +100		...Get those crates to the front, and prepare for the Drones' return...
+911	Drone Pilot's Hack	36	4	30	Drone Pilot's Gear	2 pieces: Mega Drones (Ultimate) is always active, and Turret skills gain the Drone tag, benefitting from this Ultimate. Automated Targeting (passive) can now stack the targeting marks infinitely. || 3 pieces: When reaching Maximum Ammo, all Ammo is consumed, increasing the damage of Turrets and Drones by 100% for each Ammo consumed, for 7 seconds. || 4 pieces: The Mechanist gains 5% Damage Reduction for each Drone.	Physical Damage +100；Satellite Strength +100		...Get your heads down, and watch the Pilot save your lives.
+912	Drone Pilot's Repeater	37	4	30	Drone Pilot's Gear	2 pieces: Mega Drones (Ultimate) is always active, and Turret skills gain the Drone tag, benefitting from this Ultimate. Automated Targeting (passive) can now stack the targeting marks infinitely. || 3 pieces: When reaching Maximum Ammo, all Ammo is consumed, increasing the damage of Turrets and Drones by 100% for each Ammo consumed, for 7 seconds. || 4 pieces: The Mechanist gains 5% Damage Reduction for each Drone.	Physical Damage +100；Attack Speed +100		...Fix those up, get them reloaded and restocked...
+913	Ripblade	36	4	10			Ripblade +100；Bleed Damage +100		
+914	Edge of Desperation	36	4	30			Edge of Desperation +100；Damage Stagger +100		
+915	Shredder	37	4	15			Shredder +100；Attack Speed +100		
+916	Technoscout's Goggles	3	4	20			Technoscout's Goggles +100；Satellite Strength +100		
+917	Clockwork Armor	2	4	20			Clockwork Armor +100；Thorns +100		Tick, Tock.
+918	Ammo Belt	4	3	15			Max Ammo +100；Ammo Find +100		
+919	Bionic Feet	14	4	15			Bionic Feet +100；Companion Damage +100		
+920	Bullet Necklace	12	4	50			Bullet Necklace +100；Ammo Find +100		
+921	Engineer's Signet	13	4	50			Engineer's Signet +100；Satellite Strength +100；Companion Damage +100		
+922	Rocketeer's Visor	3	4	30	Rocketeer's Plan	2 pieces: Rocketeer Rockets weaken foes hit, increasing the damage they take from Rocketeer Rockets by 100%, stacking infinitely. || 3 pieces: Rocketeer Rockets fire 3 at a time. || 4 pieces: The Mechanist gains 40% Damage Reduction.	Fire Damage +100		The enemy is savage, and our cause is desperate...
+923	Rocketeer's Armor	2	4	30	Rocketeer's Plan	2 pieces: Rocketeer Rockets weaken foes hit, increasing the damage they take from Rocketeer Rockets by 100%, stacking infinitely. || 3 pieces: Rocketeer Rockets fire 3 at a time. || 4 pieces: The Mechanist gains 40% Damage Reduction.	Fire Damage +100；Movement Speed +100		...Our line falters, and we need fire support...
+924	Rocketeer's Chopper	36	4	30	Rocketeer's Plan	2 pieces: Rocketeer Rockets weaken foes hit, increasing the damage they take from Rocketeer Rockets by 100%, stacking infinitely. || 3 pieces: Rocketeer Rockets fire 3 at a time. || 4 pieces: The Mechanist gains 40% Damage Reduction.	Fire Damage +100；Attack Speed +100		...It's time for the big boom.
+925	Rocketeer's Blaster	37	4	30	Rocketeer's Plan	2 pieces: Rocketeer Rockets weaken foes hit, increasing the damage they take from Rocketeer Rockets by 100%, stacking infinitely. || 3 pieces: Rocketeer Rockets fire 3 at a time. || 4 pieces: The Mechanist gains 40% Damage Reduction.	Fire Damage +100；Damage +100		...Call in the Rocketeers...
+926	Pyromaniac's Face Guard	3	4	30	Pyromaniac's Wish	2 pieces: Incendiary Technology now stacks infinitely. Foes affected by Panic suffer double damage from Incendiary Technology. || 3 pieces: Incendiary Technology is guaranteed to trigger. For each stack of Incendiary Technology, foes are weakened, increasing the damage they take from all direct damage by 10%. || 4 pieces: The Mechanist gains 40% Damage Reduction.	Fire Damage +100		Get me the incendiary shells, and I will bathe them in flames...
+927	Pyromaniac's Suit	2	4	30	Pyromaniac's Wish	2 pieces: Incendiary Technology now stacks infinitely. Foes affected by Panic suffer double damage from Incendiary Technology. || 3 pieces: Incendiary Technology is guaranteed to trigger. For each stack of Incendiary Technology, foes are weakened, increasing the damage they take from all direct damage by 10%. || 4 pieces: The Mechanist gains 40% Damage Reduction.	Fire Damage +100；Reach +100		...Watch them panic, unable to douse the flames upon them...
+928	Pyromaniac's Hack	36	4	30	Pyromaniac's Wish	2 pieces: Incendiary Technology now stacks infinitely. Foes affected by Panic suffer double damage from Incendiary Technology. || 3 pieces: Incendiary Technology is guaranteed to trigger. For each stack of Incendiary Technology, foes are weakened, increasing the damage they take from all direct damage by 10%. || 4 pieces: The Mechanist gains 40% Damage Reduction.	Fire Damage +100；Effect Duration +100		...Burn it all!
+929	Pyromaniac's Firestarter	37	4	30	Pyromaniac's Wish	2 pieces: Incendiary Technology now stacks infinitely. Foes affected by Panic suffer double damage from Incendiary Technology. || 3 pieces: Incendiary Technology is guaranteed to trigger. For each stack of Incendiary Technology, foes are weakened, increasing the damage they take from all direct damage by 10%. || 4 pieces: The Mechanist gains 40% Damage Reduction.	Fire Damage +100；Attack Speed +100		...Oh, what a show! More, more!..
+930	Daredevil	36	4	30			Daredevil +100；Reach +100		
+931	Tenderizer	36	4	15			Tenderizer +100；Max Ammo +100		
+932	Boomer	37	3	15			Boomer +100；Attack Speed +100		OK.
+933	Flare Gun	37	3	15			Flare Gun +100；Attack Speed +100		
+934	Splashback	37	4	15			Splashback +100；Thorns +100		
+935	Rocketman	37	4	15			Rocketman +100；Attack Speed +100		'E.J' is scratched into the hilt.
+936	Nitrous Tank	4	4	20			Nitrous Tank +100；Movement Speed +100		
+937	Machine Master's Cog	4	4	30			Machine Master's Cog +100；Companion Damage +100		
+938	Oil Slick Boots	14	3	10			Oil Slick Boots +100		
+939	Launch Assistors	14	4	25			Launch Assistors +100；Movement Speed +100		
+940	Mine Layer Boots	14	4	25			Mine Layer Boots +100；Reach +100		
+941	Tinkering	13	3	15			Tinkering +100		
+942	Death Trooper Helmet	3	4	30	Death Trooper Armor	2 pieces: Foes suffer 100% increased damage from Poison Gas each time they are struck by it, stacking infinitely. || 3 pieces: Thorns is now added to the base damage of Poison Gas, and Thorns is now Poison element. Poison Gas gains 1 meter increased base radius. || 4 pieces: Poison Gas also grants 30% Parry while active.	Poison Damage +100		We go where none dare go, from where none may return...
+943	Death Trooper Armor	2	4	30	Death Trooper Armor	2 pieces: Foes suffer 100% increased damage from Poison Gas each time they are struck by it, stacking infinitely. || 3 pieces: Thorns is now added to the base damage of Poison Gas, and Thorns is now Poison element. Poison Gas gains 1 meter increased base radius. || 4 pieces: Poison Gas also grants 30% Parry while active.	Poison Damage +100；Poison Resistance +100		...Shrouded in a haze of poisonous vengeance...
+944	Death Trooper Hacker	36	4	30	Death Trooper Armor	2 pieces: Foes suffer 100% increased damage from Poison Gas each time they are struck by it, stacking infinitely. || 3 pieces: Thorns is now added to the base damage of Poison Gas, and Thorns is now Poison element. Poison Gas gains 1 meter increased base radius. || 4 pieces: Poison Gas also grants 30% Parry while active.	Poison Damage +100；Reach +100		...We are the Death Troopers.
+945	Death Trooper Slugger	37	4	30	Death Trooper Armor	2 pieces: Foes suffer 100% increased damage from Poison Gas each time they are struck by it, stacking infinitely. || 3 pieces: Thorns is now added to the base damage of Poison Gas, and Thorns is now Poison element. Poison Gas gains 1 meter increased base radius. || 4 pieces: Poison Gas also grants 30% Parry while active.	Poison Damage +100；Thorns +100		...With Death closely following in our wake...
+946	Master Chemist's Visor	3	4	30	Master Chemist's Work	2 pieces: Engineered Poisons now stacks infinitely. || 3 pieces: Poison Drones and Gas Drones now also increase Poison Damage by 30% for each active Drone. || 4 pieces: The Mechanist gains 40% Damage Reduction.	Poison Damage +100		A masterfully engineered poison, ready to be delivered by any method...
+947	Master Chemist's Suit	2	4	30	Master Chemist's Work	2 pieces: Engineered Poisons now stacks infinitely. || 3 pieces: Poison Drones and Gas Drones now also increase Poison Damage by 30% for each active Drone. || 4 pieces: The Mechanist gains 40% Damage Reduction.	Poison Damage +100；Satellite Strength +100		...Be it coated on a blade, or encased within a bullet...
+948	Master Chemist's Axe	36	4	30	Master Chemist's Work	2 pieces: Engineered Poisons now stacks infinitely. || 3 pieces: Poison Drones and Gas Drones now also increase Poison Damage by 30% for each active Drone. || 4 pieces: The Mechanist gains 40% Damage Reduction.	Poison Damage +100；Effect Duration +100		...Our enemies will know death, effecient - and prompt.
+949	Master Chemist's Blaster	37	4	30	Master Chemist's Work	2 pieces: Engineered Poisons now stacks infinitely. || 3 pieces: Poison Drones and Gas Drones now also increase Poison Damage by 30% for each active Drone. || 4 pieces: The Mechanist gains 40% Damage Reduction.	Poison Damage +100；Attack Speed +100		...Perhaps even delivered by drone or machine...
+950	Bio Hack	36	4	30			Bio Hack +100；Attack Speed +100		
+951	Fumigator	37	4	15			Fumigator +100；Satellite Strength +100		
+952	Hackjob	36	3	5			Physical Damage +100；Bleed Damage +100		
+953	Singe Hew	36	3	5			Fire Damage +100		
+954	Chopspew	36	3	5			Poison Damage +100		
+955	Holy Divider	36	3	5			Holy Damage +100		
+956	Scrap Gun	37	3	5			Reach +100；Bleed Damage +100		
+957	Needler	37	3	5			Attack Speed +100；Thorns +100		
+958	Weakspot Finder	3	3	10			Critical Hit Chance +100；Critical Hit Damage +100		
+959	Mechalord's Visor	3	4	30	Mechalord's Legacy	2 pieces: Killbot (Ultimate) no longer has any cooldown and lasts forever. Casting Killbot while one is active will immediately detonate it. || 3 pieces: Whenever the Killbot is healed by a M3D1C companion, its damage stat is doubled, but its max Health is reduced by 10%. This effect stacks up to 20 times. || 4 pieces: 50% of damage taken is shared with the Killbot.	Holy Damage +100		Behold my creations! Awe at their might...
+960	Mechalord's Armor	2	4	30	Mechalord's Legacy	2 pieces: Killbot (Ultimate) no longer has any cooldown and lasts forever. Casting Killbot while one is active will immediately detonate it. || 3 pieces: Whenever the Killbot is healed by a M3D1C companion, its damage stat is doubled, but its max Health is reduced by 10%. This effect stacks up to 20 times. || 4 pieces: 50% of damage taken is shared with the Killbot.	Holy Damage +100；Cooldown Reduction +100		...Blessed by magic most holy. Intelligent, and loyal...
+961	Mechalord's Axe	36	4	30	Mechalord's Legacy	2 pieces: Killbot (Ultimate) no longer has any cooldown and lasts forever. Casting Killbot while one is active will immediately detonate it. || 3 pieces: Whenever the Killbot is healed by a M3D1C companion, its damage stat is doubled, but its max Health is reduced by 10%. This effect stacks up to 20 times. || 4 pieces: 50% of damage taken is shared with the Killbot.	Holy Damage +100；Reach +100		...I am the Mechalord.
+962	Mechalord's Blaster	37	4	30	Mechalord's Legacy	2 pieces: Killbot (Ultimate) no longer has any cooldown and lasts forever. Casting Killbot while one is active will immediately detonate it. || 3 pieces: Whenever the Killbot is healed by a M3D1C companion, its damage stat is doubled, but its max Health is reduced by 10%. This effect stacks up to 20 times. || 4 pieces: 50% of damage taken is shared with the Killbot.	Holy Damage +100；Companion Damage +100		...An army of machines, self-sustained, and infinte...
+963	Destructive Guard	3	4	30	Destructive Protocol	2 pieces: Thorns is now added to the base damage of Light Lance. || 3 pieces: Offensive Protocols now also releases 5 Light Lances when triggered, and Light Lance may doublecast from Feedback Loops. || 4 pieces: Defensive Protocols is 100% stronger and can refresh every 3 seconds regardless of existing barriers.	Holy Damage +100		We have succesfully engineered holy magic...
+964	Destructive Suit	2	4	30	Destructive Protocol	2 pieces: Thorns is now added to the base damage of Light Lance. || 3 pieces: Offensive Protocols now also releases 5 Light Lances when triggered, and Light Lance may doublecast from Feedback Loops. || 4 pieces: Defensive Protocols is 100% stronger and can refresh every 3 seconds regardless of existing barriers.	Holy Damage +100；Reach +100		...We can safeguard our soldiers with strong magical barriers...
+965	Destructive Chopper	36	4	30	Destructive Protocol	2 pieces: Thorns is now added to the base damage of Light Lance. || 3 pieces: Offensive Protocols now also releases 5 Light Lances when triggered, and Light Lance may doublecast from Feedback Loops. || 4 pieces: Defensive Protocols is 100% stronger and can refresh every 3 seconds regardless of existing barriers.	Holy Damage +100；Attack Speed +100		...We have achieved perfection in the art of Mana-Mechano.
+966	Destructive Slugger	37	4	30	Destructive Protocol	2 pieces: Thorns is now added to the base damage of Light Lance. || 3 pieces: Offensive Protocols now also releases 5 Light Lances when triggered, and Light Lance may doublecast from Feedback Loops. || 4 pieces: Defensive Protocols is 100% stronger and can refresh every 3 seconds regardless of existing barriers.	Holy Damage +100；Thorns +100		...Or focus the light itself in a needle point, piercing anything it shines upon...
+967	Goblin Motivator	36	4	30			Goblin Motivator +100；Holy Damage +100		
+968	Cog	36	4	15			Cog +100；Holy Damage +100		
+969	Lancer	37	4	15			Lancer +100；Thorns +100		
+970	Mechpriest's Visor	3	4	20			Mechpriest's Visor +100；Companion Damage +100		
+971	Mana-Tech Armor	2	4	20			Mana-Tech Armor +100；Resist All +100		
+972	Machine March	36	4	100			Machine March +100；Damage +100		
+973	Meat Grinder	36	4	100			Meat Grinder +100；Critical Hit Chance +100		
+974	Combatant	36	4	100			Combatant +100；Health +100		
+975	Tinka's Heirloom	37	4	100			Tinka's Heirloom +100；Attack Speed +100		
+976	Peephole	37	4	100			Peephole +100；Max Ammo +100		Come take a look
+977	Gunner's Toolbox	4	4	100			Gunner's Toolbox +100；Reach +100		
+978	Drone Controller	4	4	100			Drone Controller +100；Satellite Strength +100		
+979	Ancient Shaft	25	5	100					Used for Mythical crafting.
+980	Ancient Axe Blade	25	5	100					Used for Mythical crafting.
+981	Transcendent Health Potion	30	2	100				Heals AMOUNT% health instantly.	
+982	Transcendent Mana Potion	30	2	100				Restores AMOUNT% mana instantly.	
+983	Transcendent Restoration Potion	30	2	100				Heals AMOUNT% health and restores AMOUNT% mana instantly.	
+984	Transcendent Temporal Potion	30	2	100				Removes AMOUNT% of Staggered Damage held.	
+985	Iridescent Powder	25	4	100				Used to purify a Curse from items, and Blessing the item with a random Blessing, if the Curse's criteria is met.	
+986	Pearl of Purity	25	5	100				Used to purify a Curse from items, and Blessing the item with a random Blessing, without meeting the Curse's criteria.	
+987	Cursed Doubloon	25	5	100				Used to Curse an item, also removing any Blessing.	
+988	Absolution	21	5	30			Blocking Sword +100；Block Chance Cap +100；Minor Stats +100；Rune Slot +1；Rune Slot +1	The Mythical Absolution counts as being part of all equipped Templar Class Sets.	
+989	Animosity	24	5	30			Rage Generation +100；Minimum Rage +100；Maximum Rage +100；Rune Slot +1；Rune Slot +1	The Mythical Animosity counts as being part of all equipped Berserker Class Sets.	
+990	Aeon	22	5	30			Companion Count +100；Companion Use Effect +100；Evasion +100；Rune Slot +1；Rune Slot +1	The Mythical Aeon counts as being part of all equipped Warden Class Sets.	
+991	Afterlife	23	5	30			Maximum Souls +100；Minimum Souls +100；Soul Effect +100；Rune Slot +1；Rune Slot +1	The Mythical Afterlife counts as being part of all equipped Warlock Class Sets.	
+992	Alpha	36	5	30			Parry +100；Ammo Find +100；Max Ammo +100；Rune Slot +1；Rune Slot +1	The Mythical Alpha counts as being part of all equipped Mechanist Class Sets.	
+993	X Marks The Spot	38	2	1				<NUM>% Increased Experience and Crystal rewards from Plunders.	
+994	Cursed Ship	38	2	1				+<NUM>% Increased likelihood to gain Cursed Coffers at the end of Plunders.	
+995	Expanded Cargo Hold	38	2	1				+<NUM> Max Grog.	
+996	Old Void Charts	38	3	1				Unlocks additional paths between islands when your Chart your Plunder.	
+997	Cursed Crew	38	3	1				Curses on Cursed Items are immediately identified.	
+998	Ship of Legend	38	4	1				Your ship is Legend, granting a small chance that the enemy surrenders, immediately completing an island upon your arrival.	

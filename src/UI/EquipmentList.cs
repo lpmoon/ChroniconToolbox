@@ -26,7 +26,36 @@ namespace ChroniconToolbox.UI
         private int dragStartScroll;
         private DateTime lastClickTime = DateTime.MinValue;
         private int lastClickIndex = -1;
+        private int selected = -1;
+        private readonly List<ItemRecord> multiSelected = new List<ItemRecord>();
+        public bool MultiSelect = false;
         public event Action<ItemRecord> ItemActivated;
+        public event Action<ItemRecord> SelectionChanged;
+        public event Action MultiSelectionChanged;
+
+        public ItemRecord SelectedItem
+        {
+            get { return (selected >= 0 && selected < items.Count) ? items[selected] : null; }
+        }
+
+        public void ClearSelection()
+        {
+            selected = -1;
+            multiSelected.Clear();
+            Invalidate();
+        }
+
+        public List<ItemRecord> SelectedItems
+        {
+            get
+            {
+                if (MultiSelect) return new List<ItemRecord>(multiSelected);
+                List<ItemRecord> one = new List<ItemRecord>();
+                ItemRecord it = SelectedItem;
+                if (it != null) one.Add(it);
+                return one;
+            }
+        }
 
         public EquipmentList()
         {
@@ -40,6 +69,10 @@ namespace ChroniconToolbox.UI
             items = list ?? new List<ItemRecord>();
             scroll = 0;
             hover = -1;
+            selected = -1;
+            multiSelected.Clear();
+            lastClickIndex = -1;
+            lastClickTime = DateTime.MinValue;
             Invalidate();
         }
 
@@ -151,6 +184,22 @@ namespace ChroniconToolbox.UI
             int idx = IndexAt(e.Y);
             if (idx >= 0 && idx < items.Count)
             {
+                if (MultiSelect)
+                {
+                    ItemRecord it = items[idx];
+                    if (multiSelected.Contains(it)) multiSelected.Remove(it);
+                    else multiSelected.Add(it);
+                    Action mh = MultiSelectionChanged;
+                    if (mh != null) mh();
+                    Invalidate();
+                }
+                else
+                {
+                    selected = idx;
+                    Action<ItemRecord> sel = SelectionChanged;
+                    if (sel != null) sel(items[idx]);
+                    Invalidate();
+                }
                 DateTime now = DateTime.Now;
                 if (idx == lastClickIndex && (now - lastClickTime).TotalMilliseconds <= SystemInformation.DoubleClickTime)
                 {
@@ -164,6 +213,13 @@ namespace ChroniconToolbox.UI
                     lastClickIndex = idx;
                     lastClickTime = now;
                 }
+            }
+            else if (!MultiSelect && selected != -1)
+            {
+                selected = -1;
+                Action<ItemRecord> sel = SelectionChanged;
+                if (sel != null) sel(null);
+                Invalidate();
             }
         }
 
@@ -187,7 +243,7 @@ namespace ChroniconToolbox.UI
         {
             Bitmap atlas = ItemLibrary.GetIcons();
             using (GraphicsPath bgp = UiTheme.RoundRect(r, 8f))
-            using (SolidBrush bg = new SolidBrush(Color.FromArgb(0x22, 0x25, 0x38)))
+            using (SolidBrush bg = new SolidBrush(UiTheme.IconBg))
             {
                 g.FillPath(bg, bgp);
             }
@@ -215,13 +271,13 @@ namespace ChroniconToolbox.UI
         internal static void DrawTypeIcon(Graphics g, RectangleF r, int type, Color qc)
         {
             using (GraphicsPath bgp = UiTheme.RoundRect(r, 8f))
-            using (SolidBrush bg = new SolidBrush(Color.FromArgb(0x22, 0x25, 0x38)))
-            using (Pen bp = new Pen(Color.FromArgb(0x34, 0x39, 0x55), 1f))
+            using (SolidBrush bg = new SolidBrush(UiTheme.IconBg))
+            using (Pen bp = new Pen(UiTheme.IconBorder, 1f))
             {
                 g.FillPath(bg, bgp);
                 g.DrawPath(bp, bgp);
             }
-            Color gc = Color.FromArgb(255, Math.Min(255, qc.R + 25), Math.Min(255, qc.G + 25), Math.Min(255, qc.B + 25));
+            Color gc = UiTheme.IsLight ? qc : Color.FromArgb(255, Math.Min(255, qc.R + 25), Math.Min(255, qc.G + 25), Math.Min(255, qc.B + 25));
             float cx = r.X + r.Width / 2f, cy = r.Y + r.Height / 2f;
             using (Pen p = new Pen(gc, 2f))
             {
@@ -383,7 +439,7 @@ namespace ChroniconToolbox.UI
                 {
                     sf.Alignment = StringAlignment.Center;
                     sf.LineAlignment = StringAlignment.Center;
-                    g.DrawString("没有匹配的装备", f, b, new RectangleF(0, 0, Width, Height), sf);
+                    g.DrawString(Loc.T("没有匹配的装备", "No matching items"), f, b, new RectangleF(0, 0, Width, Height), sf);
                 }
                 return;
             }
@@ -416,10 +472,11 @@ namespace ChroniconToolbox.UI
                     Rectangle card = new Rectangle(PadX, y + 4, Width - ScrollW - PadX * 2 - 2, ItemH - 8);
                     if (card.Bottom < 0 || card.Y > Height) continue;
                     bool hov = (i == hover);
+                    bool sel = MultiSelect ? multiSelected.Contains(it) : (i == selected);
 
                     using (GraphicsPath p = UiTheme.RoundRect(new RectangleF(card.X + 0.5f, card.Y + 0.5f, card.Width - 1f, card.Height - 1f), 8f))
-                    using (SolidBrush fill = new SolidBrush(hov ? UiTheme.CardHover : UiTheme.CardColor))
-                    using (Pen pen = new Pen(hov ? UiTheme.BorderHover : UiTheme.BorderColor))
+                    using (SolidBrush fill = new SolidBrush(sel ? UiTheme.SelectedBg : (hov ? UiTheme.CardHover : UiTheme.CardColor)))
+                    using (Pen pen = new Pen(sel ? UiTheme.BorderFocus : (hov ? UiTheme.BorderHover : UiTheme.BorderColor), sel ? 1.4f : 1f))
                     {
                         g.FillPath(fill, p);
                         g.DrawPath(pen, p);
@@ -433,16 +490,16 @@ namespace ChroniconToolbox.UI
                     }
 
                     // 右上角来源标签
-                    string src = it.Source;
+                    string src = ItemFilter.SourceLabel(it.Source);
                     SizeF srcSz = g.MeasureString(src, fBadge);
                     int pillW = (int)srcSz.Width + 18;
                     Rectangle pill = new Rectangle(card.Right - pillW - 12, card.Y + 10, pillW, 22);
                     using (GraphicsPath pp = UiTheme.RoundRect(new RectangleF(pill.X, pill.Y, pill.Width, pill.Height), 6f))
-                    using (SolidBrush pb = new SolidBrush(Color.FromArgb(0x26, 0x2a, 0x40)))
+                    using (SolidBrush pb = new SolidBrush(UiTheme.BadgeBg))
                     {
                         g.FillPath(pb, pp);
                     }
-                    using (SolidBrush pt = new SolidBrush(Color.FromArgb(0xa8, 0xb0, 0xd4)))
+                    using (SolidBrush pt = new SolidBrush(UiTheme.BadgeText))
                     {
                         g.DrawString(src, fBadge, pt, pill, sfC);
                     }
@@ -480,7 +537,7 @@ namespace ChroniconToolbox.UI
                     // 第四行：附魔 / 镶嵌 / 重铸
                     if (it.ExtraLine.Length > 0)
                     {
-                        using (SolidBrush eb = new SolidBrush(Color.FromArgb(0x83, 0x8a, 0xa8)))
+                        using (SolidBrush eb = new SolidBrush(UiTheme.ExtraText))
                         {
                             g.DrawString(it.ExtraLine, fExtra, eb, new RectangleF(textX, card.Y + 69, textW + pillW + 12, 16), sfL);
                         }
@@ -499,7 +556,7 @@ namespace ChroniconToolbox.UI
                 }
                 Rectangle th = ThumbRect();
                 using (GraphicsPath hp = UiTheme.RoundRect(new RectangleF(th.X, th.Y, th.Width, th.Height), 3f))
-                using (SolidBrush hb = new SolidBrush(dragging || thumbHover ? Color.FromArgb(0x5b, 0x6a, 0xa8) : UiTheme.BorderHover))
+                using (SolidBrush hb = new SolidBrush(dragging || thumbHover ? UiTheme.ScrollThumbActive : UiTheme.BorderHover))
                 {
                     g.FillPath(hb, hp);
                 }

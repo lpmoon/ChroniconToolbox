@@ -11,7 +11,15 @@ namespace ChroniconToolbox.UI
     {
         Fog,         // 圆形罗盘
         Equipment,   // 六边形护盾
-        List         // 列表
+        List,        // 列表
+        Character,   // 人物
+        Book,        // 书本
+        AddItem,     // 加号
+        Stash,       // 箱子
+        Infinite,    // 无限符号
+        Level,       // 星形
+        Potion,      // 药瓶
+        Settings     // 齿轮
     }
 
     // 侧边栏的一个导航项：标题、副标题与图标种类
@@ -47,7 +55,98 @@ namespace ChroniconToolbox.UI
 
         private Rectangle ItemRect(int i)
         {
-            return new Rectangle(12, 108 + i * 64, Width - 24, 54);
+            return new Rectangle(12, 104 + i * 58, Width - 24, 52);
+        }
+
+        // 每个功能使用不同的线性图标，避免多个导航项看起来一样
+        private static void DrawNavIcon(Graphics g, NavIcon icon, float ix, float iy, Color fg, Color bg)
+        {
+            using (Pen pen = new Pen(fg, 1.7f))
+            using (SolidBrush fill = new SolidBrush(fg))
+            {
+                switch (icon)
+                {
+                    case NavIcon.Fog:
+                        g.DrawEllipse(pen, ix, iy - 8, 16, 16);
+                        g.DrawLine(pen, ix + 3, iy, ix + 13, iy);
+                        g.DrawLine(pen, ix + 5, iy + 4, ix + 11, iy + 4);
+                        break;
+                    case NavIcon.Equipment:
+                        PointF[] poly = new PointF[]
+                        {
+                            new PointF(ix + 8, iy - 9), new PointF(ix + 17, iy - 5),
+                            new PointF(ix + 15, iy + 6), new PointF(ix + 8, iy + 10),
+                            new PointF(ix + 1, iy + 6), new PointF(ix - 1, iy - 5)
+                        };
+                        g.FillPolygon(fill, poly);
+                        using (Pen cut = new Pen(bg, 1.4f))
+                        {
+                            g.DrawLine(cut, ix + 8, iy - 5, ix + 8, iy + 6);
+                        }
+                        break;
+                    case NavIcon.Character:
+                        g.DrawEllipse(pen, ix + 4, iy - 9, 8, 8);
+                        g.DrawArc(pen, ix - 1, iy + 1, 18, 16, 200, 140);
+                        break;
+                    case NavIcon.Book:
+                        g.DrawRectangle(pen, ix, iy - 8, 16, 16);
+                        g.DrawLine(pen, ix + 8, iy - 8, ix + 8, iy + 8);
+                        g.DrawLine(pen, ix + 3, iy - 3, ix + 6, iy - 3);
+                        g.DrawLine(pen, ix + 10, iy - 3, ix + 13, iy - 3);
+                        break;
+                    case NavIcon.AddItem:
+                        g.DrawRectangle(pen, ix, iy - 8, 16, 16);
+                        g.DrawLine(pen, ix + 8, iy - 4, ix + 8, iy + 4);
+                        g.DrawLine(pen, ix + 4, iy, ix + 12, iy);
+                        break;
+                    case NavIcon.Stash:
+                        g.DrawRectangle(pen, ix, iy - 3, 16, 11);
+                        g.DrawLine(pen, ix, iy - 3, ix + 2, iy - 8);
+                        g.DrawLine(pen, ix + 16, iy - 3, ix + 14, iy - 8);
+                        g.DrawLine(pen, ix + 2, iy - 8, ix + 14, iy - 8);
+                        g.DrawLine(pen, ix + 8, iy - 3, ix + 8, iy + 3);
+                        break;
+                    case NavIcon.Infinite:
+                        g.DrawEllipse(pen, ix - 1, iy - 5, 10, 10);
+                        g.DrawEllipse(pen, ix + 7, iy - 5, 10, 10);
+                        break;
+                    case NavIcon.Level:
+                        PointF[] star = new PointF[10];
+                        for (int k = 0; k < 10; k++)
+                        {
+                            double ang = -Math.PI / 2.0 + k * Math.PI / 5.0;
+                            float rad = (k % 2 == 0) ? 9.5f : 4.2f;
+                            star[k] = new PointF(ix + 8 + (float)(Math.Cos(ang) * rad), iy + (float)(Math.Sin(ang) * rad));
+                        }
+                        g.FillPolygon(fill, star);
+                        break;
+                    case NavIcon.Potion:
+                        g.DrawLine(pen, ix + 5, iy - 9, ix + 11, iy - 9);
+                        g.DrawLine(pen, ix + 6, iy - 9, ix + 6, iy - 3);
+                        g.DrawLine(pen, ix + 10, iy - 9, ix + 10, iy - 3);
+                        g.DrawEllipse(pen, ix + 1, iy - 2, 14, 12);
+                        g.DrawLine(pen, ix + 4, iy + 4, ix + 12, iy + 4);
+                        break;
+                    case NavIcon.Settings:
+                        g.DrawEllipse(pen, ix + 3, iy - 5, 10, 10);
+                        g.DrawEllipse(pen, ix + 6, iy - 2, 4, 4);
+                        for (int k = 0; k < 8; k++)
+                        {
+                            double ang = k * Math.PI / 4.0;
+                            float cx = ix + 8, cy = iy;
+                            g.DrawLine(pen,
+                                cx + (float)(Math.Cos(ang) * 6), cy + (float)(Math.Sin(ang) * 6),
+                                cx + (float)(Math.Cos(ang) * 9), cy + (float)(Math.Sin(ang) * 9));
+                        }
+                        break;
+                    default:
+                        g.DrawRectangle(pen, ix, iy - 8, 16, 16);
+                        g.DrawLine(pen, ix + 4, iy - 3, ix + 12, iy - 3);
+                        g.DrawLine(pen, ix + 4, iy + 1, ix + 12, iy + 1);
+                        g.DrawLine(pen, ix + 4, iy + 5, ix + 10, iy + 5);
+                        break;
+                }
+            }
         }
 
         protected override void OnMouseMove(MouseEventArgs e)
@@ -99,7 +198,7 @@ namespace ChroniconToolbox.UI
             g.Clear(UiTheme.SideColor);
 
             // 右侧分隔线
-            using (Pen pen = new Pen(Color.FromArgb(0x22, 0x24, 0x36)))
+            using (Pen pen = new Pen(UiTheme.SideDivider))
             {
                 g.DrawLine(pen, Width - 1, 0, Width - 1, Height);
             }
@@ -126,7 +225,7 @@ namespace ChroniconToolbox.UI
             using (Font sf2 = UiTheme.Ui(8.5f))
             using (SolidBrush sb = new SolidBrush(UiTheme.ColDim))
             {
-                g.DrawString("工具箱", sf2, sb, 55, 41);
+                g.DrawString(Loc.T("工具箱", "Toolbox"), sf2, sb, 55, 41);
             }
 
             // 导航项
@@ -141,7 +240,7 @@ namespace ChroniconToolbox.UI
                     if (sel || hov)
                     {
                         using (GraphicsPath p = UiTheme.RoundRect(new RectangleF(r.X, r.Y, r.Width, r.Height), 8f))
-                        using (SolidBrush b = new SolidBrush(sel ? Color.FromArgb(0x23, 0x29, 0x45) : Color.FromArgb(0x1a, 0x1c, 0x29)))
+                        using (SolidBrush b = new SolidBrush(sel ? UiTheme.SideSelectedBg : UiTheme.SideHoverBg))
                         {
                             g.FillPath(b, p);
                         }
@@ -154,47 +253,12 @@ namespace ChroniconToolbox.UI
                             g.FillPath(b, p);
                         }
                     }
-                    Color fg = sel ? UiTheme.ColTxt : (hov ? Color.FromArgb(0xc8, 0xcd, 0xe4) : UiTheme.ColSub);
-                    Color sub = sel ? Color.FromArgb(0x8f, 0xa3, 0xe8) : UiTheme.ColDim;
+                    Color fg = sel ? UiTheme.ColTxt : (hov ? UiTheme.SideHoverText : UiTheme.ColSub);
+                    Color sub = sel ? UiTheme.SideSelectedSub : UiTheme.ColDim;
 
                     // 图标
                     float ix = r.X + 16, iy = r.Y + r.Height / 2f;
-                    if (items[i].Icon == NavIcon.Fog)
-                    {
-                        using (Pen pen = new Pen(sel ? UiTheme.Accent : fg, 1.7f))
-                        {
-                            g.DrawEllipse(pen, ix, iy - 8, 16, 16);
-                            g.DrawLine(pen, ix + 3, iy, ix + 13, iy);
-                            g.DrawLine(pen, ix + 5, iy + 4, ix + 11, iy + 4);
-                        }
-                    }
-                    else if (items[i].Icon == NavIcon.Equipment)
-                    {
-                        PointF[] poly = new PointF[]
-                        {
-                            new PointF(ix + 8, iy - 9), new PointF(ix + 17, iy - 5),
-                            new PointF(ix + 15, iy + 6), new PointF(ix + 8, iy + 10),
-                            new PointF(ix + 1, iy + 6), new PointF(ix - 1, iy - 5)
-                        };
-                        using (SolidBrush b = new SolidBrush(sel ? UiTheme.Accent : fg))
-                        {
-                            g.FillPolygon(b, poly);
-                        }
-                        using (Pen pen = new Pen(sel ? Color.FromArgb(0x23, 0x29, 0x45) : UiTheme.SideColor, 1.4f))
-                        {
-                            g.DrawLine(pen, ix + 8, iy - 5, ix + 8, iy + 6);
-                        }
-                    }
-                    else
-                    {
-                        using (Pen pen = new Pen(sel ? UiTheme.Accent : fg, 1.7f))
-                        {
-                            g.DrawRectangle(pen, ix, iy - 8, 16, 16);
-                            g.DrawLine(pen, ix + 4, iy - 3, ix + 12, iy - 3);
-                            g.DrawLine(pen, ix + 4, iy + 1, ix + 12, iy + 1);
-                            g.DrawLine(pen, ix + 4, iy + 5, ix + 10, iy + 5);
-                        }
-                    }
+                    DrawNavIcon(g, items[i].Icon, ix, iy, sel ? UiTheme.Accent : fg, sel ? UiTheme.SideSelectedBg : UiTheme.SideColor);
 
                     using (SolidBrush tb = new SolidBrush(fg))
                     using (SolidBrush sb2 = new SolidBrush(sub))
@@ -206,9 +270,9 @@ namespace ChroniconToolbox.UI
             }
 
             using (Font ff = UiTheme.Ui(8f))
-            using (SolidBrush fb = new SolidBrush(Color.FromArgb(0x4c, 0x51, 0x68)))
+            using (SolidBrush fb = new SolidBrush(UiTheme.SideFooter))
             {
-                g.DrawString(VersionText + "  ·  本地工具", ff, fb, 16, Height - 34);
+                g.DrawString(VersionText + Loc.T("  ·  本地工具", "  ·  Local tool"), ff, fb, 16, Height - 34);
             }
         }
     }

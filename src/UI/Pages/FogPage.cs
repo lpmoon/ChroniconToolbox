@@ -41,7 +41,7 @@ namespace ChroniconToolbox.UI.Pages
         private void BuildUi()
         {
             Label lblTitle = new Label();
-            lblTitle.Text = "迷雾开关";
+            lblTitle.Text = Loc.T("迷雾开关", "Fog Toggle");
             lblTitle.Font = UiTheme.Ui(18f, FontStyle.Bold);
             lblTitle.ForeColor = UiTheme.ColTxt;
             lblTitle.BackColor = UiTheme.BgColor;
@@ -72,7 +72,7 @@ namespace ChroniconToolbox.UI.Pages
             Controls.Add(statusCard);
 
             messageLabel = new Label();
-            messageLabel.Text = "正在连接 Chronicon.exe ...";
+            messageLabel.Text = Loc.T("正在连接 Chronicon.exe ...", "Connecting to Chronicon.exe ...");
             messageLabel.Font = UiTheme.Ui(9f);
             messageLabel.ForeColor = UiTheme.ColSub;
             messageLabel.BackColor = UiTheme.BgColor;
@@ -82,7 +82,8 @@ namespace ChroniconToolbox.UI.Pages
             Controls.Add(messageLabel);
 
             Label lblTip = new Label();
-            lblTip.Text = "点击开关切换 · 快捷键 F8（游戏内也生效）· 切换后按 ESC 开/关一次菜单即可刷新地图";
+            lblTip.Text = Loc.T("点击开关切换 · 快捷键 F8（游戏内也生效）· 切换后按 ESC 开/关一次菜单即可刷新地图",
+                "Click the switch or press F8 (works in game) · press ESC twice to refresh the map after toggling");
             lblTip.Font = UiTheme.Ui(9f);
             lblTip.ForeColor = UiTheme.ColDim;
             lblTip.BackColor = UiTheme.BgColor;
@@ -118,22 +119,24 @@ namespace ChroniconToolbox.UI.Pages
                 bool changed = fogReader.RefreshInfo();
                 byte[] raw;
                 int cnt = fogReader.CountExplored(out raw);
-                statusCard.SetStatus("已连接 · PID " + gameProcess.Pid,
+                statusCard.SetStatus(Loc.T("已连接 · PID ", "Connected · PID ") + gameProcess.Pid,
                                fogReader.Width + " × " + fogReader.Height,
                                cnt + " / " + (fogReader.Width * fogReader.Height));
 
                 if (fogReader.Revealed)
                 {
-                    if (!isMessageShown) SetMessage("迷雾已开启（全图显示中）。点击开关或按 F8 关闭。", UiTheme.ColGreen);
+                    if (!isMessageShown) SetMessage(Loc.T("迷雾已开启（全图显示中）。点击开关或按 F8 关闭。",
+                        "Fog is revealed (full map shown). Click the switch or press F8 to turn off."), UiTheme.ColGreen);
                     isMessageShown = true;
                 }
                 else
                 {
-                    if (isMessageShown || changed) SetMessage("迷雾为正常状态。点击开关或按 F8 开启全图。", UiTheme.ColSub);
+                    if (isMessageShown || changed) SetMessage(Loc.T("迷雾为正常状态。点击开关或按 F8 开启全图。",
+                        "Fog is normal. Click the switch or press F8 to reveal the full map."), UiTheme.ColSub);
                     isMessageShown = false;
                 }
                 if (changed && !fogReader.Revealed && isInfoReady)
-                    SetMessage("检测到切换了区域，已按新关卡重新读取。", UiTheme.ColSub);
+                    SetMessage(Loc.T("检测到切换了区域，已按新关卡重新读取。", "Area change detected; reloaded for the new level."), UiTheme.ColSub);
                 isInfoReady = true;
 
                 // 自动重定位提示优先显示一次
@@ -149,8 +152,8 @@ namespace ChroniconToolbox.UI.Pages
             catch (Exception ex)
             {
                 Detach();
-                statusCard.SetStatus("未连接", "—", "—");
-                SetMessage("连接中断：" + ex.Message, UiTheme.ColAmber);
+                statusCard.SetStatus(Loc.T("未连接", "Disconnected"), "—", "—");
+                SetMessage(Loc.T("连接中断：", "Connection lost: ") + ex.Message, UiTheme.ColAmber);
                 fogToggle.SetState(false, false);
             }
         }
@@ -175,7 +178,7 @@ namespace ChroniconToolbox.UI.Pages
             }
             catch (Exception ex)
             {
-                statusCard.SetStatus("未连接", "—", "—");
+                statusCard.SetStatus(Loc.T("未连接", "Disconnected"), "—", "—");
                 SetMessage(ex.Message, UiTheme.ColSub);
                 return false;
             }
@@ -186,7 +189,7 @@ namespace ChroniconToolbox.UI.Pages
                 GridLocator.Result res = GridLocator.Verify(gameProcess, slotRva);
                 if (!res.Ok)
                 {
-                    SetMessage("迷雾地址已失效，正在自动重新定位…", UiTheme.ColAmber);
+                    SetMessage(Loc.T("迷雾地址已失效，正在自动重新定位…", "Fog address is stale; relocating automatically..."), UiTheme.ColAmber);
                     Application.DoEvents();
                     res = GridLocator.Locate(gameProcess);
                     if (res.Ok)
@@ -194,11 +197,11 @@ namespace ChroniconToolbox.UI.Pages
                         slotRva = res.SlotRva;
                         ToolSettings.FogSlotRva = slotRva;
                         ToolSettings.Save();
-                        locateNote = "已自动重定位迷雾地址：0x" + slotRva.ToString("x")
-                            + "（" + res.Width + "×" + res.Height + "，耗时 " + res.ElapsedMs + "ms）";
+                        locateNote = Loc.T("已自动重定位迷雾地址：0x", "Fog address relocated: 0x") + slotRva.ToString("x")
+                            + Loc.T("（", " (") + res.Width + "×" + res.Height + Loc.T("，耗时 ", ", took ") + res.ElapsedMs + "ms)";
                     }
                 }
-                if (!res.Ok) throw new Exception("迷雾地址定位失败：" + res.Detail);
+                if (!res.Ok) throw new Exception(Loc.T("迷雾地址定位失败：", "Failed to locate fog address: ") + res.Detail);
 
                 fogReader = new MinimapFog(gameProcess, snapshotFile, slotRva);
                 return true;
@@ -212,7 +215,7 @@ namespace ChroniconToolbox.UI.Pages
                 }
                 gameProcess = null;
                 fogReader = null;
-                statusCard.SetStatus("未连接", "—", "—");
+                statusCard.SetStatus(Loc.T("未连接", "Disconnected"), "—", "—");
                 SetMessage(ex.Message, UiTheme.ColSub);
                 return false;
             }
@@ -259,7 +262,8 @@ namespace ChroniconToolbox.UI.Pages
                 {
                     if (fogReader.Reveal())
                     {
-                        SetMessage("已开启：全部格子标记为已探索，正在自动刷新地图...", UiTheme.ColGreen);
+                        SetMessage(Loc.T("已开启：全部格子标记为已探索，正在自动刷新地图...",
+                            "Enabled: all cells marked as explored; refreshing the map..."), UiTheme.ColGreen);
                         NudgeMapRefresh();
                     }
                 }
@@ -267,16 +271,17 @@ namespace ChroniconToolbox.UI.Pages
                 {
                     if (fogReader.Restore())
                     {
-                        SetMessage("已关闭：探索状态已写回开启前的快照，正在自动刷新地图...", UiTheme.ColTxt);
+                        SetMessage(Loc.T("已关闭：探索状态已写回开启前的快照，正在自动刷新地图...",
+                            "Disabled: exploration state restored from the snapshot; refreshing the map..."), UiTheme.ColTxt);
                         NudgeMapRefresh();
                     }
                     else
-                        SetMessage("没有找到可还原的快照（请先开启一次）。", UiTheme.ColAmber);
+                        SetMessage(Loc.T("没有找到可还原的快照（请先开启一次）。", "No snapshot to restore (enable the fog once first)."), UiTheme.ColAmber);
                 }
             }
             catch (Exception ex)
             {
-                SetMessage("操作失败：" + ex.Message, UiTheme.ColAmber);
+                SetMessage(Loc.T("操作失败：", "Operation failed: ") + ex.Message, UiTheme.ColAmber);
             }
             fogToggle.SetState(fogReader != null && fogReader.Revealed, false);
         }

@@ -15,3 +15,6 @@ fog_snapshot.bin
 Thumbs.db
 desktop.ini
 .DS_Store
+
+# 本地编辑历史
+.history/

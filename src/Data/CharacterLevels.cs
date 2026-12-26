@@ -13,6 +13,7 @@ using System.IO;
 using System.Text;
 
 using ChroniconToolbox.Core;
+using ChroniconToolbox.UI;
 
 namespace ChroniconToolbox.Data
 {
@@ -52,13 +53,15 @@ namespace ChroniconToolbox.Data
             LevelResult res = new LevelResult();
             if (IsGameRunning())
             {
-                res.Message = "请先关闭 Chronicon 再修改角色等级，否则游戏退出时会覆盖存档。";
+                res.Message = Loc.T("请先关闭 Chronicon 再修改角色等级，否则游戏退出时会覆盖存档。",
+                    "Close Chronicon before editing character levels, otherwise the game will overwrite the save when it exits.");
                 return res;
             }
             string name = NameOf(charFile);
             if (string.IsNullOrEmpty(charFile) || !File.Exists(charFile))
             {
-                res.Message = "未找到角色存档：" + (name.Length > 0 ? name : "(未选择)") + "。";
+                res.Message = Loc.T("未找到角色存档：", "Character save not found: ")
+                    + (name.Length > 0 ? name : Loc.T("(未选择)", "(not selected)")) + Loc.T("。", ".");
                 return res;
             }
             string err;
@@ -68,17 +71,19 @@ namespace ChroniconToolbox.Data
             {
                 res.Ok = true;
                 res.Files = 1;
-                res.Message = string.Format("英雄等级已解锁：{0} {1} → {2} 级（补发 {3} 点技能点）。",
+                res.Message = string.Format(Loc.T("英雄等级已解锁：{0} {1} → {2} 级（补发 {3} 点技能点）。",
+                    "Hero level unlocked: {0} {1} → {2} (+{3} skill points)."),
                     name, before, after, (after - before) * HeroSkillPointsPerLevel);
             }
             else if (err.Length > 0)
             {
-                res.Message = "英雄等级解锁失败：" + name + "：" + err;
+                res.Message = Loc.T("英雄等级解锁失败：", "Failed to unlock hero level: ") + name + Loc.T("：", ": ") + err;
             }
             else
             {
                 res.NoChange = true;
-                res.Message = string.Format("英雄等级已经是满级：{0} 已是 {1} 级。", name, before);
+                res.Message = string.Format(Loc.T("英雄等级已经是满级：{0} 已是 {1} 级。",
+                    "Hero level is already at maximum: {0} is already level {1}."), name, before);
             }
             return res;
         }
@@ -90,18 +95,21 @@ namespace ChroniconToolbox.Data
             LevelResult res = new LevelResult();
             if (target < MasteryLevelMin || target > MasteryLevelMax)
             {
-                res.Message = string.Format("目标专精等级需为 {0}~{1} 之间的整数。", MasteryLevelMin, MasteryLevelMax);
+                res.Message = string.Format(Loc.T("目标专精等级需为 {0}~{1} 之间的整数。",
+                    "Target mastery level must be an integer between {0} and {1}."), MasteryLevelMin, MasteryLevelMax);
                 return res;
             }
             if (IsGameRunning())
             {
-                res.Message = "请先关闭 Chronicon 再修改角色等级，否则游戏退出时会覆盖存档。";
+                res.Message = Loc.T("请先关闭 Chronicon 再修改角色等级，否则游戏退出时会覆盖存档。",
+                    "Close Chronicon before editing character levels, otherwise the game will overwrite the save when it exits.");
                 return res;
             }
             string name = NameOf(charFile);
             if (string.IsNullOrEmpty(charFile) || !File.Exists(charFile))
             {
-                res.Message = "未找到角色存档：" + (name.Length > 0 ? name : "(未选择)") + "。";
+                res.Message = Loc.T("未找到角色存档：", "Character save not found: ")
+                    + (name.Length > 0 ? name : Loc.T("(未选择)", "(not selected)")) + Loc.T("。", ".");
                 return res;
             }
             string err;
@@ -111,17 +119,19 @@ namespace ChroniconToolbox.Data
             {
                 res.Ok = true;
                 res.Files = 1;
-                res.Message = string.Format("专精等级已解锁：{0} {1} → {2} 级（补发 {3} 点专精点）。",
+                res.Message = string.Format(Loc.T("专精等级已解锁：{0} {1} → {2} 级（补发 {3} 点专精点）。",
+                    "Mastery level unlocked: {0} {1} → {2} (+{3} mastery points)."),
                     name, before, after, (after - before) * MasteryPointsPerLevel);
             }
             else if (err.Length > 0)
             {
-                res.Message = "专精等级解锁失败：" + name + "：" + err;
+                res.Message = Loc.T("专精等级解锁失败：", "Failed to unlock mastery level: ") + name + Loc.T("：", ": ") + err;
             }
             else
             {
                 res.NoChange = true;
-                res.Message = string.Format("专精等级已达到目标：{0} 已是 {1} 级。", name, before);
+                res.Message = string.Format(Loc.T("专精等级已达到目标：{0} 已是 {1} 级。",
+                    "Mastery level already at target: {0} is already level {1}."), name, before);
             }
             return res;
         }
@@ -182,7 +192,7 @@ namespace ChroniconToolbox.Data
             SaveVariant lv = list.Items[IdxHeroLevel];
             if (lv == null || !lv.IsNum || lv.Num != Math.Floor(lv.Num))
             {
-                error = "存档中的英雄等级数据异常。";
+                error = Loc.T("存档中的英雄等级数据异常。", "Invalid hero level data in save.");
                 return false;
             }
             before = (int)lv.Num;
@@ -191,7 +201,7 @@ namespace ChroniconToolbox.Data
             SaveVariant free = list.Items[IdxFreeSkillPoints];
             if (free == null || !free.IsNum)
             {
-                error = "存档中的技能点数据异常。";
+                error = Loc.T("存档中的技能点数据异常。", "Invalid skill point data in save.");
                 return false;
             }
             if (!Backup(path, out error)) return false;
@@ -213,7 +223,7 @@ namespace ChroniconToolbox.Data
             SaveVariant lv = list.Items[IdxMasteryLevel];
             if (lv == null || !lv.IsNum || lv.Num != Math.Floor(lv.Num))
             {
-                error = "存档中的专精等级数据异常。";
+                error = Loc.T("存档中的专精等级数据异常。", "Invalid mastery level data in save.");
                 return false;
             }
             before = (int)lv.Num;
@@ -222,7 +232,7 @@ namespace ChroniconToolbox.Data
             SaveVariant free = list.Items[IdxFreeMasteryPoints];
             if (free == null || !free.IsNum)
             {
-                error = "存档中的专精点数据异常。";
+                error = Loc.T("存档中的专精点数据异常。", "Invalid mastery point data in save.");
                 return false;
             }
             if (!Backup(path, out error)) return false;
@@ -244,13 +254,13 @@ namespace ChroniconToolbox.Data
             }
             catch (Exception ex)
             {
-                error = "读取存档失败：" + ex.Message;
+                error = Loc.T("读取存档失败：", "Failed to read save: ") + ex.Message;
                 return false;
             }
             string hex;
             if (!save.TryGetString("c", out hex) || hex == null)
             {
-                error = "存档中找不到角色杂项字段 c。";
+                error = Loc.T("存档中找不到角色杂项字段 c。", "Character misc field c not found in save.");
                 return false;
             }
             try
@@ -259,12 +269,12 @@ namespace ChroniconToolbox.Data
             }
             catch (Exception ex)
             {
-                error = "字段 c 解析失败：" + ex.Message;
+                error = Loc.T("字段 c 解析失败：", "Failed to parse field c: ") + ex.Message;
                 return false;
             }
             if (list.Count < MinListCount)
             {
-                error = "角色杂项字段 c 的结构异常。";
+                error = Loc.T("角色杂项字段 c 的结构异常。", "Unexpected structure in character misc field c.");
                 return false;
             }
             return true;
@@ -276,7 +286,7 @@ namespace ChroniconToolbox.Data
             string newText = save.ReplaceString("c", list.Encode().ToUpperInvariant());
             if (newText == null)
             {
-                error = "字段 c 替换失败。";
+                error = Loc.T("字段 c 替换失败。", "Failed to replace field c.");
                 return false;
             }
             try
@@ -286,7 +296,7 @@ namespace ChroniconToolbox.Data
             }
             catch (Exception ex)
             {
-                error = "写入存档失败：" + ex.Message;
+                error = Loc.T("写入存档失败：", "Failed to write save: ") + ex.Message;
                 return false;
             }
         }
@@ -303,7 +313,7 @@ namespace ChroniconToolbox.Data
             }
             catch (Exception ex)
             {
-                error = "备份存档失败：" + ex.Message;
+                error = Loc.T("备份存档失败：", "Failed to back up save: ") + ex.Message;
                 return false;
             }
         }
